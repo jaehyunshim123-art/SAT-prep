@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ball Knowledge Daily — Preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ball Knowledge Daily</title>
+<meta name="claude:search" content="A daily basketball trivia game: answer three NBA prompts by naming players, and each correct answer is scored by how rare it is, from Layup to Logo three. Dark arena look with an animated ball shot at a hoop, particle effects for rare answers, three strikes per day and an emoji share line. Similar to daily sports trivia and Wordle-style puzzle games.">
 <style>
 :root{
   --bg:#0E1116; --card:#161B22; --line:#2A313C;
@@ -373,7 +374,7 @@ function results(){
   (function roll(t){const k=Math.min(1,(t-t0)/d); big.textContent=Math.round(target*(1-Math.pow(1-k,4))); if(k<1) requestAnimationFrame(roll);})(t0);
   announce(`Final score ${S.score} out of 300.`);
   $("#sh").onclick = async () => { const txt=shareLine();
-    try{ if(navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); $("#sh").textContent="Copied!"; } }catch(e){} };
+    try{ await navigator.share({text:txt}); }catch(e){ try{ await navigator.clipboard.writeText(txt); $("#sh").textContent="Copied!"; }catch(e2){ $("#sh").textContent="Copy the text above"; } } };
   $("#again").onclick = () => { localStorage.removeItem(KEY); S={stage:"landing",idx:0,strikes:0,score:0,used:[],picks:[],bricks:[[],[],[]]}; render(); };
   const cd=$("#cd"); const tick=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1000);
     cd.textContent=`Next puzzle in ${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;};
