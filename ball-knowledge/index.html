@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ball Knowledge Daily — Preview</title>
+<style>
+:root{
+  --bg:#0E1116; --card:#161B22; --line:#2A313C;
+  --wood:#C8894B; --wood2:#8A5A2B; --ball:#E8702A; --seam:#2B1A10; --rim:#D9442B;
+  --text:#F2F0EA; --muted:#9AA4B2; --glow:#FFE9B8;
+  --ok:#3CCB7F; --bad:#FF4D4F;
+  --t1:#8FA3B8; --t2:#4FB3E8; --t3:#7C5CFF; --t4:#FF8A1F; --t5:#FFD23F;
+  --num: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui)}
+body{min-height:100dvh;background:
+  radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255,233,184,.10), transparent 70%), var(--bg)}
+.app{max-width:480px;margin:0 auto;padding:12px 16px 32px;display:flex;flex-direction:column;gap:12px;min-height:100dvh}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}header>div:first-child{min-width:0;flex:1}.hud{flex:none}
+.brand{font-family:var(--num);font-size:22px;letter-spacing:.5px;line-height:1}
+.brand span{color:var(--ball)}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.hud{display:flex;align-items:center;gap:12px}
+.strikes{display:flex;gap:4px}
+.strike{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--bad)}
+.strike.on{border-color:var(--bad);background:rgba(255,77,79,.15);animation:bump .26s cubic-bezier(.34,1.56,.64,1)}
+.score{font-family:var(--num);font-size:26px;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.score small{font-size:13px;color:var(--muted)}
+
+.court{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(180deg,#141a22 0%,#10151c 62%,var(--wood2) 62%,var(--wood) 100%)}
+.court svg{display:block;width:100%;height:auto}
+.net{transform-box:fill-box;transform-origin:50% 0}
+.net.ripple{animation:net .38s cubic-bezier(.34,1.56,.64,1)}
+.rimg{transform-box:fill-box;transform-origin:50% 50%}
+.rimg.wobble{animation:wobble .28s cubic-bezier(.36,.07,.19,.97)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card.enter{animation:enter .42s cubic-bezier(.22,1,.36,1)}
+.card.shake{animation:shake .36s cubic-bezier(.36,.07,.19,.97)}
+.progress{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:6px}
+.dots{display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.cur{background:var(--ball)}
+.prompt{font-size:21px;font-weight:700;line-height:1.25;margin:2px 0 12px}
+
+.field{position:relative}
+input{width:100%;font:inherit;font-size:17px;color:var(--text);background:#0f141b;border:2px solid var(--line);
+  border-radius:12px;padding:13px 14px;outline:none}
+input:focus{border-color:var(--ball)}
+.sugg{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f141b}
+.sugg:empty{display:none}
+.sugg li{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-top:1px solid var(--line);cursor:pointer}
+.sugg li:first-child{border-top:0}
+.sugg li[aria-selected="true"]{background:#1c2430}
+.sugg li.used{color:var(--muted);cursor:not-allowed}
+.sugg li .tag{font-size:12px;color:var(--muted)}
+.btn{appearance:none;border:0;border-radius:12px;min-height:48px;padding:0 18px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
+.btn.primary{background:var(--ball);color:#1a0d05}
+.btn.primary:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hint{color:var(--muted);font-size:13px;margin-top:8px;min-height:1.2em}
+
+.reveal{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.answer{font-size:22px;font-weight:800;animation:pop .24s cubic-bezier(.34,1.56,.64,1)}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 12px 6px 8px;font-family:var(--num);font-size:20px;letter-spacing:.5px;
+  border:2px solid currentColor;animation:pop .32s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.1s;position:relative}
+.badge .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#111}
+.badge .ic b{color:#111}
+.badge.glow::after{content:"";position:absolute;inset:-6px;border-radius:inherit;box-shadow:0 0 22px 4px currentColor;opacity:0;animation:glow 1.2s ease-out}
+.badge.shine{overflow:hidden}
+.badge.shine::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine .9s .35s ease-out}
+.meta{color:var(--muted);font-size:15px}
+.meta b{color:var(--text)}
+.flavor{font-style:italic;color:var(--text)}
+.brick{color:var(--bad);font-weight:800;font-size:20px}
+
+.landing h1{font-family:var(--num);font-size:44px;line-height:.95;margin:6px 0 8px;letter-spacing:.5px}
+.landing h1 span{color:var(--ball)}
+.landing p{color:var(--muted);margin:6px 0}
+.tiers{display:grid;gap:6px;margin:12px 0 4px}
+.tier-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#0f141b;border:1px solid var(--line);font-size:14px;cursor:pointer;color:var(--text);font:inherit;text-align:left;width:100%}
+.tier-row .sw{width:12px;height:12px;border-radius:50%;flex:none}
+.tier-row .nm{font-weight:800;width:112px;white-space:nowrap}
+.tier-row .rg{color:var(--muted);flex:1}
+.tier-row .pt{font-family:var(--num);font-size:17px}
+.small{font-size:12px;color:var(--muted)}
+
+.results .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.results .row:first-of-type{border-top:0}
+.results .q{font-size:13px;color:var(--muted)}
+.results .a{font-weight:700}
+.big{font-family:var(--num);font-size:52px;line-height:1;font-variant-numeric:tabular-nums}
+.share{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f141b;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre;font-size:15px;margin-top:10px}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:19;opacity:0;background:radial-gradient(circle at 50% 30%,rgba(255,210,63,.9),rgba(255,122,26,.25) 60%,transparent)}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:18;opacity:0}
+.toggle{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes net{0%{transform:scaleY(1)}35%{transform:scaleY(1.35) scaleX(.86)}70%{transform:scaleY(.92)}100%{transform:scaleY(1)}}
+@keyframes wobble{0%,100%{transform:none}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+@keyframes glow{0%{opacity:0}25%{opacity:.9}100%{opacity:0}}
+@keyframes shine{to{left:130%}}
+@keyframes flash{0%{opacity:0}15%{opacity:.55}100%{opacity:0}}
+@keyframes vig{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+
+.reduce *,.reduce *::before,.reduce *::after{animation-duration:150ms!important;animation-delay:0s!important}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:150ms!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+<div id="vig" aria-hidden="true"></div>
+<div class="app">
+  <header>
+    <div>
+      <div class="brand">BALL KNOWLEDGE <span>DAILY</span></div>
+      <div class="sub" id="dayline"></div>
+    </div>
+    <div class="hud" id="hud" hidden>
+      <div class="strikes" id="strikes" aria-label="Strikes"></div>
+      <div class="score" id="score" aria-live="off">0<small>/300</small></div>
+    </div>
+  </header>
+
+  <div class="court" aria-hidden="true">
+    <svg viewBox="0 0 360 150" id="courtsvg">
+      <!-- floor markings -->
+      <line x1="0" y1="93" x2="360" y2="93" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+      <path d="M360 132 Q 150 132 150 93" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+      <path d="M360 118 Q 230 118 230 93" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>
+      <ellipse cx="38" cy="122" rx="30" ry="9" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+      <text x="38" y="126" fill="rgba(255,255,255,.35)" font-size="9" text-anchor="middle" font-family="Impact,sans-serif">BKD</text>
+      <!-- spotlight -->
+      <ellipse cx="305" cy="93" rx="70" ry="10" fill="rgba(255,233,184,.08)"/>
+      <!-- stanchion + backboard -->
+      <rect x="338" y="20" width="4" height="74" fill="#3a434f"/>
+      <rect x="322" y="18" width="5" height="44" rx="1" fill="#e9eef4" opacity=".9"/>
+      <rect x="326" y="34" width="12" height="3" fill="#3a434f"/>
+      <!-- net + rim -->
+      <g class="net" id="net">
+        <path d="M290 50 L295 70 L309 70 L314 50" fill="none" stroke="#F2F0EA" stroke-width="1.4" opacity=".85"/>
+        <path d="M294 50 L298 70 M302 50 L302 70 M310 50 L306 70 M291 57 L313 57 M293 64 L311 64" stroke="#F2F0EA" stroke-width=".8" opacity=".6"/>
+      </g>
+      <g class="rimg" id="rim"><rect x="287" y="48" width="36" height="4" rx="2" fill="#D9442B"/></g>
+      <!-- ball -->
+      <g id="ball" transform="translate(-40,-40)">
+        <circle r="9" fill="#E8702A"/>
+        <g id="seams" stroke="#2B1A10" stroke-width="1.1" fill="none">
+          <path d="M-9 0 H9 M0 -9 V9"/><path d="M-6.5 -6.5 Q0 0 -6.5 6.5 M6.5 -6.5 Q0 0 6.5 6.5"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <main id="main"></main>
+  <div class="sr" aria-live="polite" id="live"></div>
+  <div class="foot">Preview build · sample puzzle · rarity uses seeded day-one estimates
+    · <button class="toggle" id="reduceBtn"></button></div>
+</div>
+
+<script>
+// ---------- Data ----------
+const TIERS = [
+  {id:1,name:"LAYUP",min:30,pts:10,emoji:"⚪",color:"var(--t1)",hex:"#8FA3B8",flavor:"Everybody had that one.",startX:262,dur:420},
+  {id:2,name:"MID-RANGE",min:15,pts:25,emoji:"🔵",color:"var(--t2)",hex:"#4FB3E8",flavor:"Solid pull-up. Nothing fancy.",startX:205,dur:560},
+  {id:3,name:"THREE",min:5,pts:50,emoji:"🟣",color:"var(--t3)",hex:"#7C5CFF",flavor:"Splash. You know ball.",startX:140,dur:700},
+  {id:4,name:"DEEP THREE",min:1,pts:75,emoji:"🟠",color:"var(--t4)",hex:"#FF8A1F",flavor:"From way downtown.",startX:95,dur:820},
+  {id:5,name:"LOGO",min:0,pts:100,emoji:"🔥",color:"var(--t5)",hex:"#FFD23F",flavor:"Pulled up from the logo. Bang.",startX:38,dur:980},
+];
+const tierFor = s => TIERS.find(t => s >= t.min) || TIERS[4];
+
+const PROMPTS = [
+  {q:"Name a player with 30,000+ career NBA regular-season points", answers:{
+    "LeBron James":30,"Michael Jordan":24,"Kobe Bryant":18,"Kareem Abdul-Jabbar":10,
+    "Kevin Durant":7,"Karl Malone":5,"Dirk Nowitzki":4,"Wilt Chamberlain":2}},
+  {q:"Name a player with 3 or more NBA MVP awards", answers:{
+    "Michael Jordan":26,"LeBron James":24,"Nikola Jokić":14,"Kareem Abdul-Jabbar":9,
+    "Magic Johnson":8,"Larry Bird":8,"Wilt Chamberlain":5,"Bill Russell":4,"Moses Malone":2}},
+  {q:"Name a #1 overall NBA draft pick from 2003–2014", answers:{
+    "LeBron James":22,"Anthony Davis":14,"Kyrie Irving":13,"Derrick Rose":11,"Andrew Wiggins":8,
+    "Blake Griffin":8,"John Wall":7,"Dwight Howard":6,"Greg Oden":4,"Anthony Bennett":3,
+    "Andrea Bargnani":2.5,"Andrew Bogut":1.5}},
+];
+
+const EXTRA = ["Stephen Curry","James Harden","Shaquille O'Neal","Tim Duncan","Kevin Garnett","Dwyane Wade",
+ "Carmelo Anthony","Allen Iverson","Hakeem Olajuwon","Giannis Antetokounmpo","Steve Nash","Russell Westbrook",
+ "Chris Paul","Paul Pierce","Kawhi Leonard","Joel Embiid","Luka Dončić","Victor Wembanyama","Zion Williamson",
+ "Yao Ming","Karl-Anthony Towns","Kenyon Martin","Kwame Brown","Elton Brand","Anthony Edwards","Ben Simmons",
+ "Markelle Fultz","Deandre Ayton","Cade Cunningham","Paolo Banchero","Oscar Robertson","Elgin Baylor","Jerry West",
+ "Dominique Wilkins","Patrick Ewing","Charles Barkley","David Robinson","Scottie Pippen","Shai Gilgeous-Alexander",
+ "Jayson Tatum","Damian Lillard","Vince Carter","Ray Allen","Reggie Miller","Carmelo Anthony","Tracy McGrady",
+ "Pau Gasol","Jason Kidd","Isiah Thomas","Kevin Love","Paul George","Jimmy Butler","Devin Booker","Ja Morant",
+ "Trae Young","Klay Thompson","Draymond Green","Bob Pettit","George Mikan","John Stockton","Gary Payton",
+ "Alonzo Mourning","Grant Hill","Penny Hardaway","Chris Webber","Amar'e Stoudemire","Bradley Beal","Jalen Brunson"];
+const NICK = {"king james":"LeBron James","bron":"LeBron James","mj":"Michael Jordan","his airness":"Michael Jordan",
+ "black mamba":"Kobe Bryant","mamba":"Kobe Bryant","kd":"Kevin Durant","slim reaper":"Kevin Durant",
+ "the mailman":"Karl Malone","mailman":"Karl Malone","the joker":"Nikola Jokić","joker":"Nikola Jokić",
+ "the big dipper":"Wilt Chamberlain","wilt the stilt":"Wilt Chamberlain","cap":"Kareem Abdul-Jabbar",
+ "ad":"Anthony Davis","the brow":"Anthony Davis","uncle drew":"Kyrie Irving","d rose":"Derrick Rose",
+ "shaq":"Shaquille O'Neal","the big o":"Oscar Robertson","greek freak":"Giannis Antetokounmpo",
+ "steph":"Stephen Curry","chef curry":"Stephen Curry","the dream":"Hakeem Olajuwon","the answer":"Allen Iverson",
+ "wemby":"Victor Wembanyama","the beard":"James Harden","larry legend":"Larry Bird","the admiral":"David Robinson",
+ "dirk":"Dirk Nowitzki","sga":"Shai Gilgeous-Alexander","ant":"Anthony Edwards","the glove":"Gary Payton"};
+
+const ALL = [...new Set([...PROMPTS.flatMap(p=>Object.keys(p.answers)), ...EXTRA])].sort();
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+const NORM = Object.fromEntries(ALL.map(n=>[n,norm(n)]));
+
+// ---------- State ----------
+const EPOCH = Date.UTC(2026,0,1);
+const now = new Date();
+const dayNo = Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-EPOCH)/864e5)+1;
+const KEY = "bkd-preview-"+dayNo;
+let S = JSON.parse(localStorage.getItem(KEY)||"null") || {stage:"landing",idx:0,strikes:0,score:0,used:[],picks:[],bricks:[[],[],[]]};
+let reduce = localStorage.getItem("bkd-reduce")==="1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+const $ = s => document.querySelector(s);
+const main = $("#main"), live = $("#live");
+document.documentElement.classList.toggle("reduce",reduce);
+$("#dayline").textContent = `#${dayNo} · ${now.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}`;
+const reduceBtn = $("#reduceBtn");
+const setReduceLabel = () => reduceBtn.textContent = reduce ? "Effects: reduced" : "Effects: full";
+setReduceLabel();
+reduceBtn.onclick = () => { reduce=!reduce; localStorage.setItem("bkd-reduce",reduce?"1":"0");
+  document.documentElement.classList.toggle("reduce",reduce); setReduceLabel(); };
+
+function hud(){
+  $("#hud").hidden = S.stage==="landing";
+  $("#strikes").innerHTML = [0,1,2].map(i=>`<span class="strike ${i<S.strikes?"on":""}">${i<S.strikes?"✕":""}</span>`).join("");
+  $("#strikes").setAttribute("aria-label",`Strikes: ${S.strikes} of 3`);
+  $("#score").innerHTML = `${S.score}<small>/300</small>`;
+}
+function announce(t){ live.textContent=""; setTimeout(()=>live.textContent=t,30); }
+
+// ---------- Screens ----------
+function render(){
+  hud();
+  if(S.stage==="landing") return landing();
+  if(S.stage==="play") return play();
+  if(S.stage==="reveal") return reveal();
+  if(S.stage==="results") return results();
+}
+
+function landing(){
+  const done = S.picks.length===3 || S.strikes>=3;
+  const mid = !done && (S.picks.length>0 || S.strikes>0);
+  main.innerHTML = `<section class="card landing enter">
+    <h1>NAME THEM.<br><span>GO DEEP.</span></h1>
+    <p>3 prompts a day. Name one NBA player for each. The fewer people who think of your answer, the deeper your shot.</p>
+    <p>3 strikes for the whole day. Each player only once.</p>
+    <div class="tiers">${TIERS.map((t,i)=>`<button class="tier-row" data-t="${i}" aria-label="Preview ${t.name} shot">
+      <span class="sw" style="background:${t.hex}"></span><span class="nm" style="color:${t.hex}">${t.name}</span>
+      <span class="rg">${i===0?"30%+ said it":i===4?"under 1% said it":`${t.min}–${TIERS[i-1].min}% said it`}</span>
+      <span class="pt">${t.pts}</span></button>`).join("")}</div>
+    <div class="small">Tap a tier to preview its shot.</div>
+    <button class="btn primary" id="go">${done?"See results":mid?"Continue":"Play today's puzzle"}</button>
+  </section>`;
+  main.querySelectorAll(".tier-row").forEach(b=>b.onclick=()=>shoot(TIERS[+b.dataset.t]));
+  $("#go").onclick = () => { S.stage = done?"results":"play"; save(); render(); };
+}
+
+let sel = null, hi = -1;
+function play(){
+  const p = PROMPTS[S.idx]; sel=null; hi=-1;
+  main.innerHTML = `<section class="card enter" id="pc">
+    <div class="progress"><span>Prompt ${S.idx+1} of 3</span>
+      <span class="dots">${[0,1,2].map(i=>`<span class="dot ${i===S.idx?"cur":""}"></span>`).join("")}</span></div>
+    <div class="prompt" id="pq">${p.q}</div>
+    <div class="field">
+      <label for="in" class="sr">Player name</label>
+      <input id="in" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Start typing a player…"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg" aria-describedby="pq">
+      <ul class="sugg" id="sg" role="listbox"></ul>
+    </div>
+    <button class="btn primary" id="sub" disabled>Shoot</button>
+    <div class="hint" id="hint">${S.bricks[S.idx].length?"Bricked: "+S.bricks[S.idx].join(", "):"Pick a player from the list, then shoot."}</div>
+  </section>`;
+  const inp=$("#in"), sg=$("#sg"), sub=$("#sub");
+  if(!matchMedia("(pointer:coarse)").matches) inp.focus();
+  const draw = list => {
+    sg.innerHTML = list.map((n,i)=>{const used=S.used.includes(n);
+      return `<li role="option" id="o${i}" data-n="${n}" class="${used?"used":""}" aria-disabled="${used}" aria-selected="${i===hi}">
+        <span>${n}</span>${used?'<span class="tag">already used</span>':""}</li>`}).join("");
+    inp.setAttribute("aria-expanded", list.length?"true":"false");
+    inp.setAttribute("aria-activedescendant", hi>=0?"o"+hi:"");
+    sg.querySelectorAll("li").forEach(li=>li.onmousedown=e=>{e.preventDefault(); if(!li.classList.contains("used")) pick(li.dataset.n);});
+  };
+  let list=[];
+  const search = () => {
+    const q = norm(inp.value); sel=null; sub.disabled=true; hi=-1;
+    if(q.length<2){ list=[]; return draw(list); }
+    const max = innerWidth<600?5:8, nick = NICK[q];
+    const scored = ALL.map(n=>{const v=NORM[n]; let r=
+      v.startsWith(q)?0 : v.split(" ").some(w=>w.startsWith(q))?1 : v.includes(q)?2 : 9;
+      if(nick===n) r=-1; return [r,n];}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));
+    list = scored.slice(0,max).map(x=>x[1]); hi = list.findIndex(n=>!S.used.includes(n)); draw(list);
+  };
+  const pick = n => { sel=n; inp.value=n; list=[]; draw(list); sub.disabled=false; sub.focus(); };
+  inp.oninput = search;
+  inp.onkeydown = e => {
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); if(!list.length) return;
+      const d=e.key==="ArrowDown"?1:-1; let i=hi; for(let k=0;k<list.length;k++){ i=(i+d+list.length)%list.length; if(!S.used.includes(list[i])) break; }
+      hi=i; draw(list); }
+    else if(e.key==="Enter"){ e.preventDefault(); if(sel) submit(); else if(hi>=0) pick(list[hi]); }
+    else if(e.key==="Escape"){ list=[]; draw(list); }
+  };
+  sub.onclick = submit;
+  function submit(){
+    if(!sel) return; sub.disabled=true;
+    const share = p.answers[sel];
+    if(share===undefined){ // brick
+      S.strikes++; S.bricks[S.idx].push(sel); S.used.push(sel); save(); hud();
+      brick(); $("#pc").classList.remove("enter","shake"); void $("#pc").offsetWidth; $("#pc").classList.add("shake");
+      announce(`${sel} is a brick. Strike ${S.strikes} of 3.`);
+      if(S.strikes>=3){ setTimeout(()=>{S.stage="results"; save(); render();}, reduce?300:900); return; }
+      $("#hint").textContent = "Bricked: "+S.bricks[S.idx].join(", ");
+      inp.value=""; sel=null; inp.focus(); return;
+    }
+    const t = tierFor(share);
+    S.used.push(sel); S.picks[S.idx] = {name:sel, share, tier:t.id}; S.score += t.pts; S.stage="reveal"; save();
+    render(); shoot(t);
+  }
+}
+
+function reveal(){
+  const r = S.picks[S.idx], t = TIERS[r.tier-1], last = S.idx===2;
+  main.innerHTML = `<section class="card reveal">
+    <div class="progress" style="width:100%"><span>Prompt ${S.idx+1} of 3</span><span>+${t.pts} pts</span></div>
+    <div class="meta">${PROMPTS[S.idx].q}</div>
+    <div class="answer">${r.name}</div>
+    <div class="badge ${t.id>=2?"glow":""} ${t.id>=4?"shine":""}" style="color:${t.hex}">
+      <span class="ic" style="background:${t.hex}"><b>${t.id}</b></span>${t.name}<span class="sr"> tier ${t.id} of 5</span></div>
+    <div class="flavor">${t.flavor}</div>
+    <div class="meta"><b>${r.share}%</b> of players said ${r.name.split(" ").slice(-1)[0]}.</div>
+    <button class="btn primary" id="nx">${last?"See results":"Next prompt"}</button>
+  </section>`;
+  announce(`${r.name}. ${t.name}, tier ${t.id} of 5. ${r.share} percent of players said it. Plus ${t.pts} points.`);
+  hud(); $("#nx").focus();
+  $("#nx").onclick = () => { if(last){S.stage="results";} else {S.idx++; S.stage="play";} save(); render(); };
+}
+
+function shareLine(){
+  const rows = [0,1,2].map(i=>{const b="🧱".repeat(S.bricks[i].length), p=S.picks[i];
+    return b + (p?TIERS[p.tier-1].emoji:"⬛");});
+  return `Ball Knowledge Daily #${dayNo} 🏀 ${S.score}/300\n${rows.join(" · ")}`;
+}
+function results(){
+  main.innerHTML = `<section class="card results enter">
+    <div class="progress"><span>${S.strikes>=3?"Struck out":"Final"}</span><span>#${dayNo}</span></div>
+    <div class="big" id="big">0</div><div class="small">out of 300</div>
+    <div style="margin-top:10px">${[0,1,2].map(i=>{const p=S.picks[i], t=p&&TIERS[p.tier-1];
+      return `<div class="row"><div><div class="q">${PROMPTS[i].q}</div>
+        <div class="a">${p?p.name:"—"}${S.bricks[i].length?` <span class="small">(${S.bricks[i].length} brick${S.bricks[i].length>1?"s":""})</span>`:""}</div></div>
+        <div style="color:${t?t.hex:"var(--muted)"};font-family:var(--num);font-size:17px;white-space:nowrap">${t?t.name:"NO SHOT"}</div></div>`}).join("")}</div>
+    <div class="share" aria-label="Share text">${shareLine()}</div>
+    <button class="btn primary" id="sh">Share result</button>
+    <button class="btn ghost" id="again">Reset preview</button>
+    <div class="hint" id="cd"></div>
+  </section>`;
+  const big=$("#big"), target=S.score, t0=performance.now(), d=reduce?1:900;
+  (function roll(t){const k=Math.min(1,(t-t0)/d); big.textContent=Math.round(target*(1-Math.pow(1-k,4))); if(k<1) requestAnimationFrame(roll);})(t0);
+  announce(`Final score ${S.score} out of 300.`);
+  $("#sh").onclick = async () => { const txt=shareLine();
+    try{ if(navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); $("#sh").textContent="Copied!"; } }catch(e){} };
+  $("#again").onclick = () => { localStorage.removeItem(KEY); S={stage:"landing",idx:0,strikes:0,score:0,used:[],picks:[],bricks:[[],[],[]]}; render(); };
+  const cd=$("#cd"); const tick=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1000);
+    cd.textContent=`Next puzzle in ${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;};
+  tick(); clearInterval(window._cd); window._cd=setInterval(tick,1000);
+  if(S.score>0 && !reduce) burst(Math.min(100, S.score/3), ["#FFD23F","#FF8A1F","#7C5CFF","#4FB3E8"], innerWidth/2, innerHeight*.25);
+}
+
+// ---------- Shot animation (SVG) ----------
+const ball=$("#ball"), seams=$("#seams"), net=$("#net"), rim=$("#rim"), svg=$("#courtsvg");
+let anim=0;
+const ease = k => k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+function flight(x0,y0,x1,y1,h,dur,spin,done){
+  const t0=performance.now(); cancelAnimationFrame(anim);
+  (function f(t){const k=Math.min(1,(t-t0)/dur);
+    const x=x0+(x1-x0)*k, y=y0+(y1-y0)*k-h*4*k*(1-k);
+    ball.setAttribute("transform",`translate(${x},${y})`); seams.setAttribute("transform",`rotate(${spin*k})`);
+    if(k<1) anim=requestAnimationFrame(f); else done&&done();})(t0);
+}
+function svgToScreen(x,y){const r=svg.getBoundingClientRect(); return [r.left+x*r.width/360, r.top+y*r.height/150];}
+function shoot(t){
+  if(reduce){ ball.setAttribute("transform","translate(305,78)"); celebrate(t); return; }
+  const x0=t.startX, dist=305-x0, h=30+dist*.22;
+  flight(x0,112,305,44,h,t.dur,-540,()=>{
+    flight(305,44,305,78,0,180,-600,()=>{});
+    net.classList.remove("ripple"); void net.getBBox(); net.classList.add("ripple");
+    celebrate(t);
+  });
+}
+function brick(){
+  if(reduce){ flashVig("rgba(255,77,79,.35)"); return; }
+  flight(205,112,290,46,48,560,-400,()=>{
+    rim.classList.remove("wobble"); void rim.getBBox(); rim.classList.add("wobble");
+    flight(290,46,250,112,26,520,-200,()=>{});
+    const [sx,sy]=svgToScreen(290,48); burst(6,["#C8894B","#9AA4B2"],sx,sy,2);
+  });
+  flashVig("rgba(255,77,79,.35)");
+}
+function celebrate(t){
+  const [sx,sy]=svgToScreen(305,50);
+  if(reduce) return;
+  if(t.id===3) burst(24,[t.hex,"#FFFFFF"],sx,sy,5);
+  if(t.id===4){ burst(36,[t.hex,"#FFE9B8"],sx,sy,6); setTimeout(()=>burst(24,[t.hex,"#FFFFFF"],sx,sy,4),180); flashVig(`${t.hex}55`); }
+  if(t.id===5){ const f=$("#flash"); f.style.animation="none"; void f.offsetWidth; f.style.animation="flash .6s ease-out";
+    burst(60,["#FFD23F","#FF8A1F","#FFFFFF"],sx,sy,7); confetti(80); navigator.vibrate&&navigator.vibrate([20,40,30]); }
+}
+function flashVig(c){const v=$("#vig"); v.style.background=`radial-gradient(ellipse at center,transparent 55%,${c})`;
+  v.style.animation="none"; void v.offsetWidth; v.style.animation="vig .7s ease-out";}
+
+// ---------- Particles (canvas, pooled) ----------
+const cv=$("#fx"), cx=cv.getContext("2d"); const DPR=Math.min(2,devicePixelRatio||1);
+const P=[]; let running=false;
+function size(){cv.width=innerWidth*DPR; cv.height=innerHeight*DPR; cx.setTransform(DPR,0,0,DPR,0,0);} size(); addEventListener("resize",size);
+function burst(n,cols,x,y,sp=5){ for(let i=0;i<n&&P.length<200;i++){const a=Math.random()*Math.PI*2,v=sp*(.4+Math.random());
+  P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.18,life:1,dec:.018+Math.random()*.02,s:2+Math.random()*2.5,c:cols[i%cols.length],r:0,vr:0});} loop(); }
+function confetti(n){ for(let i=0;i<n&&P.length<200;i++) P.push({x:Math.random()*innerWidth,y:-10-Math.random()*80,vx:(Math.random()-.5)*1.5,vy:1.5+Math.random()*2.5,
+  g:.04,life:1,dec:.006+Math.random()*.006,s:4+Math.random()*3,c:["#FFD23F","#FF8A1F","#7C5CFF","#4FB3E8","#3CCB7F"][i%5],r:Math.random()*6,vr:(Math.random()-.5)*.3,rect:1}); loop(); }
+function loop(){ if(running) return; running=true; let last=performance.now();
+  (function f(t){const dt=Math.min(33,t-last)/16.7; last=t; cx.clearRect(0,0,innerWidth,innerHeight);
+    for(let i=P.length-1;i>=0;i--){const p=P[i]; p.vy+=p.g*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.r+=p.vr*dt; p.life-=p.dec*dt;
+      if(p.life<=0||p.y>innerHeight+20){P.splice(i,1);continue;}
+      cx.globalAlpha=Math.max(0,p.life); cx.fillStyle=p.c;
+      if(p.rect){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();}
+      else {cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.fill();}}
+    cx.globalAlpha=1; if(P.length) requestAnimationFrame(f); else {running=false; cx.clearRect(0,0,innerWidth,innerHeight);}})(last);
+}
+
+ball.setAttribute("transform","translate(205,112)");
+render();
+</script>
+</body>
+</html>
