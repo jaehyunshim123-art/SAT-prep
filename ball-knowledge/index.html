@@ -4,392 +4,482 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ball Knowledge Daily</title>
-<meta name="claude:search" content="A pixel-art daily basketball trivia game called The Daily Dunk: name NBA players for three prompts, and each correct answer is scored by how rare it is, from Layup to Logo three. Retro 8-bit arena with a pixel crowd, an animated pixel ball shot at a hoop, blocky particle effects, three strikes per day, a streak counter and an emoji share line. Similar to daily sports trivia and Wordle-style puzzle games.">
+<meta name="claude:search" content="A pixel-art daily basketball trivia game called The Daily Dunk: five NBA prompts a day, each on a 24-second shot clock, where every correct player you name is scored by how rare it is, from Layup to Logo three. A pixel arena with a crowd, practice shooters on the home screen, your player shooting at a hoop past a defender, rim-outs for wrong answers, blocks for passes, and a results card with a rank and an emoji share line. Similar to daily sports trivia and Wordle-style puzzle games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
-:root{
-  --bg:#0b0d14; --panel:#141826; --panel2:#1b2133; --line:#2e3650; --ink:#f2f0ea; --muted:#8e99b3;
-  --ball:#e8702a; --gold:#ffd23f; --bad:#ff4d4f; --ok:#3ccb7f; --cyan:#4fe3e8;
-  --px:"Press Start 2P", ui-monospace, monospace;
-  --vt:"VT323", ui-monospace, monospace;
-}
+:root{--bg:#0b0d14;--panel:#141826;--panel2:#1b2133;--line:#2e3650;--ink:#f2f0ea;--muted:#a3adc4;--ball:#e8702a;--gold:#ffd23f;--bad:#ff4d4f;--cyan:#4fe3e8;
+ --px:"Press Start 2P",ui-monospace,monospace;--vt:"VT323",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:22px/1.15 var(--vt);overflow-x:clip;-webkit-font-smoothing:none}
-canvas{image-rendering:pixelated;image-rendering:crisp-edges}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
-#shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,13,20,.55),rgba(11,13,20,.82) 45%,rgba(11,13,20,.93))}
-.app{max-width:1100px;margin:0 auto;padding:14px 16px 40px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.chip{font:10px var(--px);letter-spacing:1px;padding:9px 10px;background:var(--panel);border:3px solid var(--line);box-shadow:3px 3px 0 #000;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
-.chip[hidden]{display:none}
+body{font:22px/1.2 var(--vt);overflow-x:clip}
+button{font:inherit;color:inherit}
+svg{shape-rendering:crispEdges}
+[hidden]{display:none!important}
+#scene{position:relative;min-height:100vh;overflow:hidden}
+.arena{position:absolute;inset:0;pointer-events:none}
+.crowd{position:absolute;top:0;left:0;width:100%;height:420px}
+.ads{position:absolute;top:420px;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,#d9442b 0 96px,#141826 96px 104px,#ffd23f 104px 200px,#141826 200px 208px,#4fb3e8 208px 304px,#141826 304px 312px)}
+.floor{position:absolute;top:436px;left:0;right:0;bottom:0;background:repeating-linear-gradient(180deg,#c8894b 0 12px,#b57a43 12px 24px)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,20,.5),rgba(11,13,20,.3) 50%,rgba(11,13,20,.5))}
+.home .shade{background:linear-gradient(180deg,rgba(11,13,20,.45),rgba(11,13,20,.72) 40%,rgba(11,13,20,.88))}
+/* shared pixel ui */
+.chip{font:10px var(--px);padding:10px 12px;background:var(--panel);border:3px solid var(--line);box-shadow:3px 3px 0 #000;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
 .chip.hot{border-color:var(--ball);color:var(--ball)}
 .chip b{color:var(--gold);font-weight:400}
-.chipbtn{cursor:pointer}
-.title{margin:22px 0 4px}
-.logo{font:clamp(26px,7vw,64px)/1 var(--px);color:var(--ink);text-shadow:4px 4px 0 var(--ball),8px 8px 0 #000;letter-spacing:2px;margin:0}
-.tag{font:clamp(9px,1.6vw,12px) var(--px);color:var(--cyan);letter-spacing:5px;margin-top:14px}
-.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-.col{display:grid;gap:14px}
-.pnl{background:var(--panel);border:4px solid var(--line);box-shadow:5px 5px 0 #000;padding:16px}
-.pnl.gold{border-color:var(--gold);background:linear-gradient(180deg,#2a2210,#1a160c)}
-.pnl.dash{border-style:dashed}
-.lbl{font:10px var(--px);letter-spacing:3px;color:var(--gold);display:flex;align-items:center;gap:10px;margin:4px 0 2px}
-.lbl::before{content:"";width:10px;height:10px;background:var(--gold);flex:none}
-.lbl::after{content:"";flex:1;border-top:3px dotted var(--line)}
-.court{padding:0;overflow:hidden;border-color:#3a2a18}
-.court canvas{display:block;width:100%;height:auto}
-.btn{appearance:none;display:block;width:100%;border:4px solid #000;min-height:56px;font:14px var(--px);letter-spacing:4px;cursor:pointer;
-  box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.25),5px 5px 0 #000;padding:14px 12px}
-.btn:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.25),2px 2px 0 #000}
-.btn.play{background:var(--gold);color:#1a1405;font-size:clamp(13px,2.2vw,20px);min-height:84px;line-height:1.6}
-.btn.orange{background:var(--ball);color:#1a0d05}
-.btn.yellow{background:var(--gold);color:#1a1405}
+button.chip{cursor:pointer;min-height:44px}
+.pnl{background:rgba(20,24,38,.96);border:4px solid var(--line);box-shadow:5px 5px 0 #000;padding:16px}
+.h2{margin:0;font:10px var(--px);letter-spacing:3px;color:var(--gold)}
+.btn{appearance:none;display:block;width:100%;text-align:center;text-decoration:none;border:4px solid #000;cursor:pointer;font:12px var(--px);letter-spacing:3px;padding:16px 12px;
+ box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.3),5px 5px 0 #000}
+.btn:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.3),2px 2px 0 #000}
+.btn.gold{background:var(--gold);color:#1a1405}.btn.cyan{background:var(--cyan);color:#0b1a1b}.btn.dark{background:var(--panel);color:var(--ink);border:3px solid var(--line)}
+.btn.big{font-size:16px;line-height:1.6;padding:28px 12px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:focus-visible,input:focus-visible,.chip:focus-visible,.trow:focus-visible{outline:4px solid var(--cyan);outline-offset:2px}
+:focus-visible{outline:4px solid var(--cyan);outline-offset:2px}
+/* home */
+.wrap{position:relative;max-width:1280px;margin:0 auto;padding:18px 24px 48px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{margin:26px 0 0;font:clamp(26px,5vw,60px)/1 var(--px);letter-spacing:2px;text-shadow:4px 4px 0 var(--ball),8px 8px 0 #000}
+.sub{margin:16px 0 22px;font:12px var(--px);letter-spacing:6px;color:var(--cyan)}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px}
+.lane{position:relative;height:600px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.lane{order:-1;height:430px}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
-.stat b{display:block;font:16px var(--px);color:var(--ink);margin-bottom:6px;font-weight:400}
-.stat span{font:8px var(--px);color:var(--muted);letter-spacing:1px}
-.count{font:12px/1.6 var(--px);color:var(--gold);letter-spacing:3px;text-align:center;padding:14px}
-.trow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;margin-top:8px;background:var(--panel2);border:3px solid var(--line);cursor:pointer}
-.trow:first-child{margin-top:0}
-.trow:hover{border-color:var(--muted)}
+.stats b{display:block;font:18px var(--px);font-weight:400;margin-bottom:8px}.stats span{font:8px var(--px);color:var(--muted)}
+.trow{display:flex;align-items:center;gap:12px;padding:8px 10px;background:var(--panel2);border:3px solid var(--line)}
 .sw{width:14px;height:14px;flex:none;box-shadow:2px 2px 0 #000}
-.tn{font:10px var(--px);width:118px;flex:none}
-.tr{flex:1;color:var(--muted);font-size:20px}
-.tp{font:11px var(--px)}
-.note{color:var(--muted);font-size:19px;margin-top:8px}
-.how p{margin:8px 0 0;font-size:21px}
-.prog{display:flex;justify-content:space-between;align-items:center;font:9px var(--px);color:var(--muted);letter-spacing:2px;margin-bottom:12px}
-.pips{display:flex;gap:6px}.pip{width:12px;height:12px;background:var(--line)}.pip.on{background:var(--ball)}
-.q{font-size:clamp(26px,3.4vw,32px);line-height:1.05;margin:0 0 14px}
-input{width:100%;font:26px var(--vt);color:var(--ink);background:#0b0e17;border:4px solid var(--line);padding:10px 12px;outline:none;border-radius:0}
-input:focus{border-color:var(--ball)}
+.tn{font:10px var(--px);width:112px;flex:none}.tr{flex:1;color:var(--muted);font-size:20px}.tp{font:11px var(--px)}
+.how p{margin:8px 0 0}
+.count{border:4px dashed var(--line);background:rgba(20,24,38,.9);padding:16px;text-align:center;font:11px/1.6 var(--px);letter-spacing:3px;color:var(--gold)}
+/* sprite motion */
+.jp,.bx,.by{animation-duration:var(--t);animation-delay:var(--dl);animation-iteration-count:infinite}
+.jp{animation-name:jp;animation-timing-function:steps(3)}.bx{animation-name:bx;animation-timing-function:linear}.by{animation-name:by}
+@keyframes jp{0%{transform:translateY(0)}25%,35%{transform:translateY(-12px)}45%,100%{transform:translateY(0)}}
+@keyframes bx{0%,28%{transform:translateX(0)}72%,100%{transform:translateX(var(--dx))}}
+@keyframes by{0%{transform:translateY(0);opacity:1}25%,28%{transform:translateY(-12px);animation-timing-function:cubic-bezier(.3,.6,.5,1)}50%{transform:translateY(var(--pk));animation-timing-function:cubic-bezier(.5,0,.75,.4)}72%{transform:translateY(var(--dy));animation-timing-function:ease-in}84%{transform:translateY(var(--dn));opacity:1}86%,100%{transform:translateY(var(--dn));opacity:0}}
+.netsway{animation:net 1.3s steps(2) infinite;transform-origin:50% 0;transform-box:fill-box}
+@keyframes net{50%{transform:scaleY(1.08)}}
+.bob{animation:bob .7s steps(2) infinite}@keyframes bob{50%{transform:translateY(4px)}}
+.drib{animation:drib .7s infinite}@keyframes drib{0%,100%{transform:translateY(0);animation-timing-function:ease-in}50%{transform:translateY(64px);animation-timing-function:ease-out}}
+.sway{animation:sway 1.6s steps(4) infinite}@keyframes sway{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+.tw{animation:tw 1s steps(2) infinite}@keyframes tw{50%{opacity:.2}}
+.pop{animation:pop .3s steps(4) both}@keyframes pop{from{transform:scale(.4);opacity:0}}
+.shake{animation:shake .36s steps(6)}@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.paused *,.reduce *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}
+/* game */
+.hud{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px;background:rgba(11,13,20,.88);border-bottom:4px solid var(--line)}
+.brand{all:unset;cursor:pointer;font:12px var(--px);text-shadow:2px 2px 0 var(--ball);min-height:44px;display:flex;align-items:center}
+.pips{display:flex;align-items:center;gap:6px;font:9px var(--px);color:var(--muted);letter-spacing:2px}
+.pip{width:14px;height:14px;background:var(--line);border:2px solid #000}
+.stage{position:relative;height:860px;max-width:1440px;margin:0 auto}
+.paint{position:absolute;top:366px;left:calc(50% - 150px);width:300px;height:300px;background:rgba(232,112,42,.35);border:4px solid var(--ink);border-top:0}
+#hoop{position:absolute;left:calc(50% - 120px);top:10px}
+.sprite{position:absolute}
+#panel{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:28px;width:min(560px,calc(100% - 32px))}
+.tag{font:9px/1.7 var(--px);letter-spacing:2px;color:var(--gold);margin:0 0 10px}
+.q{margin:0 0 6px;font-size:32px;line-height:1.05;font-weight:400}
+.qs{margin:0 0 14px;color:var(--muted);font-size:20px}
+.row{display:flex;gap:10px}
+input{flex:1;font:26px var(--vt);color:var(--ink);background:#0b0e17;border:4px solid var(--ball);padding:8px 12px;outline:none;border-radius:0}
+input::placeholder{color:#6b7591}
+.shoot{all:unset;box-sizing:border-box;display:grid;place-items:center;padding:0 18px;min-height:52px;background:var(--cyan);color:#0b1a1b;border:4px solid #000;box-shadow:4px 4px 0 #000;font:12px var(--px);letter-spacing:2px;cursor:pointer}
+.shoot[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.clock{display:flex;align-items:center;gap:10px;margin-top:12px}
+.clockbar{flex:1;height:12px;background:#0b0e17;border:2px solid var(--line);display:flex;gap:2px;padding:1px}
+.clockbar i{flex:1;background:var(--cyan)}.clockbar i.off{background:transparent}
+.clock b{font:12px var(--px);font-weight:400;width:3ch;text-align:right}
 .sugg{list-style:none;margin:6px 0 0;padding:0;border:4px solid var(--line);background:#0b0e17}
 .sugg:empty{display:none}
 .sugg li{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:2px solid var(--line);cursor:pointer;font-size:24px}
 .sugg li:first-child{border-top:0}
 .sugg li[aria-selected="true"]{background:#24304a;color:var(--gold)}
-.sugg li.used{color:#5b6580;cursor:not-allowed}
-.sugg li .u{font:8px var(--px)}
-.hint{color:var(--muted);font-size:20px;margin-top:10px;min-height:1.2em}
-.strikes{display:flex;gap:5px}
-.sk{width:16px;height:16px;border:3px solid var(--line);display:grid;place-items:center;font:8px var(--px);color:var(--bad)}
-.sk.on{border-color:var(--bad);background:#3a1416}
-.ans{font:clamp(16px,2.4vw,22px)/1.3 var(--px);margin:10px 0 14px}
-.badge{display:inline-flex;align-items:center;gap:10px;font:14px var(--px);padding:10px 14px;border:4px solid currentColor;box-shadow:4px 4px 0 #000;background:#0b0e17}
-.badge i{width:22px;height:22px;display:grid;place-items:center;color:#111;font:10px var(--px);font-style:normal}
-.flv{font-size:24px;margin:14px 0 4px}
-.pct{color:var(--muted);font-size:22px}.pct b{color:var(--ink);font-weight:400}
-.res .row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:3px dotted var(--line)}
-.res .qq{color:var(--muted);font-size:19px}.res .aa{font-size:24px}
-.res .tt{font:9px/1.5 var(--px);flex:none;max-width:84px;text-align:right}@media(max-width:420px){.tn{width:96px;font-size:9px}.tr{font-size:18px}}
-.big{font:clamp(40px,6vw,56px)/1 var(--px);color:var(--gold);text-shadow:4px 4px 0 #000}
-.share{font:20px var(--vt);background:#0b0e17;border:3px solid var(--line);padding:12px;white-space:pre-wrap;margin:12px 0}
-.mt{margin-top:14px}
-.pop{animation:pop .28s steps(4) both}
-.shake{animation:shake .36s steps(6)}
-@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
-@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.sugg li.used{color:#5b6580;cursor:not-allowed}.sugg li .u{font:8px var(--px)}
+.msg{margin:10px 0 0;min-height:1.2em;color:var(--muted);font-size:20px}.msg.bad{color:var(--bad)}
+.pass{all:unset;display:block;margin:10px 0 0 auto;font:9px var(--px);letter-spacing:2px;padding:12px;border:3px solid var(--line);cursor:pointer;color:var(--muted)}
+.pass:hover{color:var(--ink)}
+#rev{position:absolute;z-index:4;left:0;right:0;top:24px;text-align:center;pointer-events:none;padding:0 16px}#rev>div{display:inline-block;max-width:100%;padding:18px 24px;background:rgba(11,13,20,.86);border:4px solid var(--line);box-shadow:5px 5px 0 #000}
+#rev h1{margin:0;font:clamp(32px,6vw,72px)/1 var(--px);letter-spacing:4px;text-shadow:5px 5px 0 #000}
+#rev .pts{margin:16px 0 0;font:40px/1 var(--px);color:var(--cyan);text-shadow:4px 4px 0 #000}
+#rev .fl{margin:16px 0 0;font:10px var(--px);letter-spacing:3px;text-shadow:2px 2px 0 #000}
+#revpanel{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:400px;width:min(620px,calc(100% - 32px))}@media(max-width:600px){.stage{height:930px}}
+.rbar,.rlab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.rbar span{height:16px;opacity:.3}.rbar span.on{opacity:1;outline:3px solid var(--ink)}
+.rlab{margin-top:8px;font:7px var(--px);color:var(--muted);text-align:center}.rlab span.on{color:var(--ink)}
+.rtxt{margin:12px 0;text-align:center;font-size:24px}.rtxt b{font-weight:400;color:var(--gold)}
+#name{position:absolute;z-index:3;text-align:center;width:200px;margin:0}
+#name span{display:inline-block;padding:6px 12px;background:rgba(11,13,20,.88);border:3px solid var(--line);font-size:26px}
+#res{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:24px;width:min(560px,calc(100% - 32px));border-color:var(--cyan);text-align:center}
+.rank{margin:6px 0 4px;font:clamp(18px,3vw,28px)/1.2 var(--px);color:var(--cyan);text-shadow:3px 3px 0 #000}
+.total{font:52px/1 var(--px);margin:16px 0;text-shadow:4px 4px 0 #000}
+.chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.chips span{min-width:48px;padding:8px 6px;font:10px var(--px);color:#111;border:2px solid #000}
+.share{font:20px var(--vt);background:#0b0e17;border:3px solid var(--line);padding:12px;white-space:pre-wrap;margin:14px 0;text-align:left}
+.small{font-size:19px;color:var(--muted)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;image-rendering:pixelated}
 #flash{position:fixed;inset:0;pointer-events:none;z-index:19;opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.foot{color:var(--muted);font-size:18px;text-align:center;margin-top:26px}
+.foot{position:relative;color:var(--muted);font-size:18px;text-align:center;padding:0 16px 24px}
 .foot button{all:unset;cursor:pointer;text-decoration:underline}
-.reduce *{animation:none!important}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas><div id="shade"></div>
-<canvas id="fx" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
-<div class="app">
-  <div class="bar">
-    <span class="chip hot" title="Day streak">STREAK&nbsp;<span id="streakN">0</span></span>
-    <span class="chip">DUNK&nbsp;<b id="dayN">#1</b></span>
-    <span style="flex:1"></span>
-    <span class="chip" id="hudStrikes" hidden></span>
-    <span class="chip" id="hudScore" hidden></span>
-    <button class="chip chipbtn" id="fxBtn"></button>
+<div id="scene">
+  <div class="arena" aria-hidden="true">
+    <svg class="crowd"><defs><pattern id="crowd" width="168" height="64" patternUnits="userSpaceOnUse"><rect width="168" height="64" fill="#10131d"/><g id="crowdpeople"></g></pattern></defs><rect width="100%" height="420" fill="url(#crowd)"/></svg>
+    <div class="ads"></div><div class="floor"></div><div class="shade"></div>
   </div>
 
-  <div class="title">
+  <section id="home" class="wrap" hidden>
+    <nav>
+      <span class="chip hot">STREAK&nbsp;<span id="hStreak">0</span></span>
+      <span class="chip">DUNK&nbsp;<b id="hDay">#1</b></span>
+      <span style="flex:1"></span>
+      <button class="chip" id="fxBtn" type="button"></button>
+    </nav>
     <h1 class="logo">BALL KNOWLEDGE</h1>
-    <div class="tag">THE DAILY DUNK</div>
-  </div>
-
-  <div class="grid">
-    <div class="col">
-      <div class="pnl court"><canvas id="court" width="192" height="96" aria-hidden="true"></canvas></div>
-      <div id="main"></div>
+    <p class="sub">THE DAILY DUNK</p>
+    <div class="grid">
+      <div class="col">
+        <button class="btn gold big" id="playBtn" type="button">PLAY THE DAILY DUNK ▶</button>
+        <section class="pnl how">
+          <h2 class="h2">HOW IT WORKS</h2>
+          <p>5 prompts. Name one NBA player for each before the 24-second shot clock runs out.</p>
+          <p>The fewer people who think of your answer, the deeper your shot, and the more points it's worth.</p>
+          <p>Wrong answers clank off the rim, so keep shooting. Pass if you're stuck. Each player only once a day.</p>
+        </section>
+        <div class="count" id="cd">NEXT DUNK IN --:--:--</div>
+      </div>
+      <div class="lane" id="lane" aria-hidden="true"></div>
+      <div class="col">
+        <h2 class="h2">YOUR STATS</h2>
+        <section class="pnl stats" id="stats"></section>
+        <h2 class="h2" style="margin-top:6px">SHOT CHART</h2>
+        <section class="pnl col" id="chart" style="gap:8px;padding:14px"></section>
+        <p class="small" style="margin:0">Share of players who gave the same answer.</p>
+      </div>
     </div>
-    <div class="col" id="side"></div>
-  </div>
-  <div class="sr" aria-live="polite" id="live"></div>
-  <div class="foot">Preview build · sample puzzle · rarity uses seeded day-one estimates · <button id="resetBtn">reset today</button></div>
+  </section>
+
+  <section id="game" hidden>
+    <header class="hud">
+      <button class="brand" id="homeBtn" type="button" aria-label="Ball Knowledge home">BALL KNOWLEDGE</button>
+      <div class="pips" id="pips"></div>
+      <span class="chip">PTS&nbsp;<b id="pts">0</b></span>
+    </header>
+    <div class="stage" id="stage">
+      <div class="paint" aria-hidden="true"></div>
+      <svg id="hoop" viewBox="0 0 30 45" width="240" height="360" aria-hidden="true"></svg>
+      <div class="sprite" id="def" aria-hidden="true"><div class="sway" id="defIn"></div></div>
+      <div class="sprite" id="me" aria-hidden="true"><div id="meBody"></div><div class="drib" id="drib" style="position:absolute;left:62px;top:74px"></div></div>
+      <p id="name" hidden><span></span></p>
+      <div class="sprite" id="ball" aria-hidden="true" style="left:0;top:0;width:24px;height:24px;opacity:0;z-index:2"></div>
+
+      <section class="pnl" id="panel" hidden>
+        <p class="tag" id="ptag"></p>
+        <h1 class="q" id="q"></h1>
+        <p class="qs" id="qs"></p>
+        <label for="in" class="sr">Player name</label>
+        <div class="row">
+          <input id="in" autocomplete="off" spellcheck="false" placeholder="Type a player…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg" aria-describedby="q">
+          <button class="shoot" id="sub" type="button" aria-disabled="true">SHOOT</button>
+        </div>
+        <ul class="sugg" id="sg" role="listbox" aria-label="Suggestions"></ul>
+        <div class="clock" aria-hidden="true"><div class="clockbar" id="bar"></div><b id="secs">24</b></div>
+        <p class="msg" id="msg"></p>
+        <button class="pass" id="pass" type="button">I DON'T KNOW · PASS</button>
+      </section>
+
+      <div id="rev" hidden><div><h1 id="rTier" class="pop"></h1><p class="pts pop" id="rPts"></p><p class="fl" id="rFl"></p></div></div>
+      <section class="pnl" id="revpanel" hidden>
+        <div class="rbar" id="rbar"></div><div class="rlab" id="rlab"></div>
+        <p class="rtxt" id="rtxt"></p>
+        <button class="btn cyan" id="next" type="button">NEXT PROMPT ▶</button>
+      </section>
+
+      <section class="pnl" id="res" hidden></section>
+    </div>
+  </section>
+  <div class="foot">Preview build · sample puzzle · rarity uses seeded day-one estimates · <button id="resetBtn" type="button">reset today</button></div>
 </div>
+<canvas id="fx" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
+<div class="sr" aria-live="polite" id="live"></div>
 
 <script>
 {
 const TIERS=[
- {id:1,name:"LAYUP",min:30,pts:10,emoji:"⚪",hex:"#8fa3b8",flavor:"Everybody had that one.",x:144,dur:520},
- {id:2,name:"MID-RANGE",min:15,pts:25,emoji:"🔵",hex:"#4fb3e8",flavor:"Solid pull-up. Nothing fancy.",x:118,dur:640},
- {id:3,name:"THREE",min:5,pts:50,emoji:"🟣",hex:"#7c5cff",flavor:"Splash. You know ball.",x:86,dur:760},
- {id:4,name:"DEEP THREE",min:1,pts:75,emoji:"🟠",hex:"#ff8a1f",flavor:"From way downtown.",x:56,dur:880},
- {id:5,name:"LOGO",min:0,pts:100,emoji:"🔥",hex:"#ffd23f",flavor:"Pulled up from the logo. Bang.",x:22,dur:1040}];
+ {id:1,name:"LAYUP",min:30,pts:10,emoji:"⚪",hex:"#8fa3b8",lab:"LAYUP",flavor:"EVERYBODY HAD THAT ONE."},
+ {id:2,name:"MID-RANGE",min:15,pts:25,emoji:"🔵",hex:"#4fb3e8",lab:"MID",flavor:"SOLID PULL-UP."},
+ {id:3,name:"THREE",min:5,pts:50,emoji:"🟣",hex:"#8f74ff",lab:"THREE",flavor:"SPLASH. YOU KNOW BALL."},
+ {id:4,name:"DEEP THREE",min:1,pts:75,emoji:"🟠",hex:"#ff8a1f",lab:"DEEP",flavor:"FROM WAY DOWNTOWN."},
+ {id:5,name:"LOGO",min:0,pts:100,emoji:"🔥",hex:"#ffd23f",lab:"LOGO",flavor:"PULLED UP FROM THE LOGO. BANG."}];
 const tierFor=s=>TIERS.find(t=>s>=t.min)||TIERS[4];
 const PROMPTS=[
- {q:"Name a player with 30,000+ career NBA regular-season points",a:{"LeBron James":30,"Michael Jordan":24,"Kobe Bryant":18,"Kareem Abdul-Jabbar":10,"Kevin Durant":7,"Karl Malone":5,"Dirk Nowitzki":4,"Wilt Chamberlain":2}},
- {q:"Name a player with 3 or more NBA MVP awards",a:{"Michael Jordan":26,"LeBron James":24,"Nikola Jokić":14,"Kareem Abdul-Jabbar":9,"Magic Johnson":8,"Larry Bird":8,"Wilt Chamberlain":5,"Bill Russell":4,"Moses Malone":2}},
- {q:"Name a #1 overall NBA draft pick from 2003–2014",a:{"LeBron James":22,"Anthony Davis":14,"Kyrie Irving":13,"Derrick Rose":11,"Andrew Wiggins":8,"Blake Griffin":8,"John Wall":7,"Dwight Howard":6,"Greg Oden":4,"Anthony Bennett":3,"Andrea Bargnani":2.5,"Andrew Bogut":1.5}}];
-const EXTRA=["Stephen Curry","James Harden","Shaquille O'Neal","Tim Duncan","Kevin Garnett","Dwyane Wade","Carmelo Anthony","Allen Iverson","Hakeem Olajuwon","Giannis Antetokounmpo","Steve Nash","Russell Westbrook","Chris Paul","Paul Pierce","Kawhi Leonard","Joel Embiid","Luka Dončić","Victor Wembanyama","Zion Williamson","Yao Ming","Karl-Anthony Towns","Kenyon Martin","Kwame Brown","Elton Brand","Anthony Edwards","Ben Simmons","Markelle Fultz","Deandre Ayton","Cade Cunningham","Paolo Banchero","Oscar Robertson","Elgin Baylor","Jerry West","Dominique Wilkins","Patrick Ewing","Charles Barkley","David Robinson","Scottie Pippen","Shai Gilgeous-Alexander","Jayson Tatum","Damian Lillard","Vince Carter","Ray Allen","Reggie Miller","Tracy McGrady","Pau Gasol","Jason Kidd","Isiah Thomas","Kevin Love","Paul George","Jimmy Butler","Devin Booker","Ja Morant","Trae Young","Klay Thompson","Draymond Green","Bob Pettit","George Mikan","John Stockton","Gary Payton","Alonzo Mourning","Grant Hill","Penny Hardaway","Chris Webber","Amar'e Stoudemire","Bradley Beal","Jalen Brunson"];
-const NICK={"king james":"LeBron James","bron":"LeBron James","mj":"Michael Jordan","his airness":"Michael Jordan","black mamba":"Kobe Bryant","mamba":"Kobe Bryant","kd":"Kevin Durant","slim reaper":"Kevin Durant","the mailman":"Karl Malone","mailman":"Karl Malone","the joker":"Nikola Jokić","joker":"Nikola Jokić","the big dipper":"Wilt Chamberlain","wilt the stilt":"Wilt Chamberlain","cap":"Kareem Abdul-Jabbar","ad":"Anthony Davis","the brow":"Anthony Davis","uncle drew":"Kyrie Irving","d rose":"Derrick Rose","shaq":"Shaquille O'Neal","the big o":"Oscar Robertson","greek freak":"Giannis Antetokounmpo","steph":"Stephen Curry","chef curry":"Stephen Curry","the dream":"Hakeem Olajuwon","the answer":"Allen Iverson","wemby":"Victor Wembanyama","the beard":"James Harden","larry legend":"Larry Bird","the admiral":"David Robinson","dirk":"Dirk Nowitzki","sga":"Shai Gilgeous-Alexander","ant":"Anthony Edwards","the glove":"Gary Payton"};
+ {q:"Name a player with 30,000+ career NBA points",s:"Regular season only",a:{"LeBron James":30,"Michael Jordan":24,"Kobe Bryant":18,"Kareem Abdul-Jabbar":10,"Kevin Durant":7,"Karl Malone":5,"Dirk Nowitzki":4,"Wilt Chamberlain":2}},
+ {q:"Name a player with 3 or more NBA MVP awards",s:"Regular-season MVP",a:{"Michael Jordan":26,"LeBron James":24,"Nikola Jokić":14,"Kareem Abdul-Jabbar":9,"Magic Johnson":8,"Larry Bird":8,"Wilt Chamberlain":5,"Bill Russell":4,"Moses Malone":2}},
+ {q:"Name a #1 overall NBA draft pick from 2003–2014",s:"Any of the 12 drafts",a:{"LeBron James":22,"Anthony Davis":14,"Kyrie Irving":13,"Derrick Rose":11,"Andrew Wiggins":8,"Blake Griffin":8,"John Wall":7,"Dwight Howard":6,"Greg Oden":4,"Anthony Bennett":3,"Andrea Bargnani":2.5,"Andrew Bogut":1.5}},
+ {q:"Name an NBA Finals MVP from 2010–2020",s:"11 Finals, 6 different winners",a:{"LeBron James":40,"Kawhi Leonard":18,"Kevin Durant":16,"Kobe Bryant":12,"Dirk Nowitzki":9,"Andre Iguodala":5}},
+ {q:"Name an NBA Rookie of the Year from 2015–2025",s:"11 seasons of rookies",a:{"Luka Dončić":24,"Victor Wembanyama":20,"Ja Morant":12,"Ben Simmons":9,"Karl-Anthony Towns":8,"Paolo Banchero":7,"LaMelo Ball":6,"Andrew Wiggins":5,"Scottie Barnes":4,"Stephon Castle":3,"Malcolm Brogdon":2}}];
+const N=PROMPTS.length, MAXPTS=N*100, CLOCK=24;
+const EXTRA=["Stephen Curry","James Harden","Shaquille O'Neal","Tim Duncan","Kevin Garnett","Dwyane Wade","Carmelo Anthony","Allen Iverson","Hakeem Olajuwon","Giannis Antetokounmpo","Steve Nash","Russell Westbrook","Chris Paul","Paul Pierce","Joel Embiid","Zion Williamson","Yao Ming","Kenyon Martin","Kwame Brown","Elton Brand","Anthony Edwards","Markelle Fultz","Deandre Ayton","Cade Cunningham","Oscar Robertson","Elgin Baylor","Jerry West","Dominique Wilkins","Patrick Ewing","Charles Barkley","David Robinson","Scottie Pippen","Shai Gilgeous-Alexander","Jayson Tatum","Damian Lillard","Vince Carter","Ray Allen","Reggie Miller","Tracy McGrady","Pau Gasol","Jason Kidd","Isiah Thomas","Kevin Love","Paul George","Jimmy Butler","Devin Booker","Trae Young","Klay Thompson","Draymond Green","Bob Pettit","George Mikan","John Stockton","Gary Payton","Alonzo Mourning","Grant Hill","Penny Hardaway","Chris Webber","Amar'e Stoudemire","Bradley Beal","Jalen Brunson","Tony Parker","Jaylen Brown","Cooper Flagg","Chet Holmgren","Jalen Williams","Tyrese Haliburton","Donovan Mitchell","Kyle Lowry","Manu Ginóbili","Rajon Rondo"];
+const NICK={"king james":"LeBron James","bron":"LeBron James","mj":"Michael Jordan","his airness":"Michael Jordan","black mamba":"Kobe Bryant","mamba":"Kobe Bryant","kd":"Kevin Durant","slim reaper":"Kevin Durant","the mailman":"Karl Malone","mailman":"Karl Malone","the joker":"Nikola Jokić","joker":"Nikola Jokić","the big dipper":"Wilt Chamberlain","wilt the stilt":"Wilt Chamberlain","cap":"Kareem Abdul-Jabbar","ad":"Anthony Davis","the brow":"Anthony Davis","uncle drew":"Kyrie Irving","d rose":"Derrick Rose","shaq":"Shaquille O'Neal","the big o":"Oscar Robertson","greek freak":"Giannis Antetokounmpo","steph":"Stephen Curry","chef curry":"Stephen Curry","the dream":"Hakeem Olajuwon","the answer":"Allen Iverson","wemby":"Victor Wembanyama","the beard":"James Harden","larry legend":"Larry Bird","the admiral":"David Robinson","dirk":"Dirk Nowitzki","sga":"Shai Gilgeous-Alexander","ant":"Anthony Edwards","the glove":"Gary Payton","the klaw":"Kawhi Leonard","klaw":"Kawhi Leonard","iggy":"Andre Iguodala","melo":"LaMelo Ball","kat":"Karl-Anthony Towns","ja":"Ja Morant","banchero":"Paolo Banchero"};
 const ALL=[...new Set([...PROMPTS.flatMap(p=>Object.keys(p.a)),...EXTRA])].sort();
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
 const NORM=Object.fromEntries(ALL.map(n=>[n,norm(n)]));
+const topAnswer=i=>Object.entries(PROMPTS[i].a).sort((a,b)=>b[1]-a[1])[0][0];
 
+// ---------- state ----------
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const now=new Date(), EPOCH=new Date(2026,0,1);
-const dayNo=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-EPOCH)/864e5)+1;
-const KEY="dunk-day-"+dayNo, fresh=()=>({stage:"home",idx:0,strikes:0,score:0,used:[],picks:[],bricks:[[],[],[]]});
+const now=new Date(),dayNo=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2026,0,1))/864e5)+1;
+const KEY="dunk2-day-"+dayNo;
+const fresh=()=>({view:"home",idx:0,phase:"play",score:0,used:[],res:[]});
 let S=store.get(KEY,null)||fresh();
-let L=store.get("dunk-life",{streak:0,last:0,played:0,best:0,total:0});
+let L=store.get("dunk2-life",{streak:0,last:0,played:0,best:0,total:0});
 let reduce=store.get("dunk-reduce",matchMedia("(prefers-reduced-motion: reduce)").matches);
 const save=()=>store.set(KEY,S);
-const $=s=>document.querySelector(s), main=$("#main"), side=$("#side"), live=$("#live");
-const say=t=>{live.textContent="";setTimeout(()=>live.textContent=t,30)};
+const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,30)};
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
 const streakNow=()=>(L.last===dayNo-1||L.last===dayNo)?L.streak:0;
-
-function finishDay(){
-  if(L.last===dayNo) return;
-  L.streak=L.last===dayNo-1?L.streak+1:1; L.last=dayNo; L.played++; L.total+=S.score; L.best=Math.max(L.best,S.score);
-  store.set("dunk-life",L);
-}
-function bar(){
-  $("#streakN").textContent=streakNow(); $("#dayN").textContent="#"+dayNo;
-  const inGame=S.stage==="play"||S.stage==="reveal";
-  $("#hudStrikes").hidden=$("#hudScore").hidden=!inGame;
-  $("#hudStrikes").innerHTML=`<span class="strikes" aria-label="Strikes ${S.strikes} of 3">${[0,1,2].map(i=>`<span class="sk ${i<S.strikes?"on":""}">${i<S.strikes?"X":""}</span>`).join("")}</span>`;
-  $("#hudScore").innerHTML=`PTS <b>${S.score}</b>`;
-  $("#fxBtn").textContent=reduce?"FX: LOW":"FX: ON";
-}
-$("#fxBtn").onclick=()=>{reduce=!reduce;store.set("dunk-reduce",reduce);document.documentElement.classList.toggle("reduce",reduce);bar()};
 document.documentElement.classList.toggle("reduce",reduce);
-$("#resetBtn").onclick=()=>{S=fresh();save();render()};
 
-function sidePanel(){
-  const avg=L.played?Math.round(L.total/L.played):0;
-  side.innerHTML=`
-   <div class="lbl">TODAY</div>
-   <div class="pnl"><div class="stats">
-     <div class="stat"><b>${streakNow()}</b><span>STREAK</span></div>
-     <div class="stat"><b>${L.played}</b><span>PLAYED</span></div>
-     <div class="stat"><b>${avg}</b><span>AVG</span></div>
-     <div class="stat"><b>${L.best}</b><span>BEST</span></div></div></div>
-   <div class="pnl dash count" id="cd">NEXT DUNK IN --:--:--</div>
-   <div class="lbl">SHOT CHART</div>
-   <div class="pnl">${TIERS.map((t,i)=>`<button class="trow" data-t="${i}" aria-label="Preview the ${t.name} shot">
-      <span class="sw" style="background:${t.hex}"></span><span class="tn" style="color:${t.hex}">${t.name}</span>
-      <span class="tr">${i===0?"30%+ said it":i===4?"under 1%":`${t.min}–${TIERS[i-1].min}% said it`}</span><span class="tp">${t.pts}</span></button>`).join("")}
-     <div class="note">Tap a tier to preview its shot.</div></div>`;
-  side.querySelectorAll(".trow").forEach(b=>b.onclick=()=>shoot(TIERS[+b.dataset.t]));
-  tick();
+// ---------- sprites ----------
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+function player(o){const{skin,jersey,shorts,pose="ready",num=true}=o;let a="";
+  if(pose==="shoot")a+=R(6,0,2,2,skin)+R(6,2,1,5,skin)+R(1,6,1,4,skin);
+  else if(pose==="cheer")a+=R(6,0,2,2,skin)+R(6,2,1,5,skin)+R(1,0,2,2,skin)+R(2,2,1,5,skin);
+  else if(pose==="block")a+=R(0,6,2,1,skin)+R(7,6,2,1,skin)+R(0,2,1,4,skin)+R(8,2,1,4,skin)+R(0,0,1,2,skin)+R(8,0,1,2,skin);
+  else a+=R(1,6,1,4,skin)+R(7,6,1,5,skin);
+  return R(3,2,3,1,"#1a1a1a")+R(3,3,3,2,skin)+R(pose==="block"?4:5,4,1,1,"#111")+R(4,5,1,1,skin)+R(2,6,5,5,jersey)+(num?R(4,7,1,3,"#fff"):"")+a+R(2,11,5,3,shorts)+R(3,14,1,4,skin)+R(5,14,1,4,skin)+R(2,18,2,1,"#fff")+R(5,18,2,1,"#fff");}
+const svgP=(o,w,h,flip)=>`<svg viewBox="0 0 9 19" width="${w}" height="${h}" style="display:block${flip?";transform:scaleX(-1)":""}">${player(o)}</svg>`;
+const BALL=`<svg viewBox="0 0 8 8" width="100%" height="100%" style="display:block">${R(2,0,4,8,"#e8702a")+R(0,2,8,4,"#e8702a")+R(1,1,6,6,"#e8702a")+R(0,4,8,1,"#3a1c0c")+R(4,0,1,8,"#3a1c0c")+R(2,1,1,2,"#ffa15a")}</svg>`;
+let netD="";[[18,[10,12,14,16,18]],[19,[11,13,15,17,19]],[20,[11,13,15,17]],[21,[12,14,16,18]],[22,[12,14,16]],[23,[13,15,17]]].forEach(([y,xs])=>xs.forEach(x=>netD+=`M${x} ${y}h1v1h-1z`));
+const HOOP=(netCls)=>R(14,16,2,29,"#3a4256")+R(3,0,24,16,"#e9eef4")+R(3,15,24,1,"#b9c2cc")+R(10,6,10,1,"#d9442b")+R(10,6,1,7,"#d9442b")+R(19,6,1,7,"#d9442b")+`<path class="${netCls}" id="net" fill="#f2f0ea" d="${netD}"/><g id="rim">`+R(9,16,12,1,"#d9442b")+R(9,17,12,1,"#7a1f12")+`</g>`;
+// crowd tile
+{const SK=["#f1c27d","#8d5524","#c68642","#5a3825","#e0ac69","#ffdbac"],JE=["#d9442b","#4fb3e8","#ffd23f","#7c5cff","#3ccb7f","#e8702a","#f2f0ea","#1e88e5","#c2185b","#2e3650"];let g="";
+ for(let i=0;i<7;i++){g+=R(8+24*i,4,8,8,SK[i%6])+R(4+24*i,12,16,12,JE[i%10]);g+=R(20+24*i,36,8,8,SK[(i+3)%6])+R(16+24*i,44,16,12,JE[(i+5)%10]);}
+ $("#crowdpeople").innerHTML=g;}
+
+// ---------- home ----------
+function lane(){
+  const rimY=94,defs=[{X:-150,feet:560,s:6,t:2.6,dl:0,skin:"#8d5524",jersey:"#4fb3e8",shorts:"#1e3a5f"},{X:135,feet:500,s:5,t:3.1,dl:-.9,skin:"#f1c27d",jersey:"#d9442b",shorts:"#5a1a12"},
+   {X:-70,feet:420,s:4,t:2.2,dl:-1.6,skin:"#c68642",jersey:"#ffd23f",shorts:"#2e3650"},{X:70,feet:400,s:4,t:2.9,dl:-.4,skin:"#5a3825",jersey:"#7c5cff",shorts:"#2a1a5e"}];
+  let h=`<div style="position:absolute;left:0;right:0;top:180px;bottom:0;background:repeating-linear-gradient(180deg,#c8894b 0 12px,#b57a43 12px 24px)"></div>
+   <div style="position:absolute;left:calc(50% - 90px);top:180px;width:180px;height:230px;background:rgba(232,112,42,.35);border:4px solid #f2f0ea;border-top:0"></div>
+   <div style="position:absolute;left:calc(50% - 160px);top:300px;width:320px;height:200px;border:4px dashed #f2f0ea;border-top:0;border-radius:0 0 160px 160px;opacity:.8"></div>
+   <svg viewBox="0 0 30 45" width="120" height="180" style="position:absolute;left:calc(50% - 60px);top:30px">${HOOP("netsway")}</svg>`;
+  for(const d of defs){const s=d.s,flip=d.X>0,w=9*s,hh=19*s,top=d.feet-hh,hx=d.X+(flip?2:7)*s,b=3*s,bl=hx-b/2,bt=top-b+s,dx=-hx,dy=(rimY-b)-bt,pk=Math.min(dy,-12)-40-Math.abs(dx)*.15,dn=dy+60,left=d.X-w/2;
+    h+=`<div style="position:absolute;left:calc(50% + ${left+s}px);top:${d.feet-s}px;width:${w-2*s}px;height:${2*s}px;background:rgba(0,0,0,.3)"></div>
+     <div class="jp" style="position:absolute;left:calc(50% + ${left}px);top:${top}px;--t:${d.t}s;--dl:${d.dl}s">${svgP({...d,pose:"shoot"},w,hh,flip)}</div>
+     <div class="bx" style="position:absolute;left:calc(50% + ${bl}px);top:${bt}px;width:${b}px;height:${b}px;--t:${d.t}s;--dl:${d.dl}s;--dx:${dx}px;--dy:${dy}px;--pk:${pk}px;--dn:${dn}px"><div class="by" style="width:100%;height:100%">${BALL}</div></div>`;}
+  $("#lane").innerHTML=h;
 }
-function tick(){const el=$("#cd"); if(!el) return; const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1000),p=v=>String(v).padStart(2,"0");
-  el.textContent=`NEXT DUNK IN ${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`;}
-setInterval(tick,1000);
-
-function render(){bar();sidePanel();({home,play,reveal,results})[S.stage]();}
-
 function home(){
-  const done=S.picks.length===3||S.strikes>=3, mid=!done&&(S.picks.length||S.strikes);
-  main.innerHTML=`<div class="col">
-    <button class="btn play" id="go">${done?"TODAY'S RESULT ▶":mid?"CONTINUE ▶":"PLAY THE DAILY DUNK ▶"}</button>
-    <div class="pnl how">
-      <div class="lbl">HOW IT WORKS</div>
-      <p>3 prompts. Name one NBA player for each.</p>
-      <p>The fewer people who think of your answer, the deeper your shot, and the more points it's worth.</p>
-      <p>3 strikes for the whole day. Each player only once.</p>
-    </div></div>`;
-  $("#go").onclick=()=>{S.stage=done?"results":"play";save();render()};
+  $("#scene").classList.add("home");
+  const done=S.res.length===N;
+  $("#hStreak").textContent=streakNow();$("#hDay").textContent="#"+dayNo;
+  $("#playBtn").textContent=done?"TODAY'S RESULT ▶":S.res.length?"CONTINUE ▶":"PLAY THE DAILY DUNK ▶";
+  const avg=L.played?Math.round(L.total/L.played):0;
+  $("#stats").innerHTML=[[streakNow(),"STREAK"],[L.played,"PLAYED"],[avg,"AVG"],[L.best,"BEST"]].map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join("");
+  $("#chart").innerHTML=TIERS.map((t,i)=>`<div class="trow"><span class="sw" style="background:${t.hex}"></span><span class="tn" style="color:${t.hex}">${t.name}</span><span class="tr">${i===0?"30%+":i===4?"under 1%":t.min+"–"+TIERS[i-1].min+"%"}</span><span class="tp">${t.pts}</span></div>`).join("");
+  fxLabel();
+}
+$("#playBtn").onclick=()=>{S.view="game";if(S.res.length===N)S.phase="results";save();show()};
+$("#homeBtn").onclick=()=>{stopClock();S.view="home";if(S.phase!=="results")S.phase=S.res.length>S.idx?"reveal":"play";save();show()};
+const fxLabel=()=>$("#fxBtn").textContent=reduce?"FX: LOW":"FX: ON";
+$("#fxBtn").onclick=()=>{reduce=!reduce;store.set("dunk-reduce",reduce);document.documentElement.classList.toggle("reduce",reduce);fxLabel()};
+$("#resetBtn").onclick=()=>{stopClock();S=fresh();save();show()};
+setInterval(()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1e3),p=v=>String(v).padStart(2,"0");$("#cd").textContent=`NEXT DUNK IN ${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`},1000);
+
+// ---------- game ----------
+const stage=$("#stage"),me=$("#me"),def=$("#def"),ballEl=$("#ball");
+$("#hoop").innerHTML=HOOP("");ballEl.innerHTML=BALL;$("#drib").innerHTML=`<div style="width:24px;height:24px">${BALL}</div>`;
+const ME={skin:"#8d5524",jersey:"#e8702a",shorts:"#141826"},DEF={skin:"#f1c27d",jersey:"#2e3650",shorts:"#10131d",num:false};
+const setMe=p=>$("#meBody").innerHTML=svgP({...ME,pose:p},72,152);
+const setDef=p=>$("#defIn").innerHTML=svgP({...DEF,pose:p},63,133);
+function layout(){const W=stage.clientWidth;
+  const mx=Math.max(16,W/2-300),my=W<600?740:600;me.style.left=mx+"px";me.style.top=my+"px";
+  def.style.left=(W/2-31)+"px";def.style.top="284px";
+  const nm=$("#name");nm.style.left=Math.max(0,mx+36-100)+"px";nm.style.top=(my+164)+"px";}
+addEventListener("resize",()=>{layout();sizeFx()});
+const rim=()=>({x:stage.clientWidth/2,y:10+16*8+4});
+const hand=()=>({x:parseFloat(me.style.left)+56,y:parseFloat(me.style.top)+4});
+
+function pipsHTML(){return `PROMPT ${Math.min(S.idx+1,N)}/${N} `+PROMPTS.map((_,i)=>{const r=S.res[i];const c=r?(r.miss?"#ff4d4f":TIERS[r.tier-1].hex):(i===S.idx&&S.phase!=="results"?"#e8702a":"");return `<span class="pip" style="${c?"background:"+c:""}"></span>`}).join("")}
+function hud(){$("#pips").innerHTML=pipsHTML();$("#pts").textContent=S.score;}
+
+function game(){
+  $("#scene").classList.remove("home");layout();hud();
+  ["#panel","#rev","#revpanel","#res","#name"].forEach(s=>$(s).hidden=true);
+  ballEl.style.opacity=0;setDef("block");def.querySelector("#defIn").className="sway";
+  if(S.phase==="results"){setMe("cheer");$("#drib").hidden=true;results();return}
+  if(S.phase==="reveal"){reveal(false);return}
+  setMe("ready");$("#drib").hidden=false;prompt();
 }
 
-function play(){
-  const p=PROMPTS[S.idx]; let sel=null,hi=-1,list=[];
-  main.innerHTML=`<div class="pnl" id="pc">
-    <div class="prog"><span>PROMPT ${S.idx+1}/3</span><span class="pips">${[0,1,2].map(i=>`<span class="pip ${i<=S.idx?"on":""}"></span>`).join("")}</span></div>
-    <p class="q" id="pq">${esc(p.q)}</p>
-    <label for="in" class="sr">Player name</label>
-    <input id="in" autocomplete="off" spellcheck="false" placeholder="Type a player…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg" aria-describedby="pq">
-    <ul class="sugg" id="sg" role="listbox"></ul>
-    <button class="btn orange mt" id="sub" disabled>SHOOT</button>
-    <div class="hint" id="hint"></div></div>`;
-  const inp=$("#in"),sg=$("#sg"),sub=$("#sub"),hint=$("#hint");
-  const setHint=()=>hint.textContent=S.bricks[S.idx].length?"Bricked: "+S.bricks[S.idx].join(", "):"Pick a player from the list, then shoot.";
-  setHint(); if(!matchMedia("(pointer:coarse)").matches) inp.focus();
-  const draw=()=>{sg.innerHTML=list.map((n,i)=>{const u=S.used.includes(n);return `<li role="option" id="o${i}" data-i="${i}" class="${u?"used":""}" aria-disabled="${u}" aria-selected="${i===hi}"><span>${esc(n)}</span>${u?'<span class="u">USED</span>':""}</li>`}).join("");
-    inp.setAttribute("aria-expanded",list.length?"true":"false"); inp.setAttribute("aria-activedescendant",hi>=0?"o"+hi:"");
-    sg.querySelectorAll("li").forEach(li=>li.onmousedown=e=>{e.preventDefault();const n=list[+li.dataset.i];if(!S.used.includes(n))pick(n)});};
-  const search=()=>{const q=norm(inp.value);sel=null;sub.disabled=true;hi=-1;
-    if(q.length<2){list=[];return draw()}
-    const nick=NICK[q];
-    list=ALL.map(n=>{const v=NORM[n];let r=v.startsWith(q)?0:v.split(" ").some(w=>w.startsWith(q))?1:v.includes(q)?2:9;if(nick===n)r=-1;return[r,n]})
-      .filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).slice(0,innerWidth<600?5:8).map(x=>x[1]);
-    hi=list.findIndex(n=>!S.used.includes(n));draw();};
-  const pick=n=>{sel=n;inp.value=n;list=[];draw();sub.disabled=false;sub.focus()};
-  inp.oninput=search;
-  inp.onkeydown=e=>{
-    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!list.length)return;const d=e.key==="ArrowDown"?1:-1;let i=hi;
-      for(let k=0;k<list.length;k++){i=(i+d+list.length)%list.length;if(!S.used.includes(list[i]))break}hi=i;draw()}
-    else if(e.key==="Enter"){e.preventDefault();if(sel)submit();else if(hi>=0)pick(list[hi])}
-    else if(e.key==="Escape"){list=[];draw()}};
-  sub.onclick=submit;
-  function submit(){
-    if(!sel)return; sub.disabled=true; const share=p.a[sel];
-    if(share===undefined){
-      S.strikes++;S.bricks[S.idx].push(sel);S.used.push(sel);save();bar();brick();
-      const pc=$("#pc");pc.classList.remove("shake");void pc.offsetWidth;pc.classList.add("shake");
-      say(`${sel} is a brick. Strike ${S.strikes} of 3.`);
-      if(S.strikes>=3){setTimeout(()=>{S.stage="results";save();render()},reduce?300:1100);return}
-      setHint();inp.value="";sel=null;inp.focus();return;
-    }
-    const t=tierFor(share);S.used.push(sel);S.picks[S.idx]={name:sel,share,tier:t.id};S.score+=t.pts;S.stage="reveal";save();render();shoot(t);
+// prompt / input
+let sel=null,hi=-1,list=[],clockT=0,left=CLOCK,busy=false;
+function prompt(){
+  const p=PROMPTS[S.idx];sel=null;hi=-1;list=[];busy=false;
+  $("#ptag").textContent=`PROMPT ${S.idx+1} OF ${N} · THE DAILY DUNK #${dayNo}`;
+  $("#q").textContent=p.q;$("#qs").textContent=p.s;
+  const inp=$("#in");inp.value="";drawSugg();setSub();msg("");
+  $("#panel").hidden=false;
+  if(!matchMedia("(pointer:coarse)").matches)inp.focus();
+  startClock();
+}
+function msg(t,bad){const m=$("#msg");m.textContent=t;m.className="msg"+(bad?" bad":"")}
+function setSub(){$("#sub").setAttribute("aria-disabled",sel?"false":"true")}
+function drawSugg(){const sg=$("#sg"),inp=$("#in");
+  sg.innerHTML=list.map((n,i)=>{const u=S.used.includes(n);return `<li role="option" id="o${i}" data-i="${i}" class="${u?"used":""}" aria-disabled="${u}" aria-selected="${i===hi}"><span>${esc(n)}</span>${u?'<span class="u">USED</span>':""}</li>`}).join("");
+  inp.setAttribute("aria-expanded",list.length?"true":"false");inp.setAttribute("aria-activedescendant",hi>=0?"o"+hi:"");
+  sg.querySelectorAll("li").forEach(li=>li.onmousedown=e=>{e.preventDefault();const n=list[+li.dataset.i];if(!S.used.includes(n))pick(n)});}
+function search(){const q=norm($("#in").value);sel=null;setSub();hi=-1;
+  if(q.length<2){list=[];return drawSugg()}
+  const nick=NICK[q];
+  list=ALL.map(n=>{const v=NORM[n];let r=v.startsWith(q)?0:v.split(" ").some(w=>w.startsWith(q))?1:v.includes(q)?2:9;if(nick===n)r=-1;return[r,n]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).slice(0,innerWidth<600?4:6).map(x=>x[1]);
+  hi=list.findIndex(n=>!S.used.includes(n));drawSugg();}
+function pick(n){sel=n;$("#in").value=n;list=[];drawSugg();setSub();$("#sub").focus()}
+$("#in").oninput=search;
+$("#in").onkeydown=e=>{
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!list.length)return;const d=e.key==="ArrowDown"?1:-1;let i=hi;for(let k=0;k<list.length;k++){i=(i+d+list.length)%list.length;if(!S.used.includes(list[i]))break}hi=i;drawSugg()}
+  else if(e.key==="Enter"){e.preventDefault();if(sel)submit();else if(hi>=0)pick(list[hi]);else if(list.length===0&&$("#in").value.trim().length>1)msg("Pick a player from the list.",true)}
+  else if(e.key==="Escape"){list=[];drawSugg()}};
+$("#sub").onclick=()=>{if(sel)submit();else msg("Pick a player from the list first.",true)};
+$("#pass").onclick=()=>{if(!busy)miss("pass")};
+
+function startClock(){stopClock();left=CLOCK;tickClock();clockT=setInterval(()=>{left--;tickClock();if(left<=0){stopClock();if(!busy)miss("clock")}},1000)}
+function stopClock(){clearInterval(clockT)}
+function tickClock(){const segs=24;$("#bar").innerHTML=Array.from({length:segs},(_,i)=>`<i class="${i<left?"":"off"}" style="${left<=5&&i<left?"background:#ff4d4f":""}"></i>`).join("");$("#secs").textContent=left;$("#secs").style.color=left<=5?"#ff4d4f":""}
+
+async function submit(){
+  if(busy||!sel)return;const p=PROMPTS[S.idx],name=sel,share=p.a[name];
+  S.used.push(name);save();sel=null;setSub();$("#in").value="";
+  if(share===undefined){
+    busy=true;msg(`${name}: brick. Not a valid answer, try another.`,true);say(`${name} is not a valid answer. Try another.`);
+    await shot("brick");busy=false;
+    const pn=$("#panel");pn.classList.remove("shake");void pn.offsetWidth;pn.classList.add("shake");
+    if(left>0)$("#in").focus();return;
+  }
+  busy=true;stopClock();const t=tierFor(share);
+  S.res[S.idx]={name,share,tier:t.id};S.score+=t.pts;S.phase="reveal";save();
+  $("#panel").hidden=true;await shot("make",t);hud();reveal(true);
+}
+async function miss(kind){
+  busy=true;stopClock();S.res[S.idx]={miss:kind};S.phase="reveal";save();
+  $("#panel").hidden=true;await shot("block");hud();reveal(true);
+}
+
+// shot animation
+function arc(a,b,h,n=22){const k=[];for(let i=0;i<=n;i++){const t=i/n;k.push({transform:`translate(${a.x+(b.x-a.x)*t-12}px,${a.y+(b.y-a.y)*t-h*4*t*(1-t)-12}px)`})}return k}
+const run=(el,kf,dur,opt={})=>reduce?Promise.resolve():el.animate(kf,{duration:dur,fill:"forwards",easing:"linear",...opt}).finished;
+async function shot(kind,t){
+  if(reduce){if(kind==="make")celebrate(t);return}
+  const h0=hand(),r=rim();$("#drib").hidden=true;setMe("shoot");
+  ballEl.style.opacity=1;ballEl.style.transform=`translate(${h0.x-12}px,${h0.y+40}px)`;
+  run(me,[{transform:"translateY(0)"},{transform:"translateY(-18px)"},{transform:"translateY(0)"}],600,{easing:"steps(4)"});
+  await run(ballEl,arc({x:h0.x,y:h0.y+40},h0,0,6),120);
+  if(kind==="make"){
+    const H=120+t.id*25;
+    setTimeout(()=>{setDef("block");run(def,[{transform:"translateY(0)"},{transform:"translateY(-26px)"},{transform:"translateY(0)"}],500,{easing:"steps(4)"})},(560+t.id*70)*.6);
+    await run(ballEl,arc(h0,{x:r.x,y:r.y-14},H),560+t.id*70);
+    $("#net").animate([{transform:"scaleY(1)"},{transform:"scaleY(1.35)"},{transform:"scaleY(.9)"},{transform:"scaleY(1)"}],{duration:380,easing:"steps(4)"});
+    await run(ballEl,[{transform:`translate(${r.x-12}px,${r.y-26}px)`,opacity:1},{transform:`translate(${r.x-12}px,${r.y+40}px)`,opacity:1},{transform:`translate(${r.x-12}px,${r.y+60}px)`,opacity:0}],320);
+    setMe("cheer");celebrate(t);
+  }else if(kind==="brick"){
+    await run(ballEl,arc(h0,{x:r.x-44,y:r.y-8},130),640);
+    $("#rim").animate([{transform:"translateY(0)"},{transform:"translateY(1px)"},{transform:"translateY(-1px)"},{transform:"translateY(0)"}],{duration:240,easing:"steps(4)"});
+    flash("#ff4d4f",[.15,0,.08,0]);const [sx,sy]=scr(r.x-44,r.y);burst(8,["#c8894b","#a3adc4"],sx,sy,3);
+    await run(ballEl,arc({x:r.x-44,y:r.y-8},{x:r.x-170,y:600},60),620);
+    ballEl.style.opacity=0;setMe("ready");$("#drib").hidden=false;
+  }else{
+    const mid={x:(h0.x+r.x)/2+40,y:r.y+60};
+    setDef("block");run(def,[{transform:"translateY(0)"},{transform:"translateY(-70px)"},{transform:"translateY(-70px)"},{transform:"translateY(0)"}],700,{easing:"steps(5)"});
+    await run(ballEl,arc(h0,mid,90),380);
+    flash("#ff4d4f",[.2,0,.1,0]);const [sx,sy]=scr(mid.x,mid.y);burst(10,["#f2f0ea","#ff4d4f"],sx,sy,4);
+    await run(ballEl,arc(mid,{x:stage.clientWidth-40,y:520},50),520);ballEl.style.opacity=0;setMe("ready");
   }
 }
-
-function reveal(){
-  const r=S.picks[S.idx],t=TIERS[r.tier-1],last=S.idx===2;
-  main.innerHTML=`<div class="pnl">
-    <div class="prog"><span>PROMPT ${S.idx+1}/3</span><span style="color:${t.hex}">+${t.pts} PTS</span></div>
-    <div class="pct">${esc(PROMPTS[S.idx].q)}</div>
-    <div class="ans pop">${esc(r.name.toUpperCase())}</div>
-    <div class="badge pop" style="color:${t.hex};animation-delay:.12s"><i style="background:${t.hex}">${t.id}</i>${t.name}<span class="sr"> tier ${t.id} of 5</span></div>
-    <div class="flv">${t.flavor}</div>
-    <div class="pct"><b>${r.share}%</b> of players said ${esc(r.name.split(" ").slice(-1)[0])}.</div>
-    <button class="btn yellow mt" id="nx">${last?"FINAL SCORE ▶":"NEXT PROMPT ▶"}</button></div>`;
-  say(`${r.name}. ${t.name}, tier ${t.id} of 5. ${r.share} percent of players said it. Plus ${t.pts} points.`);
-  $("#nx").focus();
-  $("#nx").onclick=()=>{if(last)S.stage="results";else{S.idx++;S.stage="play"}save();render()};
-}
-
-const shareLine=()=>`Ball Knowledge · Daily Dunk #${dayNo} 🏀 ${S.score}/300\n`+[0,1,2].map(i=>"🧱".repeat(S.bricks[i].length)+(S.picks[i]?TIERS[S.picks[i].tier-1].emoji:"⬛")).join(" · ");
-function results(){
-  finishDay(); bar(); sidePanel();
-  main.innerHTML=`<div class="pnl gold res">
-    <div class="prog"><span>${S.strikes>=3?"STRUCK OUT":"FINAL"}</span><span>DUNK #${dayNo}</span></div>
-    <div class="big" id="big">0</div><div class="pct" style="margin:6px 0 10px">out of 300</div>
-    ${[0,1,2].map(i=>{const p=S.picks[i],t=p&&TIERS[p.tier-1],b=S.bricks[i].length;
-      return `<div class="row"><div><div class="qq">${esc(PROMPTS[i].q)}</div><div class="aa">${p?esc(p.name):"—"}${b?` <span class="qq">(${b} brick${b>1?"s":""})</span>`:""}</div></div>
-      <div class="tt" style="color:${t?t.hex:"var(--muted)"}">${t?t.name:"NO SHOT"}</div></div>`}).join("")}
-    <div class="share">${esc(shareLine())}</div>
-    <button class="btn orange" id="sh">SHARE RESULT</button></div>`;
-  const big=$("#big"),T=S.score,t0=performance.now(),d=reduce?1:900;
-  (function roll(t){const k=Math.min(1,(t-t0)/d);big.textContent=Math.round(T*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(roll)})(t0);
-  say(`Final score ${S.score} out of 300.`);
-  $("#sh").onclick=async()=>{const txt=shareLine(),b=$("#sh");
-    try{await navigator.share({text:txt})}catch(e){try{await navigator.clipboard.writeText(txt);b.textContent="COPIED!"}catch(e2){b.textContent="COPY THE TEXT ABOVE"}}};
-  if(S.score>0&&!reduce) confetti(70);
-}
-
-// pixel arena background
-const bg=$("#bg"),bx=bg.getContext("2d");
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const JER=["#d9442b","#e8702a","#4fb3e8","#7c5cff","#ffd23f","#3ccb7f","#f2f0ea","#2e3650","#c2185b","#1e88e5"];
-const SKIN=["#f1c27d","#c68642","#8d5524","#e0ac69","#5a3825","#ffdbac"];
-let lights=[];
-function drawBg(){
-  const w=Math.ceil(innerWidth/6),h=Math.ceil(innerHeight/6);bg.width=w;bg.height=h;seed=7;
-  const floorY=Math.round(h*.62);
-  bx.fillStyle="#10131d";bx.fillRect(0,0,w,floorY);
-  for(let y=2;y<floorY-6;y+=4){for(let x=(y/4)%2?1:3;x<w;x+=4){
-    if(rnd()<.12) continue;
-    bx.fillStyle=SKIN[Math.floor(rnd()*SKIN.length)];bx.fillRect(x,y,2,2);
-    bx.fillStyle=JER[Math.floor(rnd()*JER.length)];bx.fillRect(x-1,y+2,4,2);}}
-  bx.fillStyle="#1d2333";bx.fillRect(0,floorY-6,w,6);
-  for(let x=0;x<w;x+=12){bx.fillStyle=["#d9442b","#ffd23f","#4fb3e8"][(x/12)%3];bx.fillRect(x+2,floorY-4,8,2)}
-  for(let y=floorY;y<h;y+=3){bx.fillStyle=(y/3)%2?"#a8703d":"#b57a43";bx.fillRect(0,y,w,3)}
-  for(let y=floorY;y<h;y+=3) for(let x=((y*7)%23);x<w;x+=23){bx.fillStyle="#8a5a2b";bx.fillRect(x,y,1,3)}
-  bx.fillStyle="rgba(242,240,234,.55)";
-  for(let a=0;a<=Math.PI;a+=.01){bx.fillRect(Math.round(w/2+Math.cos(a)*w*.32),Math.round(floorY+4+Math.sin(a)*(h-floorY)*.7),1,1)}
-  lights=[];for(let i=0;i<Math.max(8,w/10);i++)lights.push([Math.floor(rnd()*w),Math.floor(rnd()*(floorY-8))]);
-}
-drawBg();
-setInterval(()=>{if(reduce||!lights.length)return;const [x,y]=lights[Math.floor(Math.random()*lights.length)];bx.fillStyle="#fff";bx.fillRect(x,y,1,1);
-  setTimeout(()=>{bx.fillStyle=JER[Math.floor(Math.random()*JER.length)];bx.fillRect(x,y,1,1)},180)},260);
-
-// pixel court + shot
-const cv=$("#court"),c=cv.getContext("2d"),W=192,H=96,FL=60;
-const BALL=["..oooo..",".hoodoo.","hhodoooo","dddddddd","ooodoooo","ooodoodo",".oodooo.","..oooo.."];
-const BC={o:"#e8702a",h:"#ffa15a",d:"#3a1c0c"};
-const crowd=[];seed=3;
-for(let y=6;y<FL-14;y+=5)for(let x=(y%2)?2:4;x<W;x+=5) if(rnd()>.1) crowd.push([x,y,SKIN[Math.floor(rnd()*6)],JER[Math.floor(rnd()*JER.length)]]);
-const ball={x:118,y:80,f:0};let rimOff=0,netK=0;
-function scene(){
-  c.fillStyle="#0f121c";c.fillRect(0,0,W,FL);
-  for(const [x,y,s,j] of crowd){c.fillStyle=s;c.fillRect(x,y,2,2);c.fillStyle=j;c.fillRect(x-1,y+2,4,2)}
-  c.fillStyle="#1d2333";c.fillRect(0,FL-8,W,8);
-  for(let x=0;x<W;x+=16){c.fillStyle=["#d9442b","#ffd23f","#4fb3e8"][(x/16)%3];c.fillRect(x+3,FL-5,10,2)}
-  for(let y=FL;y<H;y+=4){c.fillStyle=(y/4)%2?"#b57a43":"#c8894b";c.fillRect(0,y,W,4)}
-  for(let y=FL;y<H;y+=4)for(let x=(y*5)%29;x<W;x+=29){c.fillStyle="#8a5a2b";c.fillRect(x,y,1,4)}
-  c.fillStyle="#f2f0ea";
-  for(let a=Math.PI/2;a<=Math.PI*1.5;a+=.012)c.fillRect(Math.round(172+Math.cos(a)*74),Math.round(76+Math.sin(a)*14),1,1);
-  for(let a=Math.PI/2;a<=Math.PI*1.5;a+=.02)c.fillRect(Math.round(172+Math.cos(a)*36),Math.round(76+Math.sin(a)*10),1,1);
-  for(let a=0;a<Math.PI*2;a+=.03)c.fillRect(Math.round(22+Math.cos(a)*16),Math.round(84+Math.sin(a)*6),1,1);
-  c.fillStyle="#ff8a1f";c.fillRect(17,83,11,3);
-  c.fillStyle="#3a4256";c.fillRect(184,22,3,H-22);c.fillRect(178,30,7,2);
-  c.fillStyle="#e9eef4";c.fillRect(176,14,3,30);c.fillStyle="#d9442b";c.fillRect(176,24,3,1);
-  const ry=36+rimOff,st=Math.round(netK*3);
-  c.fillStyle="#f2f0ea";
-  for(let r=0;r<8+st;r++){const inset=Math.floor(r/3),y=ry+2+r;for(let x=161+inset;x<=173-inset;x+=2)c.fillRect(x+((r%2)?1:0),y,1,1)}
-  c.fillStyle="#d9442b";c.fillRect(159,ry,17,2);c.fillStyle="#7a1f12";c.fillRect(159,ry+2,17,1);
-}
-function drawBall(){const fl=ball.f%2;for(let r=0;r<8;r++)for(let q=0;q<8;q++){const ch=BALL[r][fl?7-q:q];if(ch!=="."){c.fillStyle=BC[ch];c.fillRect(Math.round(ball.x)-4+q,Math.round(ball.y)-4+r,1,1)}}}
-function frame(){scene();c.fillStyle="rgba(0,0,0,.35)";const sh=Math.max(2,8-Math.round((84-ball.y)/10));c.fillRect(Math.round(ball.x-sh/2),86,sh,2);drawBall();}
-let raf=0;
-function tween(x0,y0,x1,y1,h,dur,done){cancelAnimationFrame(raf);const t0=performance.now();
-  (function f(t){const k=Math.min(1,(t-t0)/dur);ball.x=x0+(x1-x0)*k;ball.y=y0+(y1-y0)*k-h*4*k*(1-k);ball.f=Math.floor(k*dur/70);frame();
-    if(k<1)raf=requestAnimationFrame(f);else done&&done()})(t0);}
-function steps(vals,ms,set){let n=0;const iv=setInterval(()=>{set(n<vals.length?vals[n]:0);n++;frame();if(n>vals.length)clearInterval(iv)},ms)}
-const ripple=()=>steps([1,.6,1,.3],70,v=>netK=v), wobble=()=>steps([1,-1,1],60,v=>rimOff=v);
-const toScreen=(x,y)=>{const r=cv.getBoundingClientRect();return[r.left+x*r.width/W,r.top+y*r.height/H]};
-function shoot(t){
-  if(reduce){ball.x=167;ball.y=50;frame();return}
-  const x0=t.x,h=22+(167-x0)*.18;
-  tween(x0,80,167,32,h,t.dur,()=>{ripple();tween(167,32,167,52,0,220,()=>tween(167,52,160,82,6,380));celebrate(t)});
-}
-function brick(){
-  flashBg("#ff4d4f");
-  if(reduce)return;
-  tween(118,80,160,33,30,620,()=>{wobble();const [sx,sy]=toScreen(160,36);burst(8,["#c8894b","#8e99b3"],sx,sy,3);tween(160,33,128,82,20,560)});
-}
-function celebrate(t){
-  if(reduce)return;const [sx,sy]=toScreen(167,36);
+const scr=(x,y)=>{const b=stage.getBoundingClientRect();return[b.left+x,b.top+y]};
+function celebrate(t){if(reduce)return;const r=rim(),[sx,sy]=scr(r.x,r.y);
   if(t.id>=2)burst([0,0,10,24,44,70][t.id],[t.hex,"#ffffff",t.id===5?"#ff8a1f":t.hex],sx,sy,3+t.id);
-  if(t.id===4)flashBg(t.hex);
-  if(t.id===5){flashBg("#ffd23f",[.4,0,.25,0]);confetti(90);try{navigator.vibrate&&navigator.vibrate([20,40,30])}catch(e){}}
+  if(t.id===4)flash(t.hex,[.15,0,.08,0]);
+  if(t.id===5){flash("#ffd23f",[.4,0,.25,0]);confetti(90)}}
+
+function reveal(fresh){
+  const r=S.res[S.idx],last=S.idx===N-1;
+  $("#panel").hidden=true;$("#drib").hidden=true;
+  const rv=$("#rev"),tier=$("#rTier");rv.hidden=false;
+  if(r.miss){tier.textContent=r.miss==="pass"?"REJECTED!":"SHOT CLOCK VIOLATION";tier.style.color="#ff4d4f";tier.style.fontSize=r.miss==="clock"?"clamp(18px,3.4vw,40px)":"";
+    $("#rPts").textContent="+0";$("#rPts").style.color="#ff4d4f";$("#rFl").textContent=r.miss==="pass"?"YOU PASSED. THE D GOT A HAND ON IT.":"TIME'S UP.";
+    setMe("ready");setDef("cheer");$("#name").hidden=true;
+    $("#rbar").innerHTML="";$("#rlab").innerHTML="";
+    $("#rtxt").innerHTML=`Most players said <b>${esc(topAnswer(S.idx))}</b>.`;
+    say(`${r.miss==="pass"?"Passed":"Shot clock violation"}. No points. Most players said ${topAnswer(S.idx)}.`);
+  }else{const t=TIERS[r.tier-1];
+    tier.textContent=t.name;tier.style.color=t.hex;tier.style.fontSize="";
+    $("#rPts").textContent="+"+t.pts;$("#rPts").style.color="";$("#rFl").textContent=t.flavor;
+    setMe("cheer");setDef("ready");
+    const nm=$("#name");nm.hidden=false;nm.querySelector("span").textContent=r.name;
+    $("#rbar").innerHTML=TIERS.map(x=>`<span class="${x.id===t.id?"on":""}" style="background:${x.hex}"></span>`).join("");
+    $("#rlab").innerHTML=TIERS.map(x=>`<span class="${x.id===t.id?"on":""}">${x.lab}</span>`).join("");
+    const oneIn=Math.max(2,Math.round(100/r.share));
+    $("#rtxt").innerHTML=`About <b>1 in ${oneIn}</b> players said ${esc(r.name.split(" ").slice(-1)[0])} (${r.share}%).`;
+    say(`${r.name}. ${t.name}, tier ${t.id} of 5. ${r.share} percent of players said it. Plus ${t.pts} points.`);
+  }
+  [$("#rTier"),$("#rPts")].forEach(e=>{e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")});
+  $("#next").textContent=last?"FINAL SCORE ▶":"NEXT PROMPT ▶";
+  $("#revpanel").hidden=false;$("#next").focus();
 }
-function flashBg(col,seq=[.18,0,.1,0]){const f=$("#flash");f.style.background=col;let n=0;const iv=setInterval(()=>{f.style.opacity=n<seq.length?seq[n]:0;if(++n>seq.length)clearInterval(iv)},70)}
+$("#next").onclick=()=>{
+  if(S.idx>=N-1){S.phase="results";finishDay()}else{S.idx++;S.phase="play"}
+  save();game();};
 
-// pixel particles
-const fx=$("#fx"),g=fx.getContext("2d"),PX=4;const P=[];let run=false;
-function sizeFx(){fx.width=Math.ceil(innerWidth/PX);fx.height=Math.ceil(innerHeight/PX)}
-sizeFx();addEventListener("resize",()=>{drawBg();sizeFx()});
-function burst(n,cols,x,y,sp){for(let i=0;i<n&&P.length<220;i++){const a=Math.random()*Math.PI*2,v=sp*(.3+Math.random())/PX;
-  P.push({x:x/PX,y:y/PX,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.5,gv:.05,life:1,dec:.015+Math.random()*.02,s:Math.random()<.3?2:1,c:cols[i%cols.length]})}go()}
-function confetti(n){for(let i=0;i<n&&P.length<220;i++)P.push({x:Math.random()*fx.width,y:-Math.random()*30,vx:(Math.random()-.5)*.3,vy:.3+Math.random()*.6,gv:.005,life:1,dec:.004+Math.random()*.004,s:Math.random()<.5?2:1,c:["#ffd23f","#ff8a1f","#7c5cff","#4fb3e8","#3ccb7f","#f2f0ea"][i%6]});go()}
-function go(){if(run)return;run=true;let last=performance.now();
+// results
+const RANKS=[[.75,"MVP","Nobody in the building knows ball like you."],[.55,"ALL-STAR","Deep cuts all day."],[.35,"STARTER","Solid minutes. A few heads turned."],[.15,"ROLE PLAYER","You did your job."],[0,"BENCH WARMER","Tomorrow's another game."]];
+function finishDay(){if(L.last===dayNo)return;L.streak=L.last===dayNo-1?L.streak+1:1;L.last=dayNo;L.played++;L.total+=S.score;L.best=Math.max(L.best,S.score);store.set("dunk2-life",L)}
+const shareLine=()=>`Ball Knowledge · Daily Dunk #${dayNo} 🏀 ${S.score}/${MAXPTS}\n`+S.res.map(r=>r.miss?"❌":TIERS[r.tier-1].emoji).join("");
+function results(){
+  finishDay();hud();
+  const pct=S.score/MAXPTS,[,rank,line]=RANKS.find(r=>pct>=r[0]);
+  const made=S.res.filter(r=>!r.miss),rare=made.slice().sort((a,b)=>a.share-b.share)[0];
+  const el=$("#res");el.hidden=false;
+  el.innerHTML=`<p class="tag" style="text-align:center">DAILY DUNK #${dayNo} COMPLETE</p>
+   <p class="rank">${rank}</p><p class="small" style="margin:0">${line}</p>
+   <p class="total" id="tot">0</p>
+   <div class="chips">${S.res.map(r=>r.miss?`<span style="background:#ff4d4f">0</span>`:`<span style="background:${TIERS[r.tier-1].hex}">${TIERS[r.tier-1].pts}</span>`).join("")}</div>
+   <p class="small" style="margin:12px 0 0">${made.length} of ${N} made${rare?` · rarest pick <span style="color:var(--gold)">${esc(rare.name)}</span> (${rare.share}%)`:""}</p>
+   <p class="small" style="margin:4px 0 0">Streak: ${streakNow()} day${streakNow()===1?"":"s"}</p>
+   <div class="share">${esc(shareLine())}</div>
+   <button class="btn gold" id="sh" type="button">SHARE RESULT</button>
+   <button class="btn dark" id="bh" type="button" style="margin-top:12px">BACK HOME</button>`;
+  const tot=$("#tot"),T=S.score,t0=performance.now(),d=reduce?1:900;
+  (function roll(t){const k=Math.min(1,(t-t0)/d);tot.textContent=Math.round(T*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(roll)})(t0);
+  say(`Final score ${S.score} out of ${MAXPTS}. Rank: ${rank}.`);
+  $("#sh").onclick=async()=>{const txt=shareLine(),b=$("#sh");try{await navigator.share({text:txt})}catch(e){try{await navigator.clipboard.writeText(txt);b.textContent="COPIED!"}catch(e2){b.textContent="COPY THE TEXT ABOVE"}}};
+  $("#bh").onclick=()=>{S.view="home";save();show()};
+  if(S.score>0&&!reduce)confetti(70);
+}
+
+// ---------- pixel fx ----------
+const fx=$("#fx"),g=fx.getContext("2d"),PX=4,P=[];let runFx=false;
+function sizeFx(){fx.width=Math.ceil(innerWidth/PX);fx.height=Math.ceil(innerHeight/PX)}sizeFx();
+function burst(n,cols,x,y,sp){for(let i=0;i<n&&P.length<220;i++){const a=Math.random()*Math.PI*2,v=sp*(.3+Math.random())/PX;P.push({x:x/PX,y:y/PX,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.5,gv:.05,life:1,dec:.015+Math.random()*.02,s:Math.random()<.3?2:1,c:cols[i%cols.length]})}go()}
+function confetti(n){for(let i=0;i<n&&P.length<220;i++)P.push({x:Math.random()*fx.width,y:-Math.random()*30,vx:(Math.random()-.5)*.3,vy:.3+Math.random()*.6,gv:.005,life:1,dec:.004+Math.random()*.004,s:Math.random()<.5?2:1,c:["#ffd23f","#ff8a1f","#8f74ff","#4fb3e8","#3ccb7f","#f2f0ea"][i%6]});go()}
+function go(){if(runFx)return;runFx=true;let last=performance.now();
   (function f(t){const dt=Math.min(33,t-last)/16.7;last=t;g.clearRect(0,0,fx.width,fx.height);
-    for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=p.gv*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=p.dec*dt;
-      if(p.life<=0||p.y>fx.height+4){P.splice(i,1);continue}
-      if(p.life<.3&&(Math.floor(t/60)%2))continue;
-      g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
-    if(P.length)requestAnimationFrame(f);else{run=false;g.clearRect(0,0,fx.width,fx.height)}})(last)}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=p.gv*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=p.dec*dt;if(p.life<=0||p.y>fx.height+4){P.splice(i,1);continue}if(p.life<.3&&(Math.floor(t/60)%2))continue;g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
+    if(P.length)requestAnimationFrame(f);else{runFx=false;g.clearRect(0,0,fx.width,fx.height)}})(last)}
+function flash(col,seq){if(reduce)return;const f=$("#flash");f.style.background=col;let n=0;const iv=setInterval(()=>{f.style.opacity=n<seq.length?seq[n]:0;if(++n>seq.length)clearInterval(iv)},70)}
 
-frame();
-render();
+function show(){
+  const g=S.view==="game";$("#home").hidden=g;$("#game").hidden=!g;
+  if(g)game();else home();
+}
+lane();show();
 }
 </script>
 </body>
