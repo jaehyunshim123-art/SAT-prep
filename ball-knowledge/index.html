@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ball Knowledge Daily</title>
-<meta name="claude:search" content="A pixel-art daily basketball trivia game called The Daily Dunk: five NBA prompts a day, each against an NBA-style LED shot clock on top of the backboard, where every correct player you name is scored by how rare it is, from Layup to Logo three. A living pixel arena with a reacting crowd, courtside fans and photographers, defenders with faces who get beaten or block your shot, practice shooters on the home screen, and a results card with a rank and an emoji share line. Similar to daily sports trivia and Wordle-style puzzle games.">
+<meta name="claude:search" content="A pixel-art daily basketball trivia game called The Daily Dunk: seven NBA and WNBA prompts a day, plus bonus rounds, each against an NBA-style LED shot clock on top of the backboard, where every correct player you name is scored by how rare it is, from Layup to Logo three. A living pixel arena with a reacting crowd, courtside fans and photographers, defenders with faces who get beaten or block your shot, practice shooters on the home screen, and a results card with a rank and an emoji share line. Similar to daily sports trivia and Wordle-style puzzle games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
@@ -139,7 +139,7 @@ input::placeholder{color:#6b7591}
         <button class="btn gold big" id="playBtn" type="button">PLAY THE DAILY DUNK ▶</button>
         <section class="pnl how">
           <h2 class="h2">HOW IT WORKS</h2>
-          <p>5 prompts. Name one NBA player for each before the 24-second shot clock hits zero.</p>
+          <p>7 prompts. Name one NBA player for each before the 24-second shot clock hits zero.</p>
           <p>Every prompt is you against a defender at the three-point line. A common answer gets you a layup. Rarer answers get a dunk, an ankle breaker, a deep three, or a shot from the logo.</p>
           <p>A wrong answer is a brick, so keep shooting. Pass and you get blocked. Let the clock run out and it's an airball.</p>
         </section>
@@ -238,9 +238,7 @@ const BANK=[
  {id:"wmvp",q:"Name a WNBA MVP from 2015–2025",s:"WNBA regular-season MVP",a:{"A'ja Wilson":40,"Breanna Stewart":22,"Elena Delle Donne":14,"Sylvia Fowles":9,"Nneka Ogwumike":8,"Jonquel Jones":7}},
  {id:"wroy",q:"Name a WNBA Rookie of the Year from 2018–2025",s:"8 seasons",a:{"Caitlin Clark":42,"Paige Bueckers":16,"A'ja Wilson":14,"Aliyah Boston":9,"Napheesa Collier":8,"Rhyne Howard":6,"Michaela Onyenwere":2,"Crystal Dangerfield":0.9}},
  {id:"wpick",q:"Name a WNBA #1 overall pick from 2016–2025",s:"10 drafts",a:{"Caitlin Clark":36,"Paige Bueckers":16,"A'ja Wilson":12,"Breanna Stewart":10,"Sabrina Ionescu":9,"Aliyah Boston":6,"Kelsey Plum":4,"Rhyne Howard":3,"Jackie Young":2,"Charli Collier":0.8}},
- {id:"wfmvp",q:"Name a WNBA Finals MVP from 2016–2025",s:"10 Finals",a:{"A'ja Wilson":30,"Breanna Stewart":22,"Candace Parker":14,"Sylvia Fowles":9,"Jonquel Jones":8,"Chelsea Gray":7,"Kahleah Copper":5,"Emma Meesseman":3}},
  {id:"wchamp",k:"wteam",q:"Name a WNBA champion team from 2015–2025",s:"11 titles",a:{"Las Vegas Aces":36,"New York Liberty":18,"Seattle Storm":16,"Minnesota Lynx":14,"Chicago Sky":7,"Los Angeles Sparks":5,"Washington Mystics":4}},
- {id:"w4",k:"wteam",q:"Name a WNBA franchise with 4 championships",s:"Three teams are tied",a:{"Minnesota Lynx":38,"Seattle Storm":34,"Houston Comets":28}},
  {id:"champ1025",k:"team",q:"Name an NBA champion from 2010–2025",s:"16 Finals",a:{"Golden State Warriors":30,"Los Angeles Lakers":18,"Miami Heat":12,"Boston Celtics":9,"Cleveland Cavaliers":8,"Denver Nuggets":6,"Oklahoma City Thunder":5,"Milwaukee Bucks":4,"San Antonio Spurs":3,"Toronto Raptors":3,"Dallas Mavericks":2}},
  {id:"titles6",k:"team",q:"Name an NBA franchise with 6 or more championships",s:"All-time titles",a:{"Boston Celtics":35,"Los Angeles Lakers":33,"Chicago Bulls":20,"Golden State Warriors":12}},
  {id:"notitle",k:"team",q:"Name a current NBA franchise that has never won an NBA title",s:"ABA titles don't count",a:{"Los Angeles Clippers":22,"Phoenix Suns":18,"Utah Jazz":14,"Minnesota Timberwolves":10,"Orlando Magic":9,"Charlotte Hornets":8,"Memphis Grizzlies":7,"New Orleans Pelicans":5,"Indiana Pacers":4,"Brooklyn Nets":3}},
@@ -255,7 +253,7 @@ const BANK=[
 const BYID=Object.fromEntries(BANK.map(p=>[p.id,p])),ORIG=["pts30k","mvp3","pick0314","fmvp1020","roy1525"];
 const NBA_TEAMS=["Atlanta Hawks","Boston Celtics","Brooklyn Nets","Charlotte Hornets","Chicago Bulls","Cleveland Cavaliers","Dallas Mavericks","Denver Nuggets","Detroit Pistons","Golden State Warriors","Houston Rockets","Indiana Pacers","Los Angeles Clippers","Los Angeles Lakers","Memphis Grizzlies","Miami Heat","Milwaukee Bucks","Minnesota Timberwolves","New Orleans Pelicans","New York Knicks","Oklahoma City Thunder","Orlando Magic","Philadelphia 76ers","Phoenix Suns","Portland Trail Blazers","Sacramento Kings","San Antonio Spurs","Toronto Raptors","Utah Jazz","Washington Wizards"];
 const WNBA_TEAMS=["Atlanta Dream","Chicago Sky","Connecticut Sun","Dallas Wings","Golden State Valkyries","Indiana Fever","Las Vegas Aces","Los Angeles Sparks","Minnesota Lynx","New York Liberty","Phoenix Mercury","Seattle Storm","Washington Mystics","Houston Comets","Detroit Shock","Sacramento Monarchs"];
-const N=5,MAXPTS=N*100,CLOCK=24,ROUNDS=Math.floor(BANK.length/N);
+const N=7,MAXPTS=N*100,CLOCK=24,ROUNDS=Math.floor(BANK.length/N);
 const EXTRA=["Stephen Curry","James Harden","Shaquille O'Neal","Tim Duncan","Kevin Garnett","Dwyane Wade","Carmelo Anthony","Allen Iverson","Hakeem Olajuwon","Giannis Antetokounmpo","Steve Nash","Russell Westbrook","Chris Paul","Paul Pierce","Joel Embiid","Zion Williamson","Yao Ming","Kenyon Martin","Kwame Brown","Elton Brand","Anthony Edwards","Markelle Fultz","Deandre Ayton","Cade Cunningham","Oscar Robertson","Elgin Baylor","Jerry West","Dominique Wilkins","Patrick Ewing","Charles Barkley","David Robinson","Scottie Pippen","Shai Gilgeous-Alexander","Jayson Tatum","Damian Lillard","Vince Carter","Ray Allen","Reggie Miller","Tracy McGrady","Pau Gasol","Jason Kidd","Isiah Thomas","Kevin Love","Paul George","Jimmy Butler","Devin Booker","Trae Young","Klay Thompson","Draymond Green","Bob Pettit","George Mikan","John Stockton","Gary Payton","Alonzo Mourning","Grant Hill","Penny Hardaway","Chris Webber","Amar'e Stoudemire","Bradley Beal","Jalen Brunson","Tony Parker","Jaylen Brown","Cooper Flagg","Chet Holmgren","Jalen Williams","Tyrese Haliburton","Donovan Mitchell","Kyle Lowry","Manu Ginóbili","Rajon Rondo"];
 const NICK={"king james":"LeBron James","bron":"LeBron James","mj":"Michael Jordan","his airness":"Michael Jordan","black mamba":"Kobe Bryant","mamba":"Kobe Bryant","kd":"Kevin Durant","slim reaper":"Kevin Durant","the mailman":"Karl Malone","mailman":"Karl Malone","the joker":"Nikola Jokić","joker":"Nikola Jokić","the big dipper":"Wilt Chamberlain","wilt the stilt":"Wilt Chamberlain","cap":"Kareem Abdul-Jabbar","ad":"Anthony Davis","the brow":"Anthony Davis","uncle drew":"Kyrie Irving","d rose":"Derrick Rose","shaq":"Shaquille O'Neal","the big o":"Oscar Robertson","greek freak":"Giannis Antetokounmpo","steph":"Stephen Curry","chef curry":"Stephen Curry","the dream":"Hakeem Olajuwon","the answer":"Allen Iverson","wemby":"Victor Wembanyama","the beard":"James Harden","larry legend":"Larry Bird","the admiral":"David Robinson","dirk":"Dirk Nowitzki","sga":"Shai Gilgeous-Alexander","ant":"Anthony Edwards","the glove":"Gary Payton","the klaw":"Kawhi Leonard","klaw":"Kawhi Leonard","iggy":"Andre Iguodala","melo":"LaMelo Ball","kat":"Karl-Anthony Towns","ja":"Ja Morant"};
 const PLAYERS=[...new Set([...BANK.filter(p=>!p.k).flatMap(p=>Object.keys(p.a)),...EXTRA])].sort();
@@ -270,15 +268,16 @@ const topAnswer=i=>Object.entries(Q(i).a).sort((a,b)=>b[1]-a[1])[0][0];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const now=new Date(),dayNo=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2026,0,1))/864e5)+1;
 // one daily dunk, then bonus rounds drawn from the rest of the bank (shuffled per day)
-const keyOf=r=>"dunk3-day-"+dayNo+(r>1?"-r"+r:"");
+const keyOf=r=>"dunk4-day-"+dayNo+(r>1?"-r"+r:"");
 function dayPerm(){let x=dayNo*7919+13;const rnd=()=>(x=(x*16807)%2147483647)/2147483647,ids=BANK.map(p=>p.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids}
-function pickQs(r){let used=[];for(let k=1;k<r;k++)used=used.concat((store.get(keyOf(k),null)||{}).q||[]);return dayPerm().filter(id=>!used.includes(id)).slice(0,N)}
+function pickQs(r){let used=[];for(let k=1;k<r;k++)used=used.concat((store.get(keyOf(k),null)||{}).q||[]);const out=[];let w=0;for(const id of dayPerm()){if(used.includes(id)||out.length>=N)continue;if(WNBA.has(id)){if(w||(dayNo+r)%2)continue;w++}out.push(id)}return out}
+const WNBA=new Set(["wmvp","wroy","wpick","wchamp"]); // WNBA: at most one prompt, in every other round
 const fresh=(r=1)=>({view:"home",idx:0,phase:"play",score:0,res:[],round:r,q:pickQs(r)});
-function load(r){let st=store.get(keyOf(r),null);if(st&&!st.q){st.q=ORIG.slice();st.round=1}return st||fresh(r)}
-let S=load(store.get("dunk3-cur-"+dayNo,1));
+function load(r){const st=store.get(keyOf(r),null);return st&&st.q&&st.q.length===N?st:fresh(r)}
+let S=load(store.get("dunk4-cur-"+dayNo,1));
 let L=store.get("dunk2-life",{streak:0,last:0,played:0,best:0,total:0});
 let reduce=store.get("dunk-reduce",matchMedia("(prefers-reduced-motion: reduce)").matches);
-const save=()=>{store.set(keyOf(S.round),S);store.set("dunk3-cur-"+dayNo,S.round)};
+const save=()=>{store.set(keyOf(S.round),S);store.set("dunk4-cur-"+dayNo,S.round)};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,30)};
