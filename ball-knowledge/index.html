@@ -210,29 +210,55 @@ const TIERS=[
  {id:4,name:"DEEP THREE",min:1,pts:75,emoji:"🟠",hex:"#ff8a1f",lab:"DEEP",flavor:"STEP-BACK FROM WAY DOWNTOWN. BANG."},
  {id:5,name:"LOGO SHOT",min:0,pts:100,emoji:"🔥",hex:"#ffd23f",lab:"LOGO",flavor:"STEPPED BACK TO THE LOGO. NOTHING BUT NET."}];
 const tierFor=s=>TIERS.find(t=>s>=t.min)||TIERS[4];
-const PROMPTS=[
- {q:"Name a player with 30,000+ career NBA points",s:"Regular season only",a:{"LeBron James":30,"Michael Jordan":24,"Kobe Bryant":18,"Kareem Abdul-Jabbar":10,"Kevin Durant":7,"Karl Malone":5,"Dirk Nowitzki":4,"Wilt Chamberlain":2}},
- {q:"Name a player with 3 or more NBA MVP awards",s:"Regular-season MVP",a:{"Michael Jordan":26,"LeBron James":24,"Nikola Jokić":14,"Kareem Abdul-Jabbar":9,"Magic Johnson":8,"Larry Bird":8,"Wilt Chamberlain":5,"Bill Russell":4,"Moses Malone":2}},
- {q:"Name a #1 overall NBA draft pick from 2003–2014",s:"Any of the 12 drafts",a:{"LeBron James":22,"Anthony Davis":14,"Kyrie Irving":13,"Derrick Rose":11,"Andrew Wiggins":8,"Blake Griffin":8,"John Wall":7,"Dwight Howard":6,"Greg Oden":4,"Anthony Bennett":3,"Andrea Bargnani":2.5,"Andrew Bogut":0.8}},
- {q:"Name an NBA Finals MVP from 2010–2020",s:"11 Finals, 6 different winners",a:{"LeBron James":40,"Kawhi Leonard":18,"Kevin Durant":16,"Kobe Bryant":12,"Dirk Nowitzki":9,"Andre Iguodala":5}},
- {q:"Name an NBA Rookie of the Year from 2015–2025",s:"11 seasons of rookies",a:{"Luka Dončić":24,"Victor Wembanyama":20,"Ja Morant":12,"Ben Simmons":9,"Karl-Anthony Towns":8,"Paolo Banchero":7,"LaMelo Ball":6,"Andrew Wiggins":5,"Scottie Barnes":4,"Stephon Castle":3,"Malcolm Brogdon":2}}];
-const N=PROMPTS.length,MAXPTS=N*100,CLOCK=24;
+const BANK=[
+ {id:"pts30k",q:"Name a player with 30,000+ career NBA points",s:"Regular season only",a:{"LeBron James":30,"Michael Jordan":24,"Kobe Bryant":18,"Kareem Abdul-Jabbar":10,"Kevin Durant":7,"Karl Malone":5,"Dirk Nowitzki":4,"Wilt Chamberlain":2}},
+ {id:"mvp3",q:"Name a player with 3 or more NBA MVP awards",s:"Regular-season MVP",a:{"Michael Jordan":26,"LeBron James":24,"Nikola Jokić":14,"Kareem Abdul-Jabbar":9,"Magic Johnson":8,"Larry Bird":8,"Wilt Chamberlain":5,"Bill Russell":4,"Moses Malone":2}},
+ {id:"pick0314",q:"Name a #1 overall NBA draft pick from 2003–2014",s:"Any of the 12 drafts",a:{"LeBron James":22,"Anthony Davis":14,"Kyrie Irving":13,"Derrick Rose":11,"Andrew Wiggins":8,"Blake Griffin":8,"John Wall":7,"Dwight Howard":6,"Greg Oden":4,"Anthony Bennett":3,"Andrea Bargnani":2.5,"Andrew Bogut":0.8}},
+ {id:"fmvp1020",q:"Name an NBA Finals MVP from 2010–2020",s:"11 Finals, 6 different winners",a:{"LeBron James":40,"Kawhi Leonard":18,"Kevin Durant":16,"Kobe Bryant":12,"Dirk Nowitzki":9,"Andre Iguodala":5}},
+ {id:"roy1525",q:"Name an NBA Rookie of the Year from 2015–2025",s:"11 seasons of rookies",a:{"Luka Dončić":24,"Victor Wembanyama":20,"Ja Morant":12,"Ben Simmons":9,"Karl-Anthony Towns":8,"Paolo Banchero":7,"LaMelo Ball":6,"Andrew Wiggins":5,"Scottie Barnes":4,"Stephon Castle":3,"Malcolm Brogdon":2}},
+ {id:"fmvp2125",q:"Name an NBA Finals MVP from 2021–2025",s:"5 Finals, 5 different winners",a:{"Stephen Curry":32,"Nikola Jokić":22,"Giannis Antetokounmpo":20,"Jaylen Brown":14,"Shai Gilgeous-Alexander":12}},
+ {id:"mvp0010",q:"Name an NBA MVP from 2000–2010",s:"Regular-season MVP, 11 awards",a:{"LeBron James":28,"Kobe Bryant":20,"Tim Duncan":13,"Shaquille O'Neal":11,"Allen Iverson":9,"Steve Nash":8,"Dirk Nowitzki":6,"Kevin Garnett":5}},
+ {id:"mvp1125",q:"Name an NBA MVP from 2011–2025",s:"Regular-season MVP, 15 awards",a:{"Stephen Curry":22,"LeBron James":18,"Nikola Jokić":16,"Giannis Antetokounmpo":11,"Kevin Durant":8,"Shai Gilgeous-Alexander":7,"James Harden":6,"Russell Westbrook":5,"Derrick Rose":4,"Joel Embiid":3}},
+ {id:"pick1525",q:"Name a #1 overall NBA draft pick from 2015–2025",s:"11 drafts",a:{"Victor Wembanyama":26,"Zion Williamson":20,"Cooper Flagg":14,"Anthony Edwards":10,"Ben Simmons":7,"Karl-Anthony Towns":6,"Paolo Banchero":5,"Cade Cunningham":4,"Markelle Fultz":4,"Deandre Ayton":3,"Zaccharie Risacher":0.9}},
+ {id:"dpoy1025",q:"Name a Defensive Player of the Year from 2010–2025",s:"16 awards",a:{"Rudy Gobert":24,"Kawhi Leonard":16,"Draymond Green":14,"Dwight Howard":12,"Giannis Antetokounmpo":10,"Marcus Smart":6,"Jaren Jackson Jr.":5,"Evan Mobley":4,"Marc Gasol":3,"Joakim Noah":2.5,"Tyson Chandler":2}},
+ {id:"score1025",q:"Name an NBA scoring champion from 2010–2025",s:"Points per game leader",a:{"Kevin Durant":26,"James Harden":18,"Stephen Curry":15,"Joel Embiid":10,"Luka Dončić":9,"Russell Westbrook":8,"Shai Gilgeous-Alexander":7,"Carmelo Anthony":5}},
+ {id:"smoy1525",q:"Name a Sixth Man of the Year from 2015–2025",s:"Best player off the bench",a:{"Lou Williams":24,"Jamal Crawford":14,"Tyler Herro":13,"Jordan Clarkson":10,"Eric Gordon":8,"Montrezl Harrell":7,"Malcolm Brogdon":6,"Payton Pritchard":5,"Naz Reid":4}},
+ {id:"mip1525",q:"Name a Most Improved Player from 2015–2025",s:"11 awards",a:{"Giannis Antetokounmpo":22,"Ja Morant":15,"Jimmy Butler":13,"Pascal Siakam":9,"Tyrese Maxey":8,"Victor Oladipo":7,"Julius Randle":6,"Lauri Markkanen":5,"Brandon Ingram":4,"Dyson Daniels":3,"CJ McCollum":2}},
+ {id:"roy0014",q:"Name an NBA Rookie of the Year from 2000–2014",s:"15 seasons, two co-winners",a:{"LeBron James":26,"Kevin Durant":16,"Chris Paul":11,"Derrick Rose":9,"Blake Griffin":8,"Kyrie Irving":7,"Damian Lillard":6,"Pau Gasol":4,"Amar'e Stoudemire":3,"Brandon Roy":2.5,"Tyreke Evans":2,"Michael Carter-Williams":1.5,"Elton Brand":1.2,"Emeka Okafor":1,"Ben Gordon":0.9,"Steve Francis":0.8,"Mike Miller":0.7}},
+ {id:"fmvp3",q:"Name a player with 3 or more Finals MVP awards",s:"Only five players have done it",a:{"Michael Jordan":36,"LeBron James":30,"Shaquille O'Neal":14,"Tim Duncan":12,"Magic Johnson":8}},
+ {id:"mvp2",q:"Name a player with exactly 2 NBA MVP awards",s:"Regular-season MVP",a:{"Stephen Curry":34,"Giannis Antetokounmpo":28,"Steve Nash":16,"Tim Duncan":12,"Karl Malone":8,"Bob Pettit":2}},
+ {id:"ast10",q:"Name a top-10 all-time NBA assists leader",s:"Career regular-season assists",a:{"Chris Paul":20,"John Stockton":18,"LeBron James":16,"Magic Johnson":14,"Jason Kidd":10,"Steve Nash":8,"Russell Westbrook":6,"Isiah Thomas":4,"Oscar Robertson":3,"Mark Jackson":1}},
+ {id:"reb5",q:"Name a top-5 all-time NBA rebounds leader",s:"Career regular-season rebounds",a:{"Wilt Chamberlain":40,"Bill Russell":28,"Kareem Abdul-Jabbar":17,"Moses Malone":9,"Elvin Hayes":6}},
+ {id:"gsw4",q:"Name a Warriors player on all four title teams (2015, 2017, 2018, 2022)",s:"The dynasty core",a:{"Stephen Curry":38,"Klay Thompson":28,"Draymond Green":24,"Andre Iguodala":10}},
+ {id:"hsmvp",q:"Name an MVP who went pro straight out of high school",s:"No college",a:{"LeBron James":40,"Kobe Bryant":30,"Kevin Garnett":24,"Moses Malone":6}},
+ {id:"dpoy2",q:"Name a player with 2 or more Defensive Player of the Year awards",s:"Any era",a:{"Rudy Gobert":20,"Dwight Howard":16,"Kawhi Leonard":14,"Ben Wallace":12,"Dikembe Mutombo":11,"Dennis Rodman":8,"Hakeem Olajuwon":7,"Alonzo Mourning":6,"Sidney Moncrief":3,"Mark Eaton":3}},
+ {id:"intlmvp",q:"Name an NBA MVP born outside the 50 U.S. states",s:"Regular-season MVP",a:{"Nikola Jokić":24,"Giannis Antetokounmpo":22,"Dirk Nowitzki":15,"Shai Gilgeous-Alexander":12,"Steve Nash":10,"Hakeem Olajuwon":8,"Joel Embiid":6,"Tim Duncan":3}},
+ {id:"dunk1025",q:"Name a Slam Dunk Contest winner from 2010–2025",s:"All-Star Saturday",a:{"Zach LaVine":24,"Mac McClung":18,"Blake Griffin":14,"Donovan Mitchell":10,"Nate Robinson":8,"Derrick Jones Jr.":6,"Obi Toppin":5,"John Wall":4,"Terrence Ross":3,"Anfernee Simons":2,"Glenn Robinson III":1.5,"Hamidou Diallo":1.2,"Jeremy Evans":0.8}},
+ {id:"three1025",q:"Name a Three-Point Contest winner from 2010–2025",s:"All-Star Saturday",a:{"Stephen Curry":26,"Damian Lillard":14,"Klay Thompson":12,"Devin Booker":10,"Kyrie Irving":8,"Karl-Anthony Towns":6,"Tyler Herro":5,"Buddy Hield":4,"Kevin Love":3,"Paul Pierce":3,"Eric Gordon":2,"Joe Harris":2,"Marco Belinelli":1.5,"James Jones":0.8}},
+ {id:"spurs4",q:"Name a Spur who won 4 or more titles with San Antonio",s:"The Big Three era",a:{"Tim Duncan":48,"Tony Parker":28,"Manu Ginóbili":24}}];
+const BYID=Object.fromEntries(BANK.map(p=>[p.id,p])),ORIG=["pts30k","mvp3","pick0314","fmvp1020","roy1525"];
+const N=5,MAXPTS=N*100,CLOCK=24,ROUNDS=Math.floor(BANK.length/N);
 const EXTRA=["Stephen Curry","James Harden","Shaquille O'Neal","Tim Duncan","Kevin Garnett","Dwyane Wade","Carmelo Anthony","Allen Iverson","Hakeem Olajuwon","Giannis Antetokounmpo","Steve Nash","Russell Westbrook","Chris Paul","Paul Pierce","Joel Embiid","Zion Williamson","Yao Ming","Kenyon Martin","Kwame Brown","Elton Brand","Anthony Edwards","Markelle Fultz","Deandre Ayton","Cade Cunningham","Oscar Robertson","Elgin Baylor","Jerry West","Dominique Wilkins","Patrick Ewing","Charles Barkley","David Robinson","Scottie Pippen","Shai Gilgeous-Alexander","Jayson Tatum","Damian Lillard","Vince Carter","Ray Allen","Reggie Miller","Tracy McGrady","Pau Gasol","Jason Kidd","Isiah Thomas","Kevin Love","Paul George","Jimmy Butler","Devin Booker","Trae Young","Klay Thompson","Draymond Green","Bob Pettit","George Mikan","John Stockton","Gary Payton","Alonzo Mourning","Grant Hill","Penny Hardaway","Chris Webber","Amar'e Stoudemire","Bradley Beal","Jalen Brunson","Tony Parker","Jaylen Brown","Cooper Flagg","Chet Holmgren","Jalen Williams","Tyrese Haliburton","Donovan Mitchell","Kyle Lowry","Manu Ginóbili","Rajon Rondo"];
 const NICK={"king james":"LeBron James","bron":"LeBron James","mj":"Michael Jordan","his airness":"Michael Jordan","black mamba":"Kobe Bryant","mamba":"Kobe Bryant","kd":"Kevin Durant","slim reaper":"Kevin Durant","the mailman":"Karl Malone","mailman":"Karl Malone","the joker":"Nikola Jokić","joker":"Nikola Jokić","the big dipper":"Wilt Chamberlain","wilt the stilt":"Wilt Chamberlain","cap":"Kareem Abdul-Jabbar","ad":"Anthony Davis","the brow":"Anthony Davis","uncle drew":"Kyrie Irving","d rose":"Derrick Rose","shaq":"Shaquille O'Neal","the big o":"Oscar Robertson","greek freak":"Giannis Antetokounmpo","steph":"Stephen Curry","chef curry":"Stephen Curry","the dream":"Hakeem Olajuwon","the answer":"Allen Iverson","wemby":"Victor Wembanyama","the beard":"James Harden","larry legend":"Larry Bird","the admiral":"David Robinson","dirk":"Dirk Nowitzki","sga":"Shai Gilgeous-Alexander","ant":"Anthony Edwards","the glove":"Gary Payton","the klaw":"Kawhi Leonard","klaw":"Kawhi Leonard","iggy":"Andre Iguodala","melo":"LaMelo Ball","kat":"Karl-Anthony Towns","ja":"Ja Morant"};
-const ALL=[...new Set([...PROMPTS.flatMap(p=>Object.keys(p.a)),...EXTRA])].sort();
+const ALL=[...new Set([...BANK.flatMap(p=>Object.keys(p.a)),...EXTRA])].sort();
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
 const NORM=Object.fromEntries(ALL.map(n=>[n,norm(n)]));
-const topAnswer=i=>Object.entries(PROMPTS[i].a).sort((a,b)=>b[1]-a[1])[0][0];
+const Q=i=>BYID[S.q[i]];
+const topAnswer=i=>Object.entries(Q(i).a).sort((a,b)=>b[1]-a[1])[0][0];
 
 // ================= state =================
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const now=new Date(),dayNo=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2026,0,1))/864e5)+1;
-const KEY="dunk3-day-"+dayNo;
-const fresh=()=>({view:"home",idx:0,phase:"play",score:0,used:[],res:[]});
-let S=store.get(KEY,null)||fresh();
+// one daily dunk, then bonus rounds drawn from the rest of the bank (shuffled per day)
+const keyOf=r=>"dunk3-day-"+dayNo+(r>1?"-r"+r:"");
+function dayPerm(){let x=dayNo*7919+13;const rnd=()=>(x=(x*16807)%2147483647)/2147483647,ids=BANK.map(p=>p.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids}
+function pickQs(r){let used=[];for(let k=1;k<r;k++)used=used.concat((store.get(keyOf(k),null)||{}).q||[]);return dayPerm().filter(id=>!used.includes(id)).slice(0,N)}
+const fresh=(r=1)=>({view:"home",idx:0,phase:"play",score:0,res:[],round:r,q:pickQs(r)});
+function load(r){let st=store.get(keyOf(r),null);if(st&&!st.q){st.q=ORIG.slice();st.round=1}return st||fresh(r)}
+let S=load(store.get("dunk3-cur-"+dayNo,1));
 let L=store.get("dunk2-life",{streak:0,last:0,played:0,best:0,total:0});
 let reduce=store.get("dunk-reduce",matchMedia("(prefers-reduced-motion: reduce)").matches);
-const save=()=>store.set(KEY,S);
+const save=()=>{store.set(keyOf(S.round),S);store.set("dunk3-cur-"+dayNo,S.round)};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,30)};
@@ -386,7 +412,7 @@ function lane(){
 function home(){
   $("#scene").classList.add("home");
   $("#hStreak").textContent=streakNow();$("#hDay").textContent="#"+dayNo;
-  $("#playBtn").textContent=S.res.length===N?"TODAY'S RESULT ▶":S.res.length?"CONTINUE ▶":"PLAY THE DAILY DUNK ▶";
+  $("#playBtn").textContent=S.res.length===N?(S.round>1?"BONUS RESULT ▶":"TODAY'S RESULT ▶"):S.round>1?"PLAY BONUS ROUND "+(S.round-1)+" ▶":S.res.length?"CONTINUE ▶":"PLAY THE DAILY DUNK ▶";
   const avg=L.played?Math.round(L.total/L.played):0;
   $("#stats").innerHTML=[[streakNow(),"STREAK"],[L.played,"PLAYED"],[avg,"AVG"],[L.best,"BEST"]].map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join("");
   $("#chart").innerHTML=TIERS.map((t,i)=>`<div class="trow"><span class="sw" style="background:${t.hex}"></span><span class="tn" style="color:${t.hex}">${t.name}</span><span class="tr">${i===0?"30%+":i===4?"under 1%":t.min+"–"+TIERS[i-1].min+"%"}</span><span class="tp">${t.pts}</span></div>`).join("");
@@ -396,7 +422,7 @@ $("#playBtn").onclick=()=>{S.view="game";if(S.res.length===N)S.phase="results";s
 $("#homeBtn").onclick=()=>{if(seqOn)return;stopClock();S.view="home";save();show()};
 const fxLabel=()=>$("#fxBtn").textContent=reduce?"FX: LOW":"FX: ON";
 $("#fxBtn").onclick=()=>{reduce=!reduce;store.set("dunk-reduce",reduce);document.documentElement.classList.toggle("reduce",reduce);fxLabel()};
-$("#resetBtn").onclick=()=>{if(seqOn)return;stopClock();S=fresh();save();show()};
+$("#resetBtn").onclick=()=>{if(seqOn)return;stopClock();for(let r=1;r<=ROUNDS;r++)try{localStorage.removeItem(keyOf(r))}catch(e){}S=fresh(1);save();show()};
 setInterval(()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1e3),p=v=>String(v).padStart(2,"0");$("#cd").textContent=`NEXT DUNK IN ${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`},1000);
 
 // ================= stage geometry =================
@@ -459,7 +485,7 @@ function idleScene(){
   defenders[0].el.style.zIndex=1;
   place(me,G.line);setMe("idle","mad");dribble(true);ballEl.style.opacity=0;$("#name").hidden=true;
 }
-function pipsHTML(){return `PROMPT ${Math.min(S.idx+1,N)}/${N} `+PROMPTS.map((_,i)=>{const r=S.res[i];const c=r?(r.miss?"#ff4d4f":TIERS[r.tier-1].hex):(i===S.idx&&S.phase!=="results"?"#e8702a":"");return `<span class="pip" style="${c?"background:"+c:""}"></span>`}).join("")}
+function pipsHTML(){return `PROMPT ${Math.min(S.idx+1,N)}/${N} `+S.q.map((_,i)=>{const r=S.res[i];const c=r?(r.miss?"#ff4d4f":TIERS[r.tier-1].hex):(i===S.idx&&S.phase!=="results"?"#e8702a":"");return `<span class="pip" style="${c?"background:"+c:""}"></span>`}).join("")}
 function hud(){$("#pips").innerHTML=pipsHTML();$("#pts").textContent=S.score}
 function game(){
   $("#scene").classList.remove("home");
@@ -473,8 +499,8 @@ function game(){
 // prompt + input
 let sel=null,hi=-1,list=[],clockT=0,deadline=0,left=CLOCK,busy=false,lastShown="";
 function prompt(){
-  const p=PROMPTS[S.idx];sel=null;hi=-1;list=[];busy=false;
-  $("#ptag").textContent=`PROMPT ${S.idx+1} OF ${N} · THE DAILY DUNK #${dayNo}`;
+  const p=Q(S.idx);sel=null;hi=-1;list=[];busy=false;
+  $("#ptag").textContent=`PROMPT ${S.idx+1} OF ${N} · ${roundName()}`;
   $("#q").textContent=p.q;$("#qs").textContent=p.s;
   const inp=$("#in");inp.value="";drawSugg();setSub();msg("");
   const pn=$("#panel");pn.hidden=false;pn.classList.remove("up");void pn.offsetWidth;pn.classList.add("up");
@@ -509,7 +535,7 @@ function startClock(){stopClock();deadline=performance.now()+CLOCK*1000;left=CLO
 function stopClock(){clearInterval(clockT)}
 
 async function submit(){
-  if(busy||!sel)return;const p=PROMPTS[S.idx],name=sel,share=p.a[name];
+  if(busy||!sel)return;const p=Q(S.idx),name=sel,share=p.a[name];
   sel=null;setSub();$("#in").value="";list=[];drawSugg();
   if(share===undefined){
     busy=true;msg(`BRICK! ${name} isn't a valid answer. Try another.`,true);say(`${name} is not a valid answer. Try another.`);
@@ -708,14 +734,15 @@ $("#next").onclick=()=>{
 
 // ================= results =================
 const RANKS=[[.75,"MVP","Nobody in the building knows ball like you."],[.55,"ALL-STAR","Deep cuts all day."],[.35,"STARTER","Solid minutes. A few heads turned."],[.15,"ROLE PLAYER","You did your job."],[0,"BENCH WARMER","Tomorrow's another game."]];
-function finishDay(){if(L.last===dayNo)return;L.streak=L.last===dayNo-1?L.streak+1:1;L.last=dayNo;L.played++;L.total+=S.score;L.best=Math.max(L.best,S.score);store.set("dunk2-life",L)}
-const shareLine=()=>`Ball Knowledge · Daily Dunk #${dayNo} 🏀 ${S.score}/${MAXPTS}\n`+S.res.map(r=>r.miss?"❌":TIERS[r.tier-1].emoji).join("");
+const roundName=()=>S.round>1?`BONUS ROUND ${S.round-1}`:`THE DAILY DUNK #${dayNo}`;
+function finishDay(){if(S.round>1||L.last===dayNo)return;L.streak=L.last===dayNo-1?L.streak+1:1;L.last=dayNo;L.played++;L.total+=S.score;L.best=Math.max(L.best,S.score);store.set("dunk2-life",L)}
+const shareLine=()=>`Ball Knowledge · Daily Dunk #${dayNo}${S.round>1?" · Bonus "+(S.round-1):""} 🏀 ${S.score}/${MAXPTS}\n`+S.res.map(r=>r.miss?"❌":TIERS[r.tier-1].emoji).join("");
 function results(){
   finishDay();hud();place(me,G.podium);
   const pct=S.score/MAXPTS,[,rank,line]=RANKS.find(r=>pct>=r[0]);
   const made=S.res.filter(r=>!r.miss),rare=made.slice().sort((a,b)=>a.share-b.share)[0];
   const el=$("#res");el.hidden=false;
-  el.innerHTML=`<p class="tag" style="text-align:center">DAILY DUNK #${dayNo} COMPLETE</p>
+  el.innerHTML=`<p class="tag" style="text-align:center">${roundName()} COMPLETE</p>
    <p class="rank">${rank}</p><p class="small" style="margin:0">${line}</p>
    <p class="total" id="tot">0</p>
    <div class="chips">${S.res.map(r=>r.miss?`<span style="background:#ff4d4f">0</span>`:`<span style="background:${TIERS[r.tier-1].hex}">${TIERS[r.tier-1].pts}</span>`).join("")}</div>
@@ -723,12 +750,14 @@ function results(){
    <p class="small" style="margin:4px 0 0">Streak: ${streakNow()} day${streakNow()===1?"":"s"}</p>
    <div class="share">${esc(shareLine())}</div>
    <button class="btn gold" id="sh" type="button">SHARE RESULT</button>
+   ${S.round<ROUNDS?`<button class="btn cyan" id="again" type="button" style="margin-top:12px">PLAY ANOTHER DUNK ▶</button><p class="small" style="margin:6px 0 0">Bonus rounds are just for fun. Your streak and stats only count the daily dunk.</p>`:`<p class="small" style="margin:12px 0 0">That's every prompt for today. New dunk at midnight.</p>`}
    <button class="btn dark" id="bh" type="button" style="margin-top:12px">BACK HOME</button>`;
   const tot=$("#tot"),Tt=S.score,t0=performance.now(),d=reduce?1:900;
   (function roll(t){const k=Math.min(1,(t-t0)/d);tot.textContent=Math.round(Tt*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(roll)})(t0);
   say(`Final score ${S.score} out of ${MAXPTS}. Rank: ${rank}.`);
   $("#sh").onclick=async()=>{const txt=shareLine(),b=$("#sh");try{await navigator.share({text:txt})}catch(e){try{await navigator.clipboard.writeText(txt);b.textContent="COPIED!"}catch(e2){b.textContent="COPY THE TEXT ABOVE"}}};
   $("#bh").onclick=()=>{S.view="home";save();show()};
+  const ag=$("#again");if(ag)ag.onclick=()=>{S=load(S.round+1);S.view="game";S.phase=S.res.length===N?"results":S.phase;save();show()};
   ARENA.hype(Math.min(1,.3+pct),2600);if(S.score>0&&!reduce)confetti(70);
 }
 
