@@ -75,7 +75,7 @@ nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #hoop{position:absolute;top:70px}
 #sclock{position:absolute;top:2px;width:144px;height:64px}
 #ball{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0;z-index:3}
-#name{position:absolute;left:0;top:0;margin:0;z-index:4;width:240px;text-align:center;pointer-events:none}
+#name{position:absolute;left:0;top:0;margin:0;z-index:4;width:360px;white-space:nowrap;text-align:center;pointer-events:none}
 #name span{display:inline-block;padding:6px 12px;background:rgba(11,13,20,.9);border:3px solid var(--line);font-size:26px}
 #panel{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:84px;width:min(560px,calc(100% - 32px))}
 .tag{font:9px/1.7 var(--px);letter-spacing:2px;color:var(--gold);margin:0 0 10px}
@@ -235,12 +235,32 @@ const BANK=[
  {id:"intlmvp",q:"Name an NBA MVP born outside the 50 U.S. states",s:"Regular-season MVP",a:{"Nikola Jokić":24,"Giannis Antetokounmpo":22,"Dirk Nowitzki":15,"Shai Gilgeous-Alexander":12,"Steve Nash":10,"Hakeem Olajuwon":8,"Joel Embiid":6,"Tim Duncan":3}},
  {id:"dunk1025",q:"Name a Slam Dunk Contest winner from 2010–2025",s:"All-Star Saturday",a:{"Zach LaVine":24,"Mac McClung":18,"Blake Griffin":14,"Donovan Mitchell":10,"Nate Robinson":8,"Derrick Jones Jr.":6,"Obi Toppin":5,"John Wall":4,"Terrence Ross":3,"Anfernee Simons":2,"Glenn Robinson III":1.5,"Hamidou Diallo":1.2,"Jeremy Evans":0.8}},
  {id:"three1025",q:"Name a Three-Point Contest winner from 2010–2025",s:"All-Star Saturday",a:{"Stephen Curry":26,"Damian Lillard":14,"Klay Thompson":12,"Devin Booker":10,"Kyrie Irving":8,"Karl-Anthony Towns":6,"Tyler Herro":5,"Buddy Hield":4,"Kevin Love":3,"Paul Pierce":3,"Eric Gordon":2,"Joe Harris":2,"Marco Belinelli":1.5,"James Jones":0.8}},
+ {id:"wmvp",q:"Name a WNBA MVP from 2015–2025",s:"WNBA regular-season MVP",a:{"A'ja Wilson":40,"Breanna Stewart":22,"Elena Delle Donne":14,"Sylvia Fowles":9,"Nneka Ogwumike":8,"Jonquel Jones":7}},
+ {id:"wroy",q:"Name a WNBA Rookie of the Year from 2018–2025",s:"8 seasons",a:{"Caitlin Clark":42,"Paige Bueckers":16,"A'ja Wilson":14,"Aliyah Boston":9,"Napheesa Collier":8,"Rhyne Howard":6,"Michaela Onyenwere":2,"Crystal Dangerfield":0.9}},
+ {id:"wpick",q:"Name a WNBA #1 overall pick from 2016–2025",s:"10 drafts",a:{"Caitlin Clark":36,"Paige Bueckers":16,"A'ja Wilson":12,"Breanna Stewart":10,"Sabrina Ionescu":9,"Aliyah Boston":6,"Kelsey Plum":4,"Rhyne Howard":3,"Jackie Young":2,"Charli Collier":0.8}},
+ {id:"wfmvp",q:"Name a WNBA Finals MVP from 2016–2025",s:"10 Finals",a:{"A'ja Wilson":30,"Breanna Stewart":22,"Candace Parker":14,"Sylvia Fowles":9,"Jonquel Jones":8,"Chelsea Gray":7,"Kahleah Copper":5,"Emma Meesseman":3}},
+ {id:"wchamp",k:"wteam",q:"Name a WNBA champion team from 2015–2025",s:"11 titles",a:{"Las Vegas Aces":36,"New York Liberty":18,"Seattle Storm":16,"Minnesota Lynx":14,"Chicago Sky":7,"Los Angeles Sparks":5,"Washington Mystics":4}},
+ {id:"w4",k:"wteam",q:"Name a WNBA franchise with 4 championships",s:"Three teams are tied",a:{"Minnesota Lynx":38,"Seattle Storm":34,"Houston Comets":28}},
+ {id:"champ1025",k:"team",q:"Name an NBA champion from 2010–2025",s:"16 Finals",a:{"Golden State Warriors":30,"Los Angeles Lakers":18,"Miami Heat":12,"Boston Celtics":9,"Cleveland Cavaliers":8,"Denver Nuggets":6,"Oklahoma City Thunder":5,"Milwaukee Bucks":4,"San Antonio Spurs":3,"Toronto Raptors":3,"Dallas Mavericks":2}},
+ {id:"titles6",k:"team",q:"Name an NBA franchise with 6 or more championships",s:"All-time titles",a:{"Boston Celtics":35,"Los Angeles Lakers":33,"Chicago Bulls":20,"Golden State Warriors":12}},
+ {id:"notitle",k:"team",q:"Name a current NBA franchise that has never won an NBA title",s:"ABA titles don't count",a:{"Los Angeles Clippers":22,"Phoenix Suns":18,"Utah Jazz":14,"Minnesota Timberwolves":10,"Orlando Magic":9,"Charlotte Hornets":8,"Memphis Grizzlies":7,"New Orleans Pelicans":5,"Indiana Pacers":4,"Brooklyn Nets":3}},
+ {id:"nos",k:"team",q:"Name an NBA team whose nickname doesn't end in S",s:"Think about it…",a:{"Miami Heat":38,"Utah Jazz":28,"Orlando Magic":20,"Oklahoma City Thunder":14}},
+ {id:"green",k:"team",q:"Name an NBA team whose main jersey color is green",s:"Home colors",a:{"Boston Celtics":80,"Milwaukee Bucks":20}},
+ {id:"cali",k:"team",q:"Name an NBA team based in California",s:"Current franchises",a:{"Los Angeles Lakers":42,"Golden State Warriors":30,"Los Angeles Clippers":18,"Sacramento Kings":10}},
+ {id:"texas",k:"team",q:"Name an NBA team based in Texas",s:"Current franchises",a:{"San Antonio Spurs":36,"Houston Rockets":34,"Dallas Mavericks":30}},
+ {id:"dream92",q:"Name a member of the 1992 Olympic Dream Team",s:"12 players",a:{"Michael Jordan":30,"Magic Johnson":16,"Larry Bird":13,"Charles Barkley":9,"Scottie Pippen":8,"Karl Malone":6,"Patrick Ewing":5,"David Robinson":4,"John Stockton":3,"Clyde Drexler":3,"Chris Mullin":2,"Christian Laettner":1}},
+ {id:"bulls96",q:"Name a starter on the 72–10 Bulls (1995–96)",s:"The usual starting five",a:{"Michael Jordan":40,"Scottie Pippen":28,"Dennis Rodman":20,"Ron Harper":7,"Luc Longley":5}},
+ {id:"heat3",q:"Name one of the Miami Heat's 2010–14 Big Three",s:"Four straight Finals",a:{"LeBron James":45,"Dwyane Wade":35,"Chris Bosh":20}},
  {id:"spurs4",q:"Name a Spur who won 4 or more titles with San Antonio",s:"The Big Three era",a:{"Tim Duncan":48,"Tony Parker":28,"Manu Ginóbili":24}}];
 const BYID=Object.fromEntries(BANK.map(p=>[p.id,p])),ORIG=["pts30k","mvp3","pick0314","fmvp1020","roy1525"];
+const NBA_TEAMS=["Atlanta Hawks","Boston Celtics","Brooklyn Nets","Charlotte Hornets","Chicago Bulls","Cleveland Cavaliers","Dallas Mavericks","Denver Nuggets","Detroit Pistons","Golden State Warriors","Houston Rockets","Indiana Pacers","Los Angeles Clippers","Los Angeles Lakers","Memphis Grizzlies","Miami Heat","Milwaukee Bucks","Minnesota Timberwolves","New Orleans Pelicans","New York Knicks","Oklahoma City Thunder","Orlando Magic","Philadelphia 76ers","Phoenix Suns","Portland Trail Blazers","Sacramento Kings","San Antonio Spurs","Toronto Raptors","Utah Jazz","Washington Wizards"];
+const WNBA_TEAMS=["Atlanta Dream","Chicago Sky","Connecticut Sun","Dallas Wings","Golden State Valkyries","Indiana Fever","Las Vegas Aces","Los Angeles Sparks","Minnesota Lynx","New York Liberty","Phoenix Mercury","Seattle Storm","Washington Mystics","Houston Comets","Detroit Shock","Sacramento Monarchs"];
 const N=5,MAXPTS=N*100,CLOCK=24,ROUNDS=Math.floor(BANK.length/N);
 const EXTRA=["Stephen Curry","James Harden","Shaquille O'Neal","Tim Duncan","Kevin Garnett","Dwyane Wade","Carmelo Anthony","Allen Iverson","Hakeem Olajuwon","Giannis Antetokounmpo","Steve Nash","Russell Westbrook","Chris Paul","Paul Pierce","Joel Embiid","Zion Williamson","Yao Ming","Kenyon Martin","Kwame Brown","Elton Brand","Anthony Edwards","Markelle Fultz","Deandre Ayton","Cade Cunningham","Oscar Robertson","Elgin Baylor","Jerry West","Dominique Wilkins","Patrick Ewing","Charles Barkley","David Robinson","Scottie Pippen","Shai Gilgeous-Alexander","Jayson Tatum","Damian Lillard","Vince Carter","Ray Allen","Reggie Miller","Tracy McGrady","Pau Gasol","Jason Kidd","Isiah Thomas","Kevin Love","Paul George","Jimmy Butler","Devin Booker","Trae Young","Klay Thompson","Draymond Green","Bob Pettit","George Mikan","John Stockton","Gary Payton","Alonzo Mourning","Grant Hill","Penny Hardaway","Chris Webber","Amar'e Stoudemire","Bradley Beal","Jalen Brunson","Tony Parker","Jaylen Brown","Cooper Flagg","Chet Holmgren","Jalen Williams","Tyrese Haliburton","Donovan Mitchell","Kyle Lowry","Manu Ginóbili","Rajon Rondo"];
 const NICK={"king james":"LeBron James","bron":"LeBron James","mj":"Michael Jordan","his airness":"Michael Jordan","black mamba":"Kobe Bryant","mamba":"Kobe Bryant","kd":"Kevin Durant","slim reaper":"Kevin Durant","the mailman":"Karl Malone","mailman":"Karl Malone","the joker":"Nikola Jokić","joker":"Nikola Jokić","the big dipper":"Wilt Chamberlain","wilt the stilt":"Wilt Chamberlain","cap":"Kareem Abdul-Jabbar","ad":"Anthony Davis","the brow":"Anthony Davis","uncle drew":"Kyrie Irving","d rose":"Derrick Rose","shaq":"Shaquille O'Neal","the big o":"Oscar Robertson","greek freak":"Giannis Antetokounmpo","steph":"Stephen Curry","chef curry":"Stephen Curry","the dream":"Hakeem Olajuwon","the answer":"Allen Iverson","wemby":"Victor Wembanyama","the beard":"James Harden","larry legend":"Larry Bird","the admiral":"David Robinson","dirk":"Dirk Nowitzki","sga":"Shai Gilgeous-Alexander","ant":"Anthony Edwards","the glove":"Gary Payton","the klaw":"Kawhi Leonard","klaw":"Kawhi Leonard","iggy":"Andre Iguodala","melo":"LaMelo Ball","kat":"Karl-Anthony Towns","ja":"Ja Morant"};
-const ALL=[...new Set([...BANK.flatMap(p=>Object.keys(p.a)),...EXTRA])].sort();
+const PLAYERS=[...new Set([...BANK.filter(p=>!p.k).flatMap(p=>Object.keys(p.a)),...EXTRA])].sort();
+const ALL=[...PLAYERS,...NBA_TEAMS,...WNBA_TEAMS];
+const poolOf=p=>p.k==="team"?NBA_TEAMS:p.k==="wteam"?WNBA_TEAMS:PLAYERS,nounOf=p=>p.k?"team":"player";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
 const NORM=Object.fromEntries(ALL.map(n=>[n,norm(n)]));
 const Q=i=>BYID[S.q[i]];
@@ -399,15 +419,60 @@ const ARENA=(()=>{
 })();
 
 // ================= home =================
+let LANE=[],laneRaf=0;
 function lane(){
-  const rimY=94,defs=[{X:-150,feet:560,s:4,t:2.6,dl:0,skin:"#8d5524",jersey:"#4fb3e8",shorts:"#1e3a5f",hair:"afro",hc:"#120c08"},{X:135,feet:500,s:3.4,t:3.1,dl:-.9,skin:"#f1c27d",jersey:"#d9442b",shorts:"#5a1a12",hair:"short",hc:"#6b3e1f",band:"#fff"},
-   {X:-70,feet:420,s:2.8,t:2.2,dl:-1.6,skin:"#c68642",jersey:"#ffd23f",shorts:"#2e3650",hair:"buzz",hc:"#120c08"},{X:70,feet:400,s:2.8,t:2.9,dl:-.4,skin:"#5a3825",jersey:"#7c5cff",shorts:"#2a1a5e",hair:"locs",hc:"#120c08",beard:true}];
-  let h=`<svg viewBox="0 0 30 45" width="120" height="180" style="position:absolute;left:calc(50% - 60px);top:30px">${HOOP("netsway").replace('id="net"','').replace('id="rim"','').replace('id="lights"','')}</svg>`;
-  for(const d of defs){const s=d.s,flip=d.X>0,w=14*s,hh=28*s,top=d.feet-hh,hx=d.X-w/2+(flip?2.5:11.5)*s,b=Math.round(4.5*s),bl=hx-b/2,bt=top+s-b,dx=-hx,dy=(rimY-b)-bt,pk=Math.min(dy,-12)-40-Math.abs(dx)*.15,dn=dy+60,left=d.X-w/2;
-    h+=`<div style="position:absolute;left:calc(50% + ${left+s*2}px);top:${d.feet-s}px;width:${w-4*s}px;height:${2*s}px;background:rgba(0,0,0,.3)"></div>
-     <div class="jp" style="position:absolute;left:calc(50% + ${left}px);top:${top}px;--t:${d.t}s;--dl:${d.dl}s">${svgP({...d,trim:"#fff",num:false,pose:"shoot"},w,hh,flip)}</div>
-     <div class="bx" style="position:absolute;left:calc(50% + ${bl}px);top:${bt}px;width:${b}px;height:${b}px;--t:${d.t}s;--dl:${d.dl}s;--dx:${dx}px;--dy:${dy}px;--pk:${pk}px;--dn:${dn}px"><div class="by" style="width:100%;height:100%">${BALL}</div></div>`;}
-  $("#lane").innerHTML=h;
+  const ln=$("#lane");ln.innerHTML=`<svg id="lhoop" viewBox="0 0 30 45" width="120" height="180" style="position:absolute;left:calc(50% - 60px);top:30px">${HOOP("netsway").replace('id="net"','id="lnet"').replace('id="rim"','').replace('id="lights"','')}</svg>`;
+  const looks=[{skin:"#8d5524",jersey:"#4fb3e8",shorts:"#1e3a5f",hair:"afro",hc:"#120c08"},{skin:"#f1c27d",jersey:"#d9442b",shorts:"#5a1a12",hair:"short",hc:"#6b3e1f",band:"#fff"},
+    {skin:"#c68642",jersey:"#ffd23f",shorts:"#2e3650",hair:"buzz",hc:"#120c08"},{skin:"#5a3825",jersey:"#7c5cff",shorts:"#2a1a5e",hair:"locs",hc:"#120c08",beard:true},{skin:"#e0ac69",jersey:"#3ccb7f",shorts:"#14402a",hair:"bald",hc:"#120c08"}];
+  const spots=[[-.42,520],[.4,470],[-.18,560],[.2,540],[0,420]];
+  LANE=looks.map((lk,i)=>{const el=document.createElement("div"),b=document.createElement("div");
+    el.style.cssText="position:absolute;left:0;top:0;width:56px;height:112px;transform-origin:28px 112px";b.style.cssText="position:absolute;left:0;top:0;width:20px;height:20px";b.innerHTML=BALL;
+    el.style.visibility="hidden";ln.append(el,b);const a={el,b,lk,home:{fx:spots[i][0],y:spots[i][1]},hold:[50,60],drib:true};a.p=laneHome(a);lpose(a,"idle");lput(a,a.p);agent(a,i);return a});
+  cancelAnimationFrame(laneRaf);(function f(t){laneRaf=requestAnimationFrame(f);if($("#home").hidden)return;
+    for(const a of LANE){if(!a.hold||a.el.style.visibility)continue;let[lx,ly]=a.hold;if(a.drib)ly+=48*Math.abs(Math.sin(t/200+a.home.fx*9));const w=lworld(a,lx,ly);lball(a,w.x,w.y)}})(0);
+}
+const lcx=()=>$("#lane").clientWidth/2,lsc=y=>Math.max(1.9,4*(.45+.55*(y-200)/360));
+const laneHome=a=>({x:a.home.fx*Math.min(260,lcx()*1.6),y:200+(a.home.y-200)*($("#lane").clientHeight-40)/560});
+const LT=(p,rot=0)=>`translate(${lcx()+p.x-28}px,${p.y-112}px) scale(${lsc(p.y)/4}) rotate(${rot}deg)`;
+const lput=(a,p,rot)=>{a.el.style.transform=LT(p,rot);a.p={...p}};
+const lpose=(a,pose,face="mad")=>{a.el.innerHTML=svgP({...a.lk,trim:"#fff",num:false,pose,face},56,112)};
+function lworld(a,lx,ly){const m=new DOMMatrix(getComputedStyle(a.el).transform);return{x:m.e+28+m.a*(lx-28),y:m.f+112+m.d*(ly-112)}}
+const lball=(a,x,y,o=1)=>{const k=Math.max(.7,lsc(a.p.y)/4*.9);a.b.style.transform=`translate(${x-10}px,${y-10}px) scale(${k})`;a.b.style.opacity=o};
+const lsleep=ms=>new Promise(r=>setTimeout(r,ms));
+const lan=(el,kf,ms,ease="linear")=>reduce?Promise.resolve():el.animate(kf,{duration:ms,easing:ease}).finished.catch(()=>{});
+async function lrun(a,to,ms){let f=0;const iv=setInterval(()=>lpose(a,["run1","idle","run2","idle"][f++%4]),90);await lan(a.el,[{transform:LT(a.p)},{transform:LT(to)}],ms);clearInterval(iv);lput(a,to)}
+async function lflight(a,from,to,h,ms){const k=Math.max(.7,lsc(a.p.y)/4*.9),kf=[];for(let i=0;i<=24;i++){const t=i/24;kf.push({transform:`translate(${from.x+(to.x-from.x)*t-10}px,${from.y+(to.y-from.y)*t-h*4*t*(1-t)-10}px) scale(${k})`})}await lan(a.b,kf,ms);a.b.style.transform=kf[24].transform}
+async function agent(a,i){
+  while($("#home").hidden||!$("#lane").clientHeight)await lsleep(300);
+  lput(a,laneHome(a));a.el.style.visibility="";
+  await lsleep(400+i*700+Math.random()*1500);
+  for(;;){
+    if($("#home").hidden||reduce||document.hidden){await lsleep(800);continue}
+    if(Math.random()<.35){lpose(a,"cross");await lsleep(300+Math.random()*400);lpose(a,"idle")} // dribble move first
+    const rim={x:lcx(),y:96},r=Math.random(),kind=r<.5?"jumper":r<.78?"layup":"dunk",home={...laneHome(a)};
+    let at=a.p,sd=a.p.x<0?-1:1;
+    if(kind!=="jumper"){at={x:sd*(kind==="dunk"?8:28),y:kind==="dunk"?236:246};await lrun(a,at,620+Math.random()*200)}
+    a.drib=false;lpose(a,"crouch");a.hold=[28,60];await lsleep(110);
+    const pose=kind==="dunk"?"dunk":kind==="layup"?"layup":"shoot",hand=kind==="dunk"?[28,0]:[50,2];lpose(a,pose);a.hold=hand;
+    const rise=kind==="dunk"?150:kind==="layup"?90:26,up={...at,y:at.y-rise};
+    await lan(a.el,[{transform:LT(at)},{transform:LT(up)}],kind==="jumper"?220:300,"cubic-bezier(.15,.7,.35,1)");a.el.style.transform=LT(up);
+    const s0=lworld(a,...hand);a.hold=null;
+    const make=kind!=="jumper"||Math.random()<.7;
+    lan(a.el,[{transform:LT(up)},{transform:LT(at)}],kind==="dunk"?420:260,"cubic-bezier(.65,0,.85,.35)").then(()=>{a.el.style.transform=LT(at);lpose(a,make?"cheer":"head",make?"happy":"shock")});
+    const dist=Math.hypot(s0.x-rim.x,s0.y-rim.y);
+    if(kind==="dunk"){await lflight(a,s0,{x:rim.x,y:rim.y+4},0,100);lan($("#lhoop"),[{transform:"translate(0,0)"},{transform:"translate(2px,2px)"},{transform:"translate(-2px,0)"},{transform:"translate(0,0)"}],240,"steps(3)")}
+    else await lflight(a,s0,make?{x:rim.x,y:rim.y-6}:{x:rim.x-12,y:rim.y-2},kind==="layup"?30:60+dist*.35,kind==="layup"?380:700+dist*.6);
+    let end;
+    if(make){await lflight(a,{x:rim.x,y:rim.y},{x:rim.x,y:rim.y+40},0,240);end={x:rim.x+(Math.random()-.5)*60,y:rim.y+140}}
+    else{end={x:rim.x-80+Math.random()*40,y:rim.y+120};}
+    await lflight(a,{x:rim.x,y:rim.y+(make?40:0)},end,make?-10:50,380);
+    // ball comes back, player jogs home
+    await lsleep(200);const hb=lworld(a,50,60);await lflight(a,end,{x:hb.x,y:hb.y},40,480);
+    a.hold=[50,60];a.drib=true;
+    if(kind!=="jumper")await lrun(a,home,700+Math.random()*300);else lput(a,home);
+    lpose(a,"idle");
+    await lsleep(900+Math.random()*3200);
+  }
 }
 function home(){
   $("#scene").classList.add("home");
@@ -445,7 +510,24 @@ const setBall=(p,o=1)=>{ballEl.style.transform=`translate(${p.x-12}px,${p.y-12}p
 const handOf=p=>({x:p.x+22.5*(p.s||1),y:p.y-136*(p.s||1)});
 let meLook={pose:"idle",face:"neutral"};
 const setMe=(pose,face="neutral")=>{meLook={pose,face};$("#meBody").innerHTML=svgP({...ME,pose,face})};
-const dribble=on=>{$("#dribW").hidden=!on};
+const dribble=on=>{$("#dribW").hidden=!on;if(on)resetDrib()};
+let moveT=0,side=1;
+function resetDrib(){const w=$("#dribW");w.getAnimations().forEach(a=>a.cancel());w.style.left="56px";w.style.top="70px";w.style.opacity=1;$("#drib").style.animation="";side=1}
+// between-the-legs, crossover, behind-the-back, hesitation, jab: random moves while the clock runs
+async function dribMove(){
+  const w=$("#dribW"),inner=$("#drib"),mv=["cross","legs","back","hes","jab"][Math.floor(Math.random()*5)],a=side>0?56:-10,b=side>0?-10:56;
+  const go=(kf,ms)=>new Promise(r=>{const an=w.animate(kf,{duration:ms,fill:"forwards"});an.onfinish=()=>{try{an.commitStyles()}catch(e){}an.cancel();r()};an.oncancel=r});
+  if(mv==="hes"){inner.style.animation="none";setMe("crouch","mad");await new Promise(r=>setTimeout(r,420));setMe("idle","mad");inner.style.animation="";return}
+  if(mv==="jab"){const p=me._p,q={...p,x:p.x+side*14,y:p.y-6};setMe("cross","mad");
+    await me.animate([{transform:T(p)},{transform:T(q)},{transform:T(p)}],{duration:380,easing:"steps(4)"}).finished.catch(()=>{});setMe("idle","mad");return}
+  inner.style.animation="none";setMe("cross","mad");
+  if(mv==="cross")await go([{left:a+"px",top:"70px"},{left:(a+b)/2+"px",top:"112px"},{left:b+"px",top:"70px"}],260);
+  else if(mv==="legs")await go([{left:a+"px",top:"70px"},{left:"23px",top:"114px",offset:.5},{left:b+"px",top:"70px"}],320);
+  else await go([{left:a+"px",top:"70px",opacity:1},{left:"23px",top:"88px",opacity:.25,offset:.5},{left:b+"px",top:"70px",opacity:1}],360);
+  side=-side;inner.style.animation="";setMe("idle","mad");
+}
+function startMoves(){clearTimeout(moveT);const step=async()=>{if(S.view!=="game"||S.phase!=="play"||busy||seqOn)return;if(!reduce)await dribMove();if(S.phase==="play"&&!busy&&!seqOn)moveT=setTimeout(step,900+Math.random()*1500)};moveT=setTimeout(step,700)}
+function stopMoves(){clearTimeout(moveT);$("#me").getAnimations().forEach(a=>a.cancel());if(me._p)me.style.transform=T(me._p);resetDrib()}
 let defenders=[];
 function makeDef(i,p){const el=document.createElement("div");el.className="sp";el.innerHTML=`<div class="sway"></div>`;defsEl.appendChild(el);const d={el,look:DEFS[i]};setDef(d,"guard","mad");place(el,p);return d}
 function setDef(d,pose,face){d.el.firstChild.innerHTML=svgP({...d.look,pose,face});d.el.firstChild.classList.toggle("sway",pose==="guard"&&!reduce)}
@@ -461,7 +543,7 @@ function tween(el,kf,dur,opt={}){
 }
 const wait=ms=>(reduce||skipping)?Promise.resolve():new Promise(r=>{const t=setTimeout(r,ms);waits.push({t,r})});
 function skip(){if(!seqOn||skipping)return;skipping=true;anims.forEach(a=>{try{if(a.playState==='running'||a.playState==='paused')a.finish()}catch(e){}});waits.forEach(w=>{clearTimeout(w.t);w.r()});waits=[];P.length=0}
-function seqStart(){seqOn=true;skipping=false;anims=[];waits=[];$("#skip").hidden=reduce}
+function seqStart(){stopMoves();seqOn=true;skipping=false;anims=[];waits=[];$("#skip").hidden=reduce}
 function seqEnd(){holds.forEach(h=>h.on=false);holds=[];seqOn=false;skipping=false;$("#skip").hidden=true}
 stage.addEventListener("click",e=>{if(seqOn&&!e.target.closest("button"))skip()});
 addEventListener("keydown",e=>{if(seqOn&&(e.key==="Enter"||e.key===" ")){e.preventDefault();skip()}});
@@ -502,10 +584,10 @@ function prompt(){
   const p=Q(S.idx);sel=null;hi=-1;list=[];busy=false;
   $("#ptag").textContent=`PROMPT ${S.idx+1} OF ${N} · ${roundName()}`;
   $("#q").textContent=p.q;$("#qs").textContent=p.s;
-  const inp=$("#in");inp.value="";drawSugg();setSub();msg("");
+  const inp=$("#in");inp.value="";inp.placeholder=`Type a ${nounOf(p)}…`;drawSugg();setSub();msg("");
   const pn=$("#panel");pn.hidden=false;pn.classList.remove("up");void pn.offsetWidth;pn.classList.add("up");
   if(!matchMedia("(pointer:coarse)").matches)inp.focus();
-  startClock();
+  startClock();startMoves();
 }
 function msg(t,bad){const m=$("#msg");m.textContent=t;m.className="msg"+(bad?" bad":"")}
 function setSub(){$("#sub").setAttribute("aria-disabled",sel?"false":"true")}
@@ -516,15 +598,15 @@ function drawSugg(){const sg=$("#sg"),inp=$("#in");
 function search(){const q=norm($("#in").value);sel=null;setSub();hi=-1;
   if(q.length<2){list=[];return drawSugg()}
   const nick=NICK[q];
-  list=ALL.map(n=>{const v=NORM[n];let r=v.startsWith(q)?0:v.split(" ").some(w=>w.startsWith(q))?1:v.includes(q)?2:9;if(nick===n)r=-1;return[r,n]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).slice(0,innerWidth<600?4:6).map(x=>x[1]);
+  list=poolOf(Q(S.idx)).map(n=>{const v=NORM[n];let r=v.startsWith(q)?0:v.split(" ").some(w=>w.startsWith(q))?1:v.includes(q)?2:9;if(nick===n)r=-1;return[r,n]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).slice(0,innerWidth<600?4:6).map(x=>x[1]);
   hi=list.length?0:-1;drawSugg();}
 function pick(n){sel=n;$("#in").value=n;list=[];drawSugg();setSub();$("#sub").focus()}
 $("#in").oninput=search;
 $("#in").onkeydown=e=>{
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!list.length)return;const d=e.key==="ArrowDown"?1:-1;hi=(hi+d+list.length)%list.length;drawSugg()}
-  else if(e.key==="Enter"){e.preventDefault();if(sel)submit();else if(hi>=0)pick(list[hi]);else if($("#in").value.trim().length>1)msg("Pick a player from the list.",true)}
+  else if(e.key==="Enter"){e.preventDefault();if(sel)submit();else if(hi>=0)pick(list[hi]);else if($("#in").value.trim().length>1)msg(`Pick a ${nounOf(Q(S.idx))} from the list.`,true)}
   else if(e.key==="Escape"){list=[];drawSugg()}};
-$("#sub").onclick=()=>{if(sel)submit();else msg("Pick a player from the list first.",true)};
+$("#sub").onclick=()=>{if(sel)submit();else msg(`Pick a ${nounOf(Q(S.idx))} from the list first.`,true)};
 $("#pass").onclick=()=>{if(!busy)miss("pass")};
 
 function drawClock(t,alarm){const key=(t>=5?Math.ceil(t-1e-9):Math.floor(t*10))+(alarm?"!":"");if(key===lastShown)return;lastShown=key;$("#sclock").innerHTML=clockSVG(t,alarm);
@@ -538,8 +620,8 @@ async function submit(){
   if(busy||!sel)return;const p=Q(S.idx),name=sel,share=p.a[name];
   sel=null;setSub();$("#in").value="";list=[];drawSugg();
   if(share===undefined){
-    busy=true;msg(`BRICK! ${name} isn't a valid answer. Try another.`,true);say(`${name} is not a valid answer. Try another.`);
-    await brickSeq();busy=false;
+    stopMoves();busy=true;msg(`BRICK! ${name} isn't a valid answer. Try another.`,true);say(`${name} is not a valid answer. Try another.`);
+    await brickSeq();busy=false;startMoves();
     const pn=$("#panel");pn.classList.remove("shake","up");void pn.offsetWidth;pn.classList.add("shake");
     if(left>0)$("#in").focus();return;
   }
@@ -584,62 +666,73 @@ async function jumper(p,H,dur,o={}){
 async function makeSeq(t){
   seqStart();const d=defenders[0],L=G.line;let jog=false;
   setDef(d,"guard","mad");
-  if(t.id===1){ // LAYUP: hesitation, drive left past him, off the glass
-    setMe("cross","mad");await wait(170);
-    runTo(d.el,{...d.el._p,x:d.el._p.x-30,y:d.el._p.y+6},480,p=>setDef(d,p,"shock")).then(()=>setDef(d,"idle","shock"));
-    await runTo(me,{x:G.cx-125,y:L.y-150,s:.92},360,p=>setMe(p,"mad"));
-    const u=G.under;await runTo(me,u,330,p=>setMe(p,"mad"));
+  const v=Math.floor(Math.random()*3),sd=Math.random()<.5?-1:1; // variant + side, so plays don't repeat
+  if(t.id===1){ // LAYUP: drive (left or right), sometimes a euro-step, off the glass or a finger roll
+    setMe("cross","mad");await wait(v===2?320:170);
+    if(v===2){setMe("crouch","mad");await wait(160);setMe("cross","mad")} // hesitation first
+    runTo(d.el,{...d.el._p,x:d.el._p.x+sd*30,y:d.el._p.y+6},480,p=>setDef(d,p,"shock")).then(()=>setDef(d,"idle","shock"));
+    await runTo(me,{x:G.cx+sd*125,y:L.y-150,s:.92},360,p=>setMe(p,"mad"));
+    const u={...G.under,x:G.cx+sd*42};
+    if(v===1){await runTo(me,{x:G.cx+sd*70,y:u.y+34,s:.86},200,p=>setMe(p,"mad"));await runTo(me,{x:G.cx-sd*6,y:u.y+14,s:.84},170,p=>setMe("run2","mad"));u.x=G.cx-sd*30}
+    await runTo(me,u,v===1?180:330,p=>setMe(p,"mad"));
     dribble(false);setMe("crouch","mad");const h=hold("chest");await wait(90);
     setMe("layup","mad");h.at=LOC.hand;h.from=null;const top={...u,y:u.y-118};
     await tween(me,[{transform:T(u)},{transform:T(top)}],300,{easing:UP});
     h.on=false;const s0=world(me,...LOC.hand);
     tween(me,[{transform:T(top)},{transform:T(u)}],330,{easing:DOWN}).then(()=>setMe("idle","happy"));
-    const glass={x:G.rim.x-24,y:G.rim.y-56};
-    await tween(ballEl,arcKF(s0,glass,26,12),210);hoopShake(1);
-    await tween(ballEl,arcKF(glass,{x:G.rim.x,y:G.rim.y-12},8,10),170);
+    if(v===0||v===1&&Math.random()<.5){const glass={x:G.rim.x+Math.sign(u.x-G.cx||1)*24,y:G.rim.y-56};
+      await tween(ballEl,arcKF(s0,glass,26,12),210);hoopShake(1);
+      await tween(ballEl,arcKF(glass,{x:G.rim.x,y:G.rim.y-12},8,10),170);}
+    else{await tween(ballEl,arcKF(s0,{x:G.rim.x,y:G.rim.y-12},46,16),360);} // finger roll
     await through();
-  }else if(t.id===2){ // DUNK: blow by on the right, rise up, hang on the rim
+  }else if(t.id===2){ // DUNK: two-hand + hang, 360, or one-hand tomahawk
     setMe("cross","mad");await wait(150);
-    runTo(d.el,{...d.el._p,x:d.el._p.x+34,y:d.el._p.y+6},440,p=>setDef(d,p,"shock")).then(()=>setDef(d,"idle","shock"));
-    await runTo(me,{x:G.cx+115,y:L.y-140,s:.92},330,p=>setMe(p,"mad"));
-    const u=G.dunk;await runTo(me,u,320,p=>setMe(p,"mad"));
-    dribble(false);setMe("crouch","mad");const h=hold("chest");await wait(120);
-    setMe("dunk","mad");h.at=LOC.two;h.from=null;const top={...u,y:u.y-172};
-    await tween(me,[{transform:T(u)},{transform:T(top)}],340,{easing:UP});
-    h.on=false;const s0=world(me,...LOC.two);
+    runTo(d.el,{...d.el._p,x:d.el._p.x-sd*34,y:d.el._p.y+6},440,p=>setDef(d,p,"shock")).then(()=>setDef(d,"idle","shock"));
+    await runTo(me,{x:G.cx-sd*115,y:L.y-140,s:.92},330,p=>setMe(p,"mad"));
+    const u={...G.dunk,x:G.cx-sd*6};await runTo(me,u,320,p=>setMe(p,"mad"));
+    dribble(false);setMe("crouch","mad");const h=hold("chest");await wait(v===1?160:120);
+    const pose=v===2?"layup":"dunk",hl=v===2?LOC.hand:LOC.two;setMe(pose,"mad");h.at=hl;h.from=null;
+    const top={...u,y:u.y-172},rot=v===1?" rotate(360deg)":" rotate(0deg)";
+    await tween(me,[{transform:T(u)+" rotate(0deg)"},{transform:T(top)+rot}],v===1?420:340,{easing:UP});
+    me.style.transform=T(top);
+    h.on=false;const s0=world(me,...hl);
     await tween(ballEl,[ballAt(s0.x,s0.y),ballAt(G.rim.x,G.rim.y+6)],110);
-    netSwish();hoopShake(4);flash("#ffffff",[.35,0,.12,0]);camPunch();
-    const hang={...top,y:top.y+14};setMe("hang","happy");me.style.transform=T(hang);
+    netSwish();hoopShake(v===0?4:3);flash("#ffffff",[.35,0,.12,0]);camPunch();
     tween(ballEl,[ballAt(G.rim.x,G.rim.y+6),ballAt(G.rim.x+6,G.rim.y+70,0)],300);
-    await wait(420);
-    await tween(me,[{transform:T(hang)},{transform:T(u)}],300,{easing:DOWN});
-  }else if(t.id===3){ // ANKLE BREAKER: crossovers, defender bites and falls, pull-up
+    if(v===0){const hang={...top,y:top.y+14};setMe("hang","happy");me.style.transform=T(hang);await wait(420);
+      await tween(me,[{transform:T(hang)},{transform:T(u)}],300,{easing:DOWN});}
+    else{setMe("cheer","happy");await tween(me,[{transform:T(top)},{transform:T(u)}],340,{easing:DOWN});}
+  }else if(t.id===3){ // ANKLE BREAKER: crossovers / between-the-legs / spin move, defender falls, pull-up
     dribble(false);setMe("cross","mad");const h=hold("ro");const x0=L.x;
-    for(let i=0;i<3;i++){const left=i%2===0,np={...me._p,x:x0+(left?-22:22)};h.go(left?"lo":"ro",200);
+    const moves=v===2?2:3;
+    for(let i=0;i<moves;i++){const lf=i%2===0,np={...me._p,x:x0+(lf?-22:22)};
+      if(v===1&&i===1){h.go(LOC.chest,120);await wait(120);h.go("ro",140)}else h.go(lf?"lo":"ro",200); // between the legs
       await tween(me,[{transform:T(me._p)},{transform:T(np)}],200,{easing:"steps(3)"});me._p=np;
       if(i===0)runTo(d.el,{...d.el._p,x:d.el._p.x-26},200,p=>setDef(d,"guard","mad"));
-      if(i===1)runTo(d.el,{...d.el._p,x:d.el._p.x+64},230,p=>setDef(d,p,"shock"));}
-    const dp=d.el._p;setDef(d,"idle","shock");
-    await tween(d.el,[{transform:T(dp)},{transform:T({...dp,x:dp.x+10},20)},{transform:T({...dp,x:dp.x+24,y:dp.y+4},88)}],280,{easing:"steps(4)"});
+      if(i===moves-1)runTo(d.el,{...d.el._p,x:d.el._p.x+sd*64},230,p=>setDef(d,p,"shock"));}
+    if(v===2){const np={...me._p,x:me._p.x-sd*40};h.go("lo",300); // spin move
+      await tween(me,[{transform:T(me._p)+" rotate(0deg)"},{transform:T(np)+` rotate(${-sd*360}deg)`}],320);me._p=np;me.style.transform=T(np)}
+    const dp=d.el._p;setDef(d,"idle","shock");const fall=sd*88;
+    await tween(d.el,[{transform:T(dp)},{transform:T({...dp,x:dp.x+sd*10},sd*20)},{transform:T({...dp,x:dp.x+sd*24,y:dp.y+4},fall)}],280,{easing:"steps(4)"});
     stars(d);ARENA.hype(.85,1400);flash("#ffffff",[.18,0]);
     h.on=false;await wait(320); // hit-stop: let it breathe
     await jumper(me._p,170,720,{onRelease:()=>{}});
     jog=true;
-  }else if(t.id===4){ // DEEP THREE: jab, step-back, contested
+  }else if(t.id===4){ // DEEP THREE: jab + step-back, or a side-step
     dribble(false);setMe("cross","mad");const h=hold("ro");
     const jab={...L,y:L.y-16};await tween(me,[{transform:T(L)},{transform:T(jab)}],140,{easing:"steps(2)"});me._p=jab;
     runTo(d.el,{...d.el._p,y:d.el._p.y+22},200,p=>setDef(d,"guard","mad"));await wait(90);
-    const sb=G.deep;h.go("lo",320);
+    const sb=v===1?{x:G.cx-sd*(G.m?70:110),y:L.y+30,s:1.04}:{...G.deep,x:G.cx+sd*(G.m?34:60)};h.go("lo",320);
     await tween(me,[{transform:T(jab)},{transform:T({x:(jab.x+sb.x)/2,y:(jab.y+sb.y)/2-26,s:(1+sb.s)/2}),offset:.5},{transform:T(sb)}],320);
     me._p={...sb};h.on=false;camTo(1.08,900,G.rim);
     await jumper(sb,240,920,{onRelease:dur=>{trail([t.hex,"#ffffff"],dur);contest(d,60)}});
     jog=true;
-  }else{ // LOGO: backs all the way out to the logo; the building goes quiet
+  }else{ // LOGO: backs out to the logo (sometimes a pause, sometimes straight into the shot)
     setDef(d,"idle","grin");
-    await runTo(me,G.logo,950,p=>setMe(p,"mad"),["run2","idle","run1","idle"]);
+    await runTo(me,{...G.logo,x:G.cx+sd*(v===1?30:0)},v===1?750:950,p=>setMe(p,"mad"),["run2","idle","run1","idle"]);
     setMe("idle","mad");ARENA.hype(.25,900,"groan");setDef(d,"idle","shock");lights(2);
-    await wait(500);flash("#ffffff",[.3,0]);
-    await jumper(G.logo,330,1350,{warp:x=>.5+4*Math.pow(x-.5,3)*.8+(x-.5)*.2,onRelease:dur=>{trail(["#ffd23f","#ff8a1f","#d9442b"],dur);camTo(1.22,dur,G.rim)}});
+    await wait(v===1?150:500);flash("#ffffff",[.3,0]);
+    await jumper(me._p,330,1350,{warp:x=>.5+4*Math.pow(x-.5,3)*.8+(x-.5)*.2,onRelease:dur=>{trail(["#ffd23f","#ff8a1f","#d9442b"],dur);camTo(1.22,dur,G.rim)}});
     jog=true;
   }
   // payoff
@@ -713,13 +806,13 @@ function revealLabel(){
   const box=rv.firstElementChild;box.classList.remove("pop");void box.offsetWidth;box.classList.add("pop");
 }
 function showReveal(){
-  const r=S.res[S.idx],last=S.idx===N-1;$("#panel").hidden=true;revealLabel();
+  const r=S.res[S.idx],last=S.idx===N-1;$("#panel").hidden=true;if($("#rev").hidden)revealLabel();
   const nm=$("#name");
   if(r.miss){nm.hidden=true;$("#rbar").innerHTML="";$("#rlab").innerHTML="";
     $("#rtxt").innerHTML=`Most players said <b>${esc(topAnswer(S.idx))}</b>.`;
     say(`${r.miss==="pass"?"Rejected":"Shot clock violation"}. No points. Most players said ${topAnswer(S.idx)}.`);
   }else{const t=TIERS[r.tier-1];
-    nm.hidden=false;nm.querySelector("span").textContent=r.name;const p=me._p;nm.style.transform=`translate(${Math.max(4,Math.min(G.W-244,p.x-120))}px,${p.y-140*(p.s||1)-56}px)`;
+    nm.hidden=false;nm.querySelector("span").textContent=r.name;const p=me._p;nm.style.transform=`translate(${Math.max(4-(360-Math.min(360,G.W))/2,Math.min(G.W-364,p.x-180))}px,${p.y-140*(p.s||1)-56}px)`;
     $("#rbar").innerHTML=TIERS.map(x=>`<span class="${x.id===t.id?"on":""}" style="background:${x.hex}"></span>`).join("");
     $("#rlab").innerHTML=TIERS.map(x=>`<span class="${x.id===t.id?"on":""}">${x.lab}</span>`).join("");
     $("#rtxt").innerHTML=`About <b>1 in ${Math.max(2,Math.round(100/r.share))}</b> players said ${esc(r.name.split(" ").slice(-1)[0])} (${r.share}%).`;
@@ -748,14 +841,11 @@ function results(){
    <div class="chips">${S.res.map(r=>r.miss?`<span style="background:#ff4d4f">0</span>`:`<span style="background:${TIERS[r.tier-1].hex}">${TIERS[r.tier-1].pts}</span>`).join("")}</div>
    <p class="small" style="margin:12px 0 0">${made.length} of ${N} made${rare?` · rarest pick <span style="color:var(--gold)">${esc(rare.name)}</span> (${rare.share}%)`:""}</p>
    <p class="small" style="margin:4px 0 0">Streak: ${streakNow()} day${streakNow()===1?"":"s"}</p>
-   <div class="share">${esc(shareLine())}</div>
-   <button class="btn gold" id="sh" type="button">SHARE RESULT</button>
    ${S.round<ROUNDS?`<button class="btn cyan" id="again" type="button" style="margin-top:12px">PLAY ANOTHER DUNK ▶</button><p class="small" style="margin:6px 0 0">Bonus rounds are just for fun. Your streak and stats only count the daily dunk.</p>`:`<p class="small" style="margin:12px 0 0">That's every prompt for today. New dunk at midnight.</p>`}
    <button class="btn dark" id="bh" type="button" style="margin-top:12px">BACK HOME</button>`;
   const tot=$("#tot"),Tt=S.score,t0=performance.now(),d=reduce?1:900;
   (function roll(t){const k=Math.min(1,(t-t0)/d);tot.textContent=Math.round(Tt*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(roll)})(t0);
   say(`Final score ${S.score} out of ${MAXPTS}. Rank: ${rank}.`);
-  $("#sh").onclick=async()=>{const txt=shareLine(),b=$("#sh");try{await navigator.share({text:txt})}catch(e){try{await navigator.clipboard.writeText(txt);b.textContent="COPIED!"}catch(e2){b.textContent="COPY THE TEXT ABOVE"}}};
   $("#bh").onclick=()=>{S.view="home";save();show()};
   const ag=$("#again");if(ag)ag.onclick=()=>{S=load(S.round+1);S.view="game";S.phase=S.res.length===N?"results":S.phase;save();show()};
   ARENA.hype(Math.min(1,.3+pct),2600);if(S.score>0&&!reduce)confetti(70);
