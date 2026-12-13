@@ -127,7 +127,7 @@ input::placeholder{color:#6b7591}
 #koEnd{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:24px;width:min(560px,calc(100% - 32px));border-color:var(--cyan);text-align:center}
 .kotag{position:absolute;left:50%;top:146px;transform:translateX(-50%);white-space:nowrap;font:9px/1.4 var(--px);padding:4px 7px;background:rgba(11,13,20,.92);border:3px solid var(--line);color:var(--ink);letter-spacing:1px}
 .kohearts{position:absolute;left:50%;bottom:146px;transform:translateX(-50%);display:flex;gap:4px}
-.kohearts svg{width:21px;height:18px;display:block;filter:drop-shadow(2px 2px 0 #000)}
+.kohearts svg{width:var(--hw,21px);height:calc(var(--hw,21px)*6/7);display:block;filter:drop-shadow(2px 2px 0 #000)}
 .kohearts svg.lost{opacity:.25;filter:grayscale(1)}
 .kosay{position:absolute;left:50%;bottom:174px;transform:translateX(-50%);max-width:170px;width:max-content;text-align:center;font:9px/1.5 var(--px);padding:6px 8px;background:#f2f0ea;color:#111;border:3px solid #000;letter-spacing:1px}
 .kosay:empty{display:none}
@@ -136,6 +136,10 @@ input::placeholder{color:#6b7591}
 .kotag.on{border-color:var(--gold);color:var(--gold)}
 .kotag.out{border-color:var(--bad);color:var(--bad)}
 .sp.kout .kob{filter:grayscale(1);opacity:.4}
+.kolives{display:flex;align-items:center;gap:8px;margin:-4px 0 0;font:10px var(--px);letter-spacing:2px;text-shadow:2px 2px 0 #000}
+.kolives span{margin-right:4px}
+.kolives button{font:12px var(--px);min-width:44px;min-height:40px;background:var(--panel);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 #000;cursor:pointer}
+.kolives button[aria-checked="true"]{background:#ff4d4f;border-color:#000;color:#fff}
 .kostatus{margin:0 0 10px;font:10px/1.6 var(--px);letter-spacing:1px;color:var(--cyan)}
 .kousd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kousd:empty{display:none}
 .kousd span{font:18px var(--vt);padding:1px 8px;border:2px solid #000;color:#111}
@@ -167,7 +171,8 @@ input::placeholder{color:#6b7591}
       <div class="col">
         <button class="btn gold big" id="playBtn" type="button">PLAY THE DAILY DUNK ▶</button>
         <button class="btn cyan" id="koBtn" type="button">KNOCKOUT · BETA ▶</button>
-        <p class="small" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000">You vs 3 AI ballers, 3 lives each. Take turns naming answers. Every miss costs a life.</p>
+        <div class="kolives" role="radiogroup" aria-label="Knockout lives per player"><span>LIVES</span><button type="button" role="radio" data-l="1">1</button><button type="button" role="radio" data-l="2">2</button><button type="button" role="radio" data-l="3">3</button><button type="button" role="radio" data-l="5">5</button></div>
+        <p class="small" id="koCap" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000"></p>
         <section class="pnl how">
           <h2 class="h2">HOW IT WORKS</h2>
           <p>7 prompts. Name one NBA player for each before the 24-second shot clock hits zero.</p>
@@ -311,12 +316,28 @@ const BANK=[
  {id:"heat3",q:"Name one of the Miami Heat's 2010–14 Big Three",s:"Four straight Finals",a:{"LeBron James":45,"Dwyane Wade":35,"Chris Bosh":20}},
  {id:"spurs4",q:"Name a Spur who won 4 or more titles with San Antonio",s:"The Big Three era",a:{"Tim Duncan":48,"Tony Parker":28,"Manu Ginóbili":24}}];
 const BYID=Object.fromEntries(BANK.map(p=>[p.id,p])),ORIG=["pts30k","mvp3","pick0314","fmvp1020","roy1525"];
+const KO_BANK=[
+ {id:"k_west",k:"team",q:"Name a team in the NBA's Western Conference",s:"15 teams out West",a:{"Los Angeles Lakers":20,"Golden State Warriors":16,"San Antonio Spurs":8,"Dallas Mavericks":7,"Denver Nuggets":6,"Phoenix Suns":6,"Houston Rockets":6,"Oklahoma City Thunder":6,"Los Angeles Clippers":5,"Utah Jazz":4,"Memphis Grizzlies":4,"Minnesota Timberwolves":4,"Portland Trail Blazers":3,"Sacramento Kings":3,"New Orleans Pelicans":2}},
+ {id:"k_east",k:"team",q:"Name a team in the NBA's Eastern Conference",s:"15 teams back East",a:{"Boston Celtics":16,"New York Knicks":14,"Miami Heat":12,"Chicago Bulls":10,"Brooklyn Nets":7,"Milwaukee Bucks":7,"Philadelphia 76ers":6,"Cleveland Cavaliers":5,"Toronto Raptors":5,"Detroit Pistons":4,"Atlanta Hawks":3,"Orlando Magic":3,"Indiana Pacers":3,"Charlotte Hornets":3,"Washington Wizards":2}},
+ {id:"k_noring",k:"team",q:"Name an NBA franchise that has never won an NBA title",s:"Through the 2025 Finals · ABA titles don't count",a:{"Phoenix Suns":16,"Utah Jazz":14,"Los Angeles Clippers":14,"Orlando Magic":10,"Minnesota Timberwolves":10,"Charlotte Hornets":8,"Indiana Pacers":8,"Brooklyn Nets":8,"Memphis Grizzlies":7,"New Orleans Pelicans":5}},
+ {id:"k_champ9000",k:"team",q:"Name a team that won an NBA title from 1990–2009",s:"20 Finals, 7 franchises",a:{"Chicago Bulls":30,"Los Angeles Lakers":24,"San Antonio Spurs":16,"Boston Celtics":10,"Miami Heat":9,"Houston Rockets":7,"Detroit Pistons":4}},
+ {id:"k_shaq",k:"team",q:"Name a team Shaquille O'Neal played for",s:"Six stops in 19 seasons",a:{"Los Angeles Lakers":34,"Orlando Magic":26,"Miami Heat":20,"Phoenix Suns":9,"Boston Celtics":6,"Cleveland Cavaliers":5}},
+ {id:"k_melo",k:"team",q:"Name a team Carmelo Anthony played for",s:"Six teams in 19 seasons",a:{"New York Knicks":36,"Denver Nuggets":30,"Los Angeles Lakers":12,"Portland Trail Blazers":10,"Houston Rockets":6,"Oklahoma City Thunder":6}},
+ {id:"k_mvp8090",q:"Name an NBA MVP from 1980–1999",s:"Regular-season MVP, 20 awards",a:{"Michael Jordan":30,"Magic Johnson":16,"Larry Bird":15,"Karl Malone":8,"Hakeem Olajuwon":7,"Charles Barkley":7,"Kareem Abdul-Jabbar":6,"Moses Malone":4,"David Robinson":4,"Julius Erving":3}},
+ {id:"k_fmvp9009",q:"Name an NBA Finals MVP from 1990–2009",s:"20 Finals",a:{"Michael Jordan":30,"Shaquille O'Neal":16,"Tim Duncan":13,"Kobe Bryant":10,"Hakeem Olajuwon":7,"Dwyane Wade":7,"Paul Pierce":5,"Tony Parker":5,"Chauncey Billups":4,"Isiah Thomas":3}},
+ {id:"k_double",q:"Name a player who won MVP and Finals MVP in the same season",s:"Same year, both trophies",a:{"Michael Jordan":28,"LeBron James":20,"Shaquille O'Neal":10,"Shai Gilgeous-Alexander":9,"Tim Duncan":8,"Magic Johnson":6,"Larry Bird":6,"Hakeem Olajuwon":5,"Kareem Abdul-Jabbar":4,"Moses Malone":2.5,"Willis Reed":1.5}},
+ {id:"k_70pts",q:"Name a player who scored 70+ points in an NBA game",s:"Through the 2024–25 season",a:{"Kobe Bryant":30,"Wilt Chamberlain":26,"Luka Dončić":12,"Devin Booker":7,"Damian Lillard":6,"Joel Embiid":5,"Donovan Mitchell":5,"David Robinson":4,"David Thompson":3,"Elgin Baylor":2}},
+ {id:"k_roy90s",q:"Name an NBA Rookie of the Year from the 1990s",s:"1990–1999, with one tie",a:{"Shaquille O'Neal":20,"Tim Duncan":16,"Allen Iverson":14,"Vince Carter":12,"Jason Kidd":9,"Grant Hill":8,"Chris Webber":7,"David Robinson":6,"Larry Johnson":4,"Damon Stoudamire":3,"Derrick Coleman":1}},
+ {id:"k_pick9002",q:"Name a #1 overall NBA draft pick from 1990–2002",s:"13 drafts",a:{"Shaquille O'Neal":20,"Tim Duncan":16,"Allen Iverson":15,"Yao Ming":12,"Chris Webber":8,"Kwame Brown":6,"Elton Brand":5,"Larry Johnson":5,"Kenyon Martin":4,"Michael Olowokandi":3,"Glenn Robinson":2.5,"Derrick Coleman":2,"Joe Smith":1.5}},
+ {id:"k_dream",q:"Name a player on the 1992 Olympic Dream Team",s:"Barcelona, 12 players",a:{"Michael Jordan":26,"Magic Johnson":18,"Larry Bird":15,"Charles Barkley":9,"Scottie Pippen":8,"Karl Malone":6,"Patrick Ewing":5,"John Stockton":4,"David Robinson":3,"Clyde Drexler":2.5,"Chris Mullin":2,"Christian Laettner":1.5}},
+ {id:"k_redeem",q:"Name a player on the 2008 U.S. Olympic \"Redeem Team\"",s:"Beijing gold, 12 players",a:{"Kobe Bryant":24,"LeBron James":22,"Dwyane Wade":12,"Carmelo Anthony":9,"Chris Paul":8,"Dwight Howard":7,"Jason Kidd":5,"Chris Bosh":5,"Deron Williams":3,"Carlos Boozer":2,"Tayshaun Prince":2,"Michael Redd":1}},
+ {id:"k_asmvp",q:"Name an NBA All-Star Game MVP from 2010–2025",s:"16 All-Star Games",a:{"LeBron James":16,"Kevin Durant":14,"Stephen Curry":12,"Kobe Bryant":10,"Russell Westbrook":8,"Kyrie Irving":7,"Giannis Antetokounmpo":6,"Kawhi Leonard":5,"Damian Lillard":5,"Anthony Davis":4,"Jayson Tatum":4,"Dwyane Wade":4,"Chris Paul":3}}];
 const NBA_TEAMS=["Atlanta Hawks","Boston Celtics","Brooklyn Nets","Charlotte Hornets","Chicago Bulls","Cleveland Cavaliers","Dallas Mavericks","Denver Nuggets","Detroit Pistons","Golden State Warriors","Houston Rockets","Indiana Pacers","Los Angeles Clippers","Los Angeles Lakers","Memphis Grizzlies","Miami Heat","Milwaukee Bucks","Minnesota Timberwolves","New Orleans Pelicans","New York Knicks","Oklahoma City Thunder","Orlando Magic","Philadelphia 76ers","Phoenix Suns","Portland Trail Blazers","Sacramento Kings","San Antonio Spurs","Toronto Raptors","Utah Jazz","Washington Wizards"];
 const WNBA_TEAMS=["Atlanta Dream","Chicago Sky","Connecticut Sun","Dallas Wings","Golden State Valkyries","Indiana Fever","Las Vegas Aces","Los Angeles Sparks","Minnesota Lynx","New York Liberty","Phoenix Mercury","Seattle Storm","Washington Mystics","Houston Comets","Detroit Shock","Sacramento Monarchs"];
 const N=7,MAXPTS=N*100,CLOCK=24,ROUNDS=Math.floor(BANK.length/N);
 const EXTRA=["Stephen Curry","James Harden","Shaquille O'Neal","Tim Duncan","Kevin Garnett","Dwyane Wade","Carmelo Anthony","Allen Iverson","Hakeem Olajuwon","Giannis Antetokounmpo","Steve Nash","Russell Westbrook","Chris Paul","Paul Pierce","Joel Embiid","Zion Williamson","Yao Ming","Kenyon Martin","Kwame Brown","Elton Brand","Anthony Edwards","Markelle Fultz","Deandre Ayton","Cade Cunningham","Oscar Robertson","Elgin Baylor","Jerry West","Dominique Wilkins","Patrick Ewing","Charles Barkley","David Robinson","Scottie Pippen","Shai Gilgeous-Alexander","Jayson Tatum","Damian Lillard","Vince Carter","Ray Allen","Reggie Miller","Tracy McGrady","Pau Gasol","Jason Kidd","Isiah Thomas","Kevin Love","Paul George","Jimmy Butler","Devin Booker","Trae Young","Klay Thompson","Draymond Green","Bob Pettit","George Mikan","John Stockton","Gary Payton","Alonzo Mourning","Grant Hill","Penny Hardaway","Chris Webber","Amar'e Stoudemire","Bradley Beal","Jalen Brunson","Tony Parker","Jaylen Brown","Cooper Flagg","Chet Holmgren","Jalen Williams","Tyrese Haliburton","Donovan Mitchell","Kyle Lowry","Manu Ginóbili","Rajon Rondo"];
 const NICK={"king james":"LeBron James","bron":"LeBron James","mj":"Michael Jordan","his airness":"Michael Jordan","black mamba":"Kobe Bryant","mamba":"Kobe Bryant","kd":"Kevin Durant","slim reaper":"Kevin Durant","the mailman":"Karl Malone","mailman":"Karl Malone","the joker":"Nikola Jokić","joker":"Nikola Jokić","the big dipper":"Wilt Chamberlain","wilt the stilt":"Wilt Chamberlain","cap":"Kareem Abdul-Jabbar","ad":"Anthony Davis","the brow":"Anthony Davis","uncle drew":"Kyrie Irving","d rose":"Derrick Rose","shaq":"Shaquille O'Neal","the big o":"Oscar Robertson","greek freak":"Giannis Antetokounmpo","steph":"Stephen Curry","chef curry":"Stephen Curry","the dream":"Hakeem Olajuwon","the answer":"Allen Iverson","wemby":"Victor Wembanyama","the beard":"James Harden","larry legend":"Larry Bird","the admiral":"David Robinson","dirk":"Dirk Nowitzki","sga":"Shai Gilgeous-Alexander","ant":"Anthony Edwards","the glove":"Gary Payton","the klaw":"Kawhi Leonard","klaw":"Kawhi Leonard","iggy":"Andre Iguodala","melo":"LaMelo Ball","kat":"Karl-Anthony Towns","ja":"Ja Morant"};
-const PLAYERS=[...new Set([...BANK.filter(p=>!p.k).flatMap(p=>Object.keys(p.a)),...EXTRA])].sort();
+const PLAYERS=[...new Set([...[...BANK,...KO_BANK].filter(p=>!p.k).flatMap(p=>Object.keys(p.a)),...EXTRA])].sort();
 const ALL=[...PLAYERS,...NBA_TEAMS,...WNBA_TEAMS];
 const poolOf=p=>p.k==="team"?NBA_TEAMS:p.k==="wteam"?WNBA_TEAMS:PLAYERS,nounOf=p=>p.k?"team":"player";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
@@ -426,12 +447,13 @@ const DEFS=[{...OPP,skin:"#5a3825",hc:"#120c08",hair:"locs",beard:true},{...OPP,
 const ARENA=(()=>{
   const cv=$("#arena"),ctx=cv.getContext("2d"),st=document.createElement("canvas"),sx=st.getContext("2d"),U=4;
   const SK=["#f1c27d","#8d5524","#c68642","#5a3825","#e0ac69","#ffdbac"],JE=["#d9442b","#4fb3e8","#ffd23f","#7c5cff","#3ccb7f","#e8702a","#f2f0ea","#1e88e5","#c2185b","#23306b","#e8702a","#e8702a"];
-  let W=0,H=0,people=[],photogs=[],hype={lvl:0,until:0,mode:"cheer"},seed=11;
+  let W=0,H=0,people=[],photogs=[],wins=[],hype={lvl:0,until:0,mode:"cheer"},seed=11;
   const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   function build(){
     const r=$("#scene").getBoundingClientRect();W=Math.ceil(r.width/U);H=Math.ceil($("#scene").scrollHeight/U);
     cv.width=st.width=W;cv.height=st.height=H;seed=11;people=[];photogs=[];
     const F=108,cx=Math.round(W/2),hoopBase=Math.round((($("#game").hidden&&$("#ko").hidden?0:68)+430)/U);
+    wins=[];if(!$("#ko").hidden){street(F,cx,hoopBase);draw(true);return}
     sx.fillStyle="#0e111a";sx.fillRect(0,0,W,F);
     for(let y=0;y<F;y+=8){sx.fillStyle="#141927";sx.fillRect(0,y+6,W,2)}
     for(let y=3,row=0;y<F-8;y+=8,row++)for(let x=row%2?1:3;x<W-3;x+=5){if(rnd()<.07)continue;people.push({x,y,s:SK[(rnd()*6)|0],j:JE[(rnd()*JE.length)|0],ph:rnd()*6.28})}
@@ -460,6 +482,60 @@ const ARENA=(()=>{
     for(const X of [cx-62,cx+52]){photogs.push({x:X,y:F+1});sx.fillStyle=SK[(rnd()*6)|0];sx.fillRect(X+1,F+1,2,2);sx.fillStyle="#111";sx.fillRect(X,F+3,4,2);sx.fillRect(X+3,F+2,3,2);sx.fillStyle="#4fe3e8";sx.fillRect(X+5,F+2,1,1)}
     draw(true);
   }
+  // ---- Knockout: a neighborhood street court (brownstones, fire escapes, chain-link, asphalt)
+  function street(F,cx,hoopBase){
+    const px=(c,x,y,w=1,h=1)=>{sx.fillStyle=c;sx.fillRect(Math.round(x),Math.round(y),w,h)};
+    for(let y=0;y<F;y++){const k=y/F;px(`rgb(${12+k*34|0},${18+k*20|0},${48+k*22|0})`,0,y,W,1)}
+    for(let i=0;i<W/6;i++)px(rnd()<.3?"#cfd6ff":"#7f88b8",rnd()*W,rnd()*30);
+    px("#f4efd6",W*.82,6,5,5);px("#f4efd6",W*.82-1,7,7,3);px("#c9c3a6",W*.82+3,7,1,1);
+    const BR=["#7b3a2a","#874633","#6a3224","#5c4033","#94553a","#4e3530","#7a4a35"];
+    for(let x=-((rnd()*14)|0);x<W;){
+      const bw=32+((rnd()*16)|0),top=8+((rnd()*20)|0),col=BR[(rnd()*BR.length)|0],shop=rnd()<.3;
+      px(col,x,top,bw,F-top);
+      for(let y=top+4;y<F;y+=3){px("rgba(0,0,0,.16)",x,y,bw,1);for(let m=x+((y/3)%2?1:4);m<x+bw;m+=6)px("rgba(0,0,0,.16)",m,y-2,1,2)}
+      px("rgba(0,0,0,.35)",x,top,1,F-top);
+      px("#3a2a22",x-1,top,bw+2,3);px("#c9b79a",x-1,top+3,bw+2,1);for(let d=x;d<x+bw;d+=3)px("#2a1e18",d,top+1,1,1);
+      if(rnd()<.45&&bw>36){const tx=x+Math.round(bw*.55);px("#2a2220",tx,top-4,1,4);px("#2a2220",tx+7,top-4,1,4);
+        px("#6b4a2f",tx-1,top-12,10,8);px("#4f3622",tx-1,top-10,10,1);px("#4f3622",tx-1,top-7,10,1);px("#3a2a1e",tx,top-14,8,2);px("#3a2a1e",tx+2,top-16,4,2)}
+      const cols=bw>40?3:2,gap=(bw-10)/cols,floorsEnd=F-28,fe=rnd()<.55?((rnd()*cols)|0):-1;
+      for(let wy=top+8;wy<floorsEnd;wy+=11)for(let c=0;c<cols;c++){
+        const wx=Math.round(x+5+c*gap+(gap-5)/2),lit=rnd()<.42;
+        px("#d8c8a8",wx-1,wy-1,7,1);px("#b9a888",wx-1,wy+7,7,1);px(lit?"#ffcf6b":"#1a2133",wx,wy,5,7);px(lit?"#e8a94a":"#232c44",wx+2,wy,1,7);
+        if(lit)px("rgba(255,207,107,.12)",wx-2,wy-2,9,11);wins.push({x:wx,y:wy,lit});
+        if(c===fe){px("#141414",wx-3,wy+8,11,1);for(let r=wx-3;r<wx+8;r+=2)px("#141414",r,wy+5,1,3);px("#141414",wx-3,wy+4,11,1);
+          if(wy+11<floorsEnd)for(let l=0;l<11;l++)px("#141414",wx+7-((l*.8)|0),wy+9+l,1,1)}}
+      const dx=x+Math.round(bw/2);
+      if(shop){const ac=rnd()<.5?"#2f7d4f":"#b8322a";for(let a=x+3;a<x+bw-3;a+=4){px(ac,a,F-26,2,4);px("#f1ece0",a+2,F-26,2,4)}px("#000",x+3,F-22,bw-6,1);
+        px("#f0dfa0",x+4,F-21,bw-8,10);px("#c79b45",x+4,F-14,bw-8,1);px("#2b1c12",dx-2,F-21,4,11);px("rgba(255,224,140,.18)",x+2,F-11,bw-4,3)}
+      else{px("#2b1a12",dx-3,F-25,6,12);px("#5a3a26",dx-2,F-24,4,10);px("#e0c070",dx+1,F-19,1,1);px("#d8c8a8",dx-4,F-26,8,1);
+        for(let i=0;i<5;i++){px("#8d8579",dx-4-i,F-13+i*2,8+i*2,2);px("#6e675d",dx-4-i,F-12+i*2,8+i*2,1)}
+        px("#141414",dx-5,F-15,1,10);px("#141414",dx+5,F-15,1,10)}
+      x+=bw;
+    }
+    px("#77736c",0,F-4,W,4);for(let x=0;x<W;x+=9)px("#5f5c56",x,F-4,1,4);px("#4a4741",0,F-1,W,1);
+    for(let lx=18;lx<W;lx+=90){px("#24272c",lx,F-46,1,46);px("#24272c",lx,F-46,5,1);px("#ffe9a8",lx+4,F-45,3,2);px("rgba(255,233,168,.10)",lx-6,F-42,20,40)}
+    // chain-link fence along the baseline
+    for(let y=F-32;y<F;y++){for(let x=y%4;x<W;x+=4)px("rgba(176,182,190,.42)",x,y);for(let x=3-(y%4);x<W;x+=4)px("rgba(176,182,190,.42)",x,y)}
+    px("#8b9097",0,F-33,W,1);for(let x=4;x<W;x+=26)px("#8b9097",x,F-33,1,33);
+    // asphalt + painted court
+    for(let y=F;y<H;y++)px(y%2?"#393c42":"#3c3f45",0,y,W,1);
+    for(let i=0;i<W*(H-F)/14;i++)px(rnd()<.5?"#2f3237":"#474a51",rnd()*W,F+rnd()*(H-F));
+    const rx=W>200?Math.round(W*.34):cx-4,ry=70,cl=Math.max(0,cx-rx-4),cr=Math.min(W,cx+rx+4);
+    for(let y=F;y<H;y++)px(y%2?"#2f5c49":"#325f4c",cl,y,cr-cl,1);
+    for(let i=0;i<(cr-cl)*(H-F)/18;i++)px(rnd()<.5?"#29513f":"#3a6a55",cl+rnd()*(cr-cl),F+rnd()*(H-F));
+    px("#8e3a30",cx-37,F,74,60);
+    for(let c=0;c<5;c++){let x=rnd()*W,y=F+rnd()*(H-F);for(let l=0;l<30;l++){px("#232528",x,y);x+=rnd()*2-.6;y+=rnd()*1.6-.3}}
+    sx.fillStyle="#e8e6df";const line=(x,y)=>{if(rnd()>.1)sx.fillRect(Math.round(x),Math.round(y),1,1)};
+    for(let x=cl;x<cr;x++)line(x,F);for(let y=F;y<F+60;y++){line(cx-37,y);line(cx+36,y)}for(let x=cx-37;x<cx+37;x++)line(x,F+59);
+    for(let a=0;a<=Math.PI;a+=.01)line(cx+Math.cos(a)*37,F+60+Math.sin(a)*10);
+    for(let a=Math.PI;a<=2*Math.PI;a+=.08)line(cx+Math.cos(a)*37,F+60+Math.sin(a)*10);
+    for(let a=0;a<=Math.PI;a+=.03)line(cx+Math.cos(a)*10,hoopBase+Math.sin(a)*4);
+    for(let a=0;a<=Math.PI;a+=.004)line(cx+Math.cos(a)*rx,F+14+Math.sin(a)*ry);for(let y=F;y<F+14;y++){line(cx-rx,y);line(cx+rx-1,y)}
+    const ly=F+107;for(let x=cl;x<cr;x++)line(x,ly);for(let a=0;a<=Math.PI*2;a+=.006)line(cx+Math.cos(a)*30,ly+Math.sin(a)*7.5);
+    // sideline props: benches and a trash can
+    if(cl>16)for(const bx of [cl-14,cr+4]){for(let by=F+40;by<H-20;by+=70){px("#6b4426",bx,by,10,2);px("#6b4426",bx,by+3,10,2);px("#1c1c1c",bx+1,by+5,1,3);px("#1c1c1c",bx+8,by+5,1,3)}
+      px("#2f5d3a",bx+2,F+24,6,8);px("#24482c",bx+2,F+24,6,1);px("#24482c",bx+4,F+25,1,7)}
+  }
   function draw(){
     if(!W)return;ctx.drawImage(st,0,0);const t=performance.now(),on=hype.until>t,L=on?hype.lvl:0,m=hype.mode;
     for(const p of people){
@@ -469,6 +545,7 @@ const ARENA=(()=>{
       if(on&&m==="cheer"&&b>.6-L){ctx.fillStyle=p.s;ctx.fillRect(p.x,p.y+dy-2,1,2);ctx.fillRect(p.x+3,p.y+dy-2,1,2)}
       if(on&&m==="groan"&&b>-.2){ctx.fillStyle=p.s;ctx.fillRect(p.x,p.y+dy,1,1);ctx.fillRect(p.x+3,p.y+dy,1,1)}
     }
+    if(on&&wins.length){for(const w of wins)if(Math.random()<(m==="cheer"?L*.25:.04)){ctx.fillStyle=m==="cheer"?"#fff3c4":"#1a2133";ctx.fillRect(w.x,w.y,5,7)}}
     if(on&&m==="cheer"){ctx.fillStyle="#ffffff";for(let i=0;i<L*10;i++){const p=people[(Math.random()*people.length)|0];if(p){ctx.fillRect(p.x+1,p.y-1,1,1);if(L>.6){ctx.fillRect(p.x,p.y,3,1)}}}
       for(const p of photogs)if(Math.random()<L*.5){ctx.fillRect(p.x+5,p.y,3,3)}}
   }
@@ -929,9 +1006,13 @@ function celebrate(t){if(reduce||skipping)return;const[sx,sy]=scr(G.rim.x,G.rim.
 const KO_AI=[{name:"SPLASH",skill:.9,look:{skin:"#f1c27d",hc:"#6b3e1f",hair:"short",jersey:"#4fb3e8",trim:"#fff",shorts:"#1e3a5f",band:"#ffffff"}},
   {name:"BOARDS",skill:.8,look:{skin:"#5a3825",hc:"#120c08",hair:"locs",beard:true,jersey:"#7c5cff",trim:"#fff",shorts:"#2a1a5e"}},
   {name:"HANDLES",skill:.68,look:{skin:"#c68642",hc:"#120c08",hair:"afro",jersey:"#3ccb7f",trim:"#fff",shorts:"#14402a"}}];
+let koLives=+localStorage.getItem("dunk-kolives")||3;
+function koLivesUI(){document.querySelectorAll(".kolives button").forEach(b=>b.setAttribute("aria-checked",+b.dataset.l===koLives?"true":"false"));
+  $("#koCap").textContent=`You vs 3 AI ballers, ${koLives} ${koLives===1?"life":"lives"} each. Take turns naming answers. Every miss costs a life.`}
+document.querySelectorAll(".kolives button").forEach(b=>b.onclick=()=>{koLives=+b.dataset.l;localStorage.setItem("dunk-kolives",koLives);koLivesUI()});koLivesUI();
 const KOCLOCK=12,koSt=$("#koStage"),koBallEl=$("#koBall");
 let KO={tok:0,players:[]},koClockT=0,koResolve=null,koSel=null,koList=[],koHi=-1;
-$("#koHoop").innerHTML=HOOP().replace('id="net"','id="koNet"').replace('id="rim"','id="koRim"').replace('id="lights"','');
+$("#koHoop").innerHTML=HOOP().replace(/#e9eef4/g,"#aab2bb").replace(/#b9c2cc/g,"#7f8891").replace('fill="#f2f0ea" d=','fill="#c3c9d1" d=').replace('id="net"','id="koNet"').replace('id="rim"','id="koRim"').replace('id="lights"','');
 koBallEl.innerHTML=BALL;
 const kfast=()=>KO.meOut&&!KO.done?.45:1;
 const ksleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms*kfast()));
@@ -949,7 +1030,7 @@ addEventListener("resize",()=>{if(!$("#ko").hidden&&KO.players.length)koLayout()
 const koPose=(p,pose,face)=>{p.el.querySelector(".kob").innerHTML=svgP({...p.look,pose,face:face||(p.alive?"mad":"shock")})};
 const KOHEART=(()=>{const g=[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."];let r="";g.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==="X")r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${y<2&&x%3===1&&x<5?"#ff9a9b":"#ff4d4f"}"/>`}));return r})();
 const koTag=(p,txt,cls="")=>{const t=p.el.querySelector(".kotag");t.textContent=txt;t.className="kotag "+cls};
-const koHearts=p=>{p.el.querySelector(".kohearts").innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 7 6" shape-rendering="crispEdges" class="${i<p.lives?"":"lost"}">${KOHEART}</svg>`).join("")};
+const koHearts=p=>{p.el.querySelector(".kohearts").innerHTML=Array.from({length:koLives},(_,i)=>`<svg viewBox="0 0 7 6" shape-rendering="crispEdges" class="${i<p.lives?"":"lost"}">${KOHEART}</svg>`).join("")};
 const koSay=(p,txt="",cls="")=>{const t=p.el.querySelector(".kosay");t.textContent=txt;t.className="kosay "+cls};
 // ball follows whoever holds it, with a dribble bounce
 (function f(t){requestAnimationFrame(f);if($("#ko").hidden||!KO.holder||KO.flying)return;
@@ -960,15 +1041,15 @@ function koDrawClock(t,al){$("#koClock").innerHTML=clockSVG(t,al)}
 function koStartClock(onZero){clearInterval(koClockT);const dl=performance.now()+KOCLOCK*1000;koDrawClock(KOCLOCK);
   koClockT=setInterval(()=>{const l=Math.max(0,(dl-performance.now())/1000);koDrawClock(l);if(l<=0){clearInterval(koClockT);onZero()}},50)}
 function koStop(){KO.tok++;clearInterval(koClockT);koResolve=null}
-function koPickPrompt(){const used=KO.prompts||[];const c=BANK.filter(p=>Object.keys(p.a).length>=6&&!p.id.startsWith("w")&&!used.includes(p.id));
-  const p=c[Math.floor(Math.random()*c.length)]||BANK[0];KO.prompts=[...used,p.id];return p}
+function koPickPrompt(){const used=KO.prompts||[];let c=KO_BANK.filter(p=>!used.includes(p.id));if(!c.length)c=KO_BANK;
+  const p=c[Math.floor(Math.random()*c.length)];KO.prompts=[...used,p.id];return p}
 function koSetPrompt(p){KO.prompt=p;KO.used=[];$("#koQ").textContent=p.q;$("#koQs").textContent=p.s+" · "+Object.keys(p.a).length+" possible answers";$("#koUsed").innerHTML="";
   $("#koTag").textContent=`KNOCKOUT · BETA · PROMPT ${KO.prompts.length}`;const pn=$("#koPanel");pn.classList.remove("kopulse");void pn.offsetWidth;pn.classList.add("kopulse")}
 function koStart(){
   koStop();const tok=KO.tok;$("#home").hidden=true;$("#game").hidden=true;$("#ko").hidden=false;$("#scene").classList.remove("home");$("#koEnd").hidden=true;$("#koPanel").hidden=false;
   KO={tok,players:[{name:"YOU",me:true,look:ME},...KO_AI.map(a=>({...a}))],turn:0,prompts:[],order:[],meAnswers:[],meOut:false,done:false};
   $("#koPlayers").innerHTML="";
-  KO.players.forEach(p=>{p.alive=true;p.lives=3;const el=document.createElement("div");el.className="sp";el.innerHTML=`<div class="kosay"></div><div class="kohearts"></div><div class="kob"></div><div class="kotag"></div>`;
+  KO.players.forEach(p=>{p.alive=true;p.lives=koLives;const el=document.createElement("div");el.className="sp";el.style.setProperty("--hw",koLives>3?"15px":"21px");el.innerHTML=`<div class="kosay"></div><div class="kohearts"></div><div class="kob"></div><div class="kotag"></div>`;
     $("#koPlayers").appendChild(el);p.el=el});
   koLayout();KO.players.forEach(p=>{koPose(p,"idle");koHearts(p);koTag(p,p.name,p.me?"on":"")});
   koDrawClock(KOCLOCK);$("#koLeft").textContent=4;koSetPrompt(koPickPrompt());KO.holder=KO.players[0];koInput(false);
