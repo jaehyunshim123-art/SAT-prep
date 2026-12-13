@@ -240,6 +240,18 @@ input::placeholder{color:#6b7591}
 #lkDoors i:first-child{left:0}#lkDoors i:first-child::after{right:20px}
 #lkDoors i:last-child{right:0}#lkDoors i:last-child::after{left:20px}
 .btn.lk{background:#8f74ff;color:#0f0a24}
+.btn.spin{background:#ff6fb5;color:#2a0a18;display:flex;justify-content:center;gap:10px;align-items:center}.btn.spin small{font:9px var(--px);letter-spacing:1px;background:#000;color:#ffd23f;padding:4px 6px}.btn.spin.used{background:#4a3a46;color:#c9b6c2}
+#spin{position:fixed;inset:0;z-index:45;background:radial-gradient(circle at 50% 45%,#2a1830,#06070b 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#spin[hidden]{display:none}#spin .lkcoins{margin-bottom:12px}
+#spin h2{font:20px var(--px);color:#ff6fb5;text-shadow:3px 3px 0 #000;margin:0;letter-spacing:3px}
+#spinBox{position:relative;width:min(360px,82vw,58vh);aspect-ratio:1}
+#spinWheel{position:absolute;inset:0}#spinWheel svg,#spinPtr{display:block;width:100%;height:100%}
+#spinPtr{position:absolute;left:50%;top:-6%;width:13%;height:auto;transform:translateX(-50%);z-index:2;filter:drop-shadow(3px 3px 0 #000)}
+#spinMsg{font:22px var(--vt);color:var(--ink);text-align:center;min-height:2.4em;margin:0;max-width:420px;text-shadow:2px 2px 0 #000}
+#spinMsg b{font:13px var(--px);color:#ffd23f;display:block;margin-bottom:6px}
+#spin .row{display:flex;gap:12px;width:min(360px,90vw)}
+#spinBox.lit .bulb{animation:bulb .4s steps(2) infinite}#spinBox.lit .bulb:nth-child(odd){animation-delay:.2s}
+@keyframes bulb{50%{fill:#5a4400}}
 .kosetup .kolives{margin:6px 0 16px}
 .kolives{display:flex;align-items:center;gap:10px;font:10px var(--px);letter-spacing:2px}
 .kolives button{font:14px var(--px);min-width:56px;min-height:52px;background:var(--panel);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 #000;cursor:pointer}
@@ -318,6 +330,10 @@ input::placeholder{color:#6b7591}
   <p id="eggCap" aria-live="polite"></p>
   <button class="btn gold" id="eggBtn" type="button">SKIP ▶</button>
 </section>
+<section id="spin" role="dialog" aria-modal="true" aria-labelledby="spinH" hidden><h2 id="spinH">DAILY SPIN</h2><span class="chip lkcoins" aria-label="Coins"></span>
+  <div id="spinBox"><svg id="spinPtr" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h9v2h-1v2h-1v2h-1v2h-1v1h-1v-1h-1v-2h-1v-2h-1v-2h-1z" fill="#000"/><path d="M1 1h7v1h-1v2h-1v2h-1v2h-1v-2h-1v-2h-1v-2h-1z" fill="#ffd23f"/></svg><div id="spinWheel"></div></div>
+  <p id="spinMsg" aria-live="polite"></p>
+  <div class="row"><button class="btn gold" id="spinGo" type="button">SPIN ▶</button><button class="btn dark" id="spinClose" type="button">CLOSE</button></div></section>
 <section id="pfx" role="dialog" aria-modal="true" aria-label="Pack opening" hidden><div class="pfx-beam"></div><div class="pfx-beam r"></div><div id="pfxStage"></div><button class="chip" id="pfxSkip" type="button">SKIP ▶</button></section>
 <div id="lkDoors" aria-hidden="true"><i></i><i></i></div>
 <div id="scene">
@@ -339,6 +355,7 @@ input::placeholder{color:#6b7591}
         <button class="btn cyan" id="koBtn" type="button">KNOCKOUT · BETA ▶</button>
         <p class="small" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000">Knockout: you vs 3 AI ballers. Last one standing wins.</p>
         <button class="btn lk" id="lkBtn" type="button">LOCKER ROOM ▶</button>
+        <button class="btn spin" id="spinBtn" type="button">DAILY SPIN <small id="spinTag">READY</small></button>
         <section class="pnl how">
           <h2 class="h2">HOW IT WORKS</h2>
           <p>7 prompts. Name one NBA player for each before the 24-second shot clock hits zero.</p>
@@ -674,6 +691,11 @@ function lkApply(){const j=JERSEYS.find(x=>x.id===LK.jersey)||JERSEYS[0];for(con
 lkApply();
 const COIN=`<svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true" shape-rendering="crispEdges">${R(2,0,3,7,"#e0a800")+R(0,2,7,3,"#e0a800")+R(1,1,5,5,"#ffd23f")+R(3,2,1,3,"#b37f00")+R(2,1,1,1,"#fff3b0")}</svg>`;
 function lkEarn(n,key){if(key){if(LK.paid.includes(key))return 0;LK.paid=[...LK.paid,key].slice(-60)}LK.coins+=n;lkSave();lkCoins();return n}
+/* tester account: name JJ3724 gets 9999 coins (topped up on load), every easter egg and unlimited spins */
+const isAdmin=()=>LK.name==="JJ3724";
+function adminUp(){if(!isAdmin())return false;let ch=false;if(LK.coins<9999){LK.coins=9999;ch=true}
+  const all=EGGS.map(e=>e.id);if(all.some(i=>!LK.eggs.includes(i))){LK.eggs=all;ch=true;if(!$("#locker").hidden)eggUI()}
+  if(ch){lkSave();lkCoins()}return true}
 function lkCoins(){document.querySelectorAll(".lkcoins").forEach(e=>e.innerHTML=COIN+" "+LK.coins)}
 const OPP={jersey:"#23306b",trim:"#ffd23f",shorts:"#23306b"};
 const DEFS=[{...OPP,skin:"#5a3825",hc:"#120c08",hair:"locs",beard:true},{...OPP,skin:"#f1c27d",hc:"#6b3e1f",hair:"short",band:"#ffffff"},{...OPP,skin:"#c68642",hc:"#120c08",hair:"afro"},{...OPP,skin:"#8d5524",hc:"#120c08",hair:"buzz",beard:true}];
@@ -1485,9 +1507,9 @@ function packUI(){if(packBusy)return;const P=PACKS;
   const got=k=>PACK_ITEMS.filter(x=>P[k].kinds.includes(x.kind)),own=k=>got(k).filter(x=>LK.unlocked.includes(x.id)).length;
   $("#packOdds").innerHTML=`Players ${own("baller")}/${got("baller").length} · rare 60% · epic 30% · legendary 10%<br>Style ${own("style")}/${got("style").length} · common 55% · rare 28% · epic 13% · legendary 4%`}
 function packRoll(k){const P=PACKS[k];let x=Math.random(),r=0;for(;r<3&&x>P.odds[r];r++)x-=P.odds[r];const pool=PACK_ITEMS.filter(i=>i.r===r&&P.kinds.includes(i.kind));return pool[Math.floor(Math.random()*pool.length)]}
-async function packOpen(k){if(packBusy)return;const P=PACKS[k],m=$("#lkMsg");if(LK.coins<P.cost){m.textContent=`Need ${P.cost-LK.coins} more coins for a ${P.name.toLowerCase()}. Play a Daily Dunk or a Knockout game.`;return}
-  packBusy=true;LK.coins-=P.cost;const it=packRoll(k),dup=LK.unlocked.includes(it.id);if(dup)LK.coins+=P.back;else{LK.unlocked=[...LK.unlocked,it.id];if(it.jid&&!LK.owned.includes(it.jid))LK.owned=[...LK.owned,it.jid]}
-  lkSave();lkCoins();await packShow(it,dup,P);packBusy=false;lkDraw();m.textContent=`${RARITY[it.r].n}: ${it.name}${dup?` (double, ${P.back} coins back)`:" unlocked"}.`;$(k==="baller"?"#packBuy2":"#packBuy").focus()}
+async function packOpen(k,free){if(packBusy)return;const P=PACKS[k],m=$("#lkMsg");if(!free&&LK.coins<P.cost){m.textContent=`Need ${P.cost-LK.coins} more coins for a ${P.name.toLowerCase()}. Play a Daily Dunk or a Knockout game.`;return}
+  packBusy=true;if(!free)LK.coins-=P.cost;const it=packRoll(k),dup=LK.unlocked.includes(it.id);if(dup)LK.coins+=P.back;else{LK.unlocked=[...LK.unlocked,it.id];if(it.jid&&!LK.owned.includes(it.jid))LK.owned=[...LK.owned,it.jid]}
+  lkSave();lkCoins();await packShow(it,dup,P);packBusy=false;lkDraw();m.textContent=`${RARITY[it.r].n}: ${it.name}${dup?` (double, ${P.back} coins back)`:" unlocked"}.`;if(!free)$(k==="baller"?"#packBuy2":"#packBuy").focus();return{it,dup}}
 let PF={skip:false};
 const pw=ms=>new Promise(r=>{if(PF.skip||reduce)return r();const t=setTimeout(r,ms);PF.wake=()=>{clearTimeout(t);r()}});
 function pfAnim(el,kf,ms,ease="linear"){if(PF.skip||reduce)ms=1;return el.animate(kf,{duration:ms,easing:ease,fill:"forwards"}).finished.catch(()=>{})}
@@ -1731,10 +1753,45 @@ function lkOpen(){if(lkBusy)return;lkBusy=true;
   lkDoors(()=>{$("#lkName").value=LK.name==="YOU"?"":LK.name;$("#lkName").placeholder="YOU";$("#lkMsg").textContent="";
     $("#locker").hidden=false;$("#scene").inert=true;$("#locker").scrollTop=0;lkTab(lkTabNow);lkDraw();lkBg();$(`#lkt-${lkTabNow}`).focus({preventScroll:true})}).then(()=>lkBusy=false)}
 function lkClose(){if(lkBusy)return;lkBusy=true;lkDoors(()=>{$("#locker").hidden=true;$("#scene").inert=false;home();$("#lkBtn").focus({preventScroll:true})}).then(()=>lkBusy=false)}
-$("#lkBtn").onclick=lkOpen;$("#lkClose").onclick=lkClose;
+$("#lkBtn").onclick=lkOpen;
+/* ---------- daily spin ---------- */
+const SPIN=[{t:"10",c:10,w:20,bg:"#4fb3e8"},{t:"STYLE",p:"style",w:15,bg:"#8f74ff"},{t:"25",c:25,w:20,bg:"#3ccb7f"},{t:"AGAIN",again:1,w:12,bg:"#f2f0ea",fg:"#000"},
+  {t:"50",c:50,w:16,bg:"#ff8a1f"},{t:"BALLER",p:"baller",w:4,bg:"#1b1d22",fg:"#ffd23f"},{t:"100",c:100,w:10,bg:"#ff6fb5"},{t:"250",c:250,w:3,bg:"#ffd23f",fg:"#000"}];
+function spinSVG(){const n=SPIN.length,a=360/n,pt=(d,r)=>[Math.sin(d*Math.PI/180)*r,-Math.cos(d*Math.PI/180)*r].map(v=>v.toFixed(2)).join(" ");
+  let g=`<circle r="99" fill="#000"/><circle r="94" fill="#e8702a"/>`;
+  SPIN.forEach((s,i)=>{const c=i*a;g+=`<path d="M0 0L${pt(c-a/2,84)}A84 84 0 0 1 ${pt(c+a/2,84)}Z" fill="${s.bg}" stroke="#000" stroke-width="3"/>
+    <text transform="rotate(${c-90})" x="78" y="4" text-anchor="end" font-family="'Press Start 2P',monospace" font-size="${s.t.length>3?8:12}" fill="${s.fg||"#fff"}" stroke="#000" stroke-width="${s.fg?0:2.4}" paint-order="stroke">${s.t}</text>`});
+  for(let i=0;i<16;i++){const[x,y]=pt(i*22.5+11.25,89).split(" ");g+=`<rect class="bulb" x="${x-3}" y="${y-3}" width="6" height="6" fill="#ffd23f" stroke="#000"/>`}
+  g+=`<circle r="20" fill="#000"/><circle r="16" fill="#e8702a"/><path d="M-16 0H16M0 -16V16" stroke="#3a1c0c" stroke-width="2.5"/><circle r="9" fill="none" stroke="#3a1c0c" stroke-width="2.5"/>`;
+  return`<svg viewBox="-100 -100 200 200" aria-hidden="true">${g}</svg>`}
+let spinRot=0,spinning=false;
+const spinReady=()=>isAdmin()||LK.spin!==dayNo;
+function spinLeft(){const t=new Date(),m=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)-t,h=Math.floor(m/36e5),mi=Math.floor(m/6e4)%60;return`${h}H ${String(mi).padStart(2,"0")}M`}
+function spinUI(){const r=spinReady();$("#spinBtn").classList.toggle("used",!r);$("#spinTag").textContent=r?"READY":spinLeft();
+  if(!spinning){$("#spinGo").disabled=!r;$("#spinGo").textContent=r?"SPIN ▶":"BACK IN "+spinLeft()}}
+function spinOpen(){const w=$("#spinWheel");if(!w.firstChild)w.innerHTML=spinSVG();w.style.transform=`rotate(${spinRot}deg)`;
+  $("#spinMsg").innerHTML=spinReady()?"One free spin a day. Coins, packs, maybe a player.":"You already spun today. The wheel resets at midnight.";
+  spinUI();lkCoins();$("#scene").inert=true;$("#spin").hidden=false;(spinReady()?$("#spinGo"):$("#spinClose")).focus()}
+function spinClose(){if(spinning)return;$("#spin").hidden=true;$("#scene").inert=false;spinUI();$("#spinBtn").focus({preventScroll:true})}
+async function spinGo(){if(spinning||!spinReady())return;spinning=true;const go=$("#spinGo");go.disabled=true;$("#spinClose").disabled=true;go.textContent="SPINNING...";$("#spinMsg").innerHTML="&nbsp;";
+  let x=Math.random()*SPIN.reduce((a,s)=>a+s.w,0),i=0;for(;i<SPIN.length-1&&x>=SPIN[i].w;i++)x-=SPIN[i].w;const s=SPIN[i],a=360/SPIN.length;
+  if(!s.again)LK.spin=dayNo;lkSave();
+  const base=spinRot%360,target=spinRot-base+360*6+(360-i*a)%360+(Math.random()-.5)*a*.7;
+  $("#spinBox").classList.add("lit");
+  await $("#spinWheel").animate([{transform:`rotate(${spinRot}deg)`},{transform:`rotate(${target}deg)`}],{duration:reduce?1:4600,easing:"cubic-bezier(.1,.65,.12,1)",fill:"forwards"}).finished.catch(()=>{});
+  spinRot=target;$("#spinWheel").style.transform=`rotate(${spinRot}deg)`;$("#spinBox").classList.remove("lit");
+  const msg=$("#spinMsg");
+  if(s.c){lkEarn(s.c);confetti(s.c>=100?160:60);msg.innerHTML=`<b>+${s.c} COINS</b>${s.c>=250?"JACKPOT. Go treat yourself to a Baller Pack.":"Added to your locker."}`}
+  else if(s.again){msg.innerHTML=`<b>SPIN AGAIN</b>The wheel says run it back.`}
+  else{msg.innerHTML=`<b>FREE ${PACKS[s.p].name}</b>Opening it now...`;await new Promise(r=>setTimeout(r,reduce?1:900));
+    const res=await packOpen(s.p,true);if(res)msg.innerHTML=`<b>FREE ${PACKS[s.p].name}</b>${res.it.name}${res.dup?` (double, ${PACKS[s.p].back} coins back)`:" unlocked. Wear it in the Locker Room."}`}
+  spinning=false;$("#spinClose").disabled=false;spinUI();(spinReady()?go:$("#spinClose")).focus()}
+$("#spinBtn").onclick=spinOpen;$("#spinGo").onclick=spinGo;$("#spinClose").onclick=spinClose;
+$("#spin").addEventListener("keydown",e=>{if(e.key==="Escape")spinClose()});
+adminUp();spinUI();setInterval(spinUI,30000);$("#lkClose").onclick=lkClose;
 $("#locker").addEventListener("keydown",e=>{if(e.key==="Escape")lkClose()});
 addEventListener("resize",()=>{if(!$("#locker").hidden){lkSprite();lkBg()}});
-$("#lkName").oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9 .'-]/g,"").slice(0,10);e.target.value=v;LK.name=v.trim()||"YOU";lkSave();$("#lkNm").textContent=LK.name+" · #"+LK.num};
+$("#lkName").oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9 .'-]/g,"").slice(0,10);e.target.value=v;LK.name=v.trim()||"YOU";if(adminUp())$("#lkMsg").textContent="ADMIN MODE: 9999 coins, every easter egg and unlimited daily spins.";lkSave();$("#lkNm").textContent=LK.name+" · #"+LK.num};
 $("#lkNum").oninput=e=>{const n=parseInt(e.target.value,10);if(!isNaN(n)&&n>=0&&n<=99)lkSetNum(n)};
 $("#lkMinus").onclick=()=>lkSetNum(LK.num-1);$("#lkPlus").onclick=()=>lkSetNum(LK.num+1);
 lkCoins();
