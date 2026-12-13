@@ -156,7 +156,7 @@ input::placeholder{color:#6b7591}
       <div class="col">
         <button class="btn gold big" id="playBtn" type="button">PLAY THE DAILY DUNK ▶</button>
         <button class="btn cyan" id="koBtn" type="button">KNOCKOUT · BETA ▶</button>
-        <p class="small" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000">You vs 3 AI ballers. Take turns naming answers. Miss and you're out.</p>
+        <p class="small" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000">You vs 3 AI ballers, 3 lives each. Take turns naming answers. Every miss costs a life.</p>
         <section class="pnl how">
           <h2 class="h2">HOW IT WORKS</h2>
           <p>7 prompts. Name one NBA player for each before the 24-second shot clock hits zero.</p>
@@ -930,7 +930,7 @@ function koSpots(){const W=koSt.clientWidth,H=koSt.clientHeight,cx=W/2,m=W<600;
   const off=koSt.getBoundingClientRect().top-$("#scene").getBoundingClientRect().top,uw=Math.ceil(innerWidth/4),rx=(uw>200?Math.round(uw*.34):Math.round(uw/2)-4)*4;
   return[166,118,62,14].map(a=>{const r=a*Math.PI/180;return{x:Math.max(50,Math.min(W-50,cx+Math.cos(r)*(rx+18))),y:(108+14)*4+Math.sin(r)*(70*4+18)-off,s:1}})}
 const koPose=(p,pose,face)=>{p.el.querySelector(".kob").innerHTML=svgP({...p.look,pose,face:face||(p.alive?"mad":"shock")})};
-const koTag=(p,txt,cls="")=>{const t=p.el.querySelector(".kotag");t.textContent=txt;t.className="kotag "+cls};
+const koTag=(p,txt,cls="",h=true)=>{const t=p.el.querySelector(".kotag");t.innerHTML=esc(txt)+(h&&p.lives>0?` <span style="color:#ff4d4f">${"♥".repeat(p.lives)}</span><span style="color:#ff4d4f;opacity:.25">${"♥".repeat(3-p.lives)}</span>`:"");t.className="kotag "+cls};
 // ball follows whoever holds it, with a dribble bounce
 (function f(t){requestAnimationFrame(f);if($("#ko").hidden||!KO.holder||KO.flying)return;
   const w=world(KO.holder.el,60,92+Math.abs(Math.sin(t/170))*40);koBallEl.style.transform=`translate(${w.x-12}px,${w.y-12}px)`;koBallEl.style.opacity=1})(0);
@@ -949,7 +949,7 @@ function koStart(){
   KO={tok,players:[{name:"YOU",me:true,look:ME},...KO_AI.map(a=>({...a}))],turn:0,prompts:[],order:[],meAnswers:[],meOut:false,done:false};
   ARENA.build();const sp=koSpots(),rim={x:koSt.clientWidth/2,y:70+16*8+3};KO.rim=rim;
   $("#koHoop").style.left=(rim.x-120)+"px";$("#koClock").style.left=(rim.x-72)+"px";$("#koPlayers").innerHTML="";
-  KO.players.forEach((p,i)=>{p.alive=true;p.pos=sp[i];const el=document.createElement("div");el.className="sp";el.innerHTML=`<div class="kotag"></div><div class="kob"></div>`;
+  KO.players.forEach((p,i)=>{p.alive=true;p.lives=3;p.pos=sp[i];const el=document.createElement("div");el.className="sp";el.innerHTML=`<div class="kotag"></div><div class="kob"></div>`;
     if(koSt.clientWidth<600&&(i===0||i===3))el.classList.add("tagdown");$("#koPlayers").appendChild(el);p.el=el;el.style.transform=T(p.pos);koPose(p,"idle");koTag(p,p.name,p.me?"on":"")});
   koDrawClock(KOCLOCK);$("#koLeft").textContent=4;koSetPrompt(koPickPrompt());KO.holder=KO.players[0];koInput(false);
   koTurn(tok);
@@ -995,18 +995,21 @@ async function koTurn(tok){
   const who=p.me?"YOU":p.name;
   if(res.kind==="ok"){
     KO.used.push(res.name);if(p.me)KO.meAnswers.push(res.name);
-    const t=tierFor(KO.prompt.a[res.name]);koTag(p,res.name,"on");
+    const t=tierFor(KO.prompt.a[res.name]);koTag(p,res.name,"on",false);
     $("#koStatus").textContent=`${who}: ${res.name.toUpperCase()} ✓`;
     $("#koUsed").insertAdjacentHTML("beforeend",`<span style="background:${t.hex}">${esc(res.name)}</span>`);
     await koShot(p,true);koPop(p,t.name,t.hex);if(p.me)ARENA.hype(.3+t.id*.12,1400);
   }else{
     const why={used:"ALREADY SAID",wrong:"NOT A VALID ANSWER",time:"SHOT CLOCK VIOLATION",pass:"PASSED"}[res.kind];
-    if(res.name)koTag(p,res.name+"?","out");
+    if(res.name)koTag(p,res.name+"?","out",false);
     $("#koStatus").textContent=`${who}: ${res.name?res.name.toUpperCase()+" · ":""}${why}`;
     if(res.kind==="time")koDrawClock(0,true);
     await koShot(p,false);
-    p.alive=false;p.el.classList.add("kout");koPose(p,"head","shock");koTag(p,p.name+" · OUT","out");koPop(p,"KNOCKED OUT","#ff4d4f");KO.order.push(p);
-    ARENA.hype(.6,1200,"groan");if(p.me){KO.meOut=true;$("#koStatus").textContent="YOU'RE OUT · WATCHING THE REST…"}
+    p.lives--;
+    if(p.lives>0){koPose(p,"head","shock");koTag(p,p.name,"out");koPop(p,`-1 LIFE · ${p.lives} LEFT`,"#ff4d4f");ARENA.hype(.4,900,"groan");
+      if(p.me)$("#koStatus").textContent=`${why} · YOU LOST A LIFE (${p.lives} LEFT)`;}
+    else{p.alive=false;p.el.classList.add("kout");koPose(p,"head","shock");koTag(p,p.name+" · OUT","out",false);koPop(p,"KNOCKED OUT","#ff4d4f");KO.order.push(p);
+    ARENA.hype(.6,1200,"groan");if(p.me){KO.meOut=true;$("#koStatus").textContent="YOU'RE OUT · WATCHING THE REST…"}}
     $("#koLeft").textContent=KO.players.filter(q=>q.alive).length;
   }
   await ksleep(700);if(tok!==KO.tok)return;
@@ -1038,7 +1041,7 @@ function koEnd(w){
     e.innerHTML=`<p class="tag" style="text-align:center">KNOCKOUT · BETA</p>
      <p class="rank">${w&&w.me?"YOU WIN!":"YOU FINISHED "+ord[place-1]}</p>
      <p class="small" style="margin:0">${KO.meAnswers.length} answer${KO.meAnswers.length===1?"":"s"} made${KO.meAnswers.length?": "+KO.meAnswers.map(esc).join(", "):""}</p>
-     <ol class="kostand">${stand.map((q,i)=>`<li class="${q.me?"me":""}"><span>${ord[i]} · ${esc(q.name)}</span><span>${i===0?"🏆":"OUT"}</span></li>`).join("")}</ol>
+     <ol class="kostand">${stand.map((q,i)=>`<li class="${q.me?"me":""}"><span>${ord[i]} · ${esc(q.name)}</span><span>${i===0?"🏆 "+"♥".repeat(q.lives):"OUT"}</span></li>`).join("")}</ol>
      <button class="btn gold" id="koAgain" type="button">PLAY AGAIN ▶</button>
      <button class="btn dark" id="koBack" type="button" style="margin-top:12px">BACK HOME</button>`;
     $("#koAgain").onclick=koStart;$("#koBack").onclick=()=>{S.view="home";show()};$("#koAgain").focus({preventScroll:true})},1400);
