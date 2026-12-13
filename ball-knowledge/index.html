@@ -118,11 +118,22 @@ input::placeholder{color:#6b7591}
 #koClock{position:absolute;top:2px;width:144px;height:64px}
 #koHoop{position:absolute;top:70px}
 #koBall{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0;z-index:3}
-#koPanel{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:84px;width:min(560px,calc(100% - 32px))}
+#koPanel{position:absolute;z-index:5;left:24px;top:24px;width:380px}
+#ko.stack #koStage{height:auto;min-height:900px}
+#ko.stack #koPanel{position:relative;left:auto;top:auto;margin:0 auto 24px;width:min(560px,calc(100% - 32px))}
+#ko.stack #koStage::before{content:"";display:block;height:var(--kotop,660px)}
+.kopulse{animation:kopulse .3s steps(3)}@keyframes kopulse{from{opacity:.2}to{opacity:1}}
+#koRing{position:absolute;width:56px;height:20px;border:3px dotted rgba(242,240,234,.55);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
 #koEnd{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:24px;width:min(560px,calc(100% - 32px));border-color:var(--cyan);text-align:center}
-.kotag{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);white-space:nowrap;font:9px/1.4 var(--px);padding:6px 8px;background:rgba(11,13,20,.92);border:3px solid var(--line);color:var(--ink);letter-spacing:1px}
+.kotag{position:absolute;left:50%;top:146px;transform:translateX(-50%);white-space:nowrap;font:9px/1.4 var(--px);padding:4px 7px;background:rgba(11,13,20,.92);border:3px solid var(--line);color:var(--ink);letter-spacing:1px}
+.kohearts{position:absolute;left:50%;bottom:146px;transform:translateX(-50%);display:flex;gap:4px}
+.kohearts svg{width:21px;height:18px;display:block;filter:drop-shadow(2px 2px 0 #000)}
+.kohearts svg.lost{opacity:.25;filter:grayscale(1)}
+.kosay{position:absolute;left:50%;bottom:174px;transform:translateX(-50%);max-width:170px;width:max-content;text-align:center;font:9px/1.5 var(--px);padding:6px 8px;background:#f2f0ea;color:#111;border:3px solid #000;letter-spacing:1px}
+.kosay:empty{display:none}
+.kosay::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:#000;border-bottom:0}
+.kosay.good{background:#3ccb7f}.kosay.bad{background:#ff4d4f;color:#fff}
 .kotag.on{border-color:var(--gold);color:var(--gold)}
-@media(max-width:600px){.sp.tagdown .kotag{bottom:auto;top:146px}}
 .kotag.out{border-color:var(--bad);color:var(--bad)}
 .sp.kout .kob{filter:grayscale(1);opacity:.4}
 .kostatus{margin:0 0 10px;font:10px/1.6 var(--px);letter-spacing:1px;color:var(--cyan)}
@@ -224,6 +235,7 @@ input::placeholder{color:#6b7591}
     <div class="stage" id="koStage">
       <div id="koClock" role="timer" aria-label="Shot clock"></div>
       <svg id="koHoop" viewBox="0 0 30 45" width="240" height="360" aria-hidden="true"></svg>
+      <div id="koRing" aria-hidden="true"></div>
       <div id="koPlayers" aria-hidden="true"></div>
       <div id="koBall" aria-hidden="true"></div>
       <section class="pnl" id="koPanel">
@@ -925,16 +937,24 @@ const kfast=()=>KO.meOut&&!KO.done?.45:1;
 const ksleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms*kfast()));
 function kan(el,kf,ms,ease="linear"){if(reduce||!ms){const l=kf[kf.length-1];for(const k in l)if(k!=="offset")el.style[k]=l[k];return Promise.resolve()}
   const a=el.animate(kf,{duration:ms*kfast(),easing:ease,fill:"forwards"});return a.finished.then(()=>{try{a.commitStyles()}catch(e){}a.cancel()},()=>{})}
-function koSpots(){const W=koSt.clientWidth,H=koSt.clientHeight,cx=W/2,m=W<600;
-  if(m)return[[.15,600],[.38,700],[.62,700],[.85,600]].map(([f,y])=>({x:W*f,y,s:.8}));
-  const off=koSt.getBoundingClientRect().top-$("#scene").getBoundingClientRect().top,uw=Math.ceil(innerWidth/4),rx=(uw>200?Math.round(uw*.34):Math.round(uw/2)-4)*4;
-  return[166,118,62,14].map(a=>{const r=a*Math.PI/180;return{x:Math.max(50,Math.min(W-50,cx+Math.cos(r)*(rx+18))),y:(108+14)*4+Math.sin(r)*(70*4+18)-off,s:1}})}
+function koSpots(){const W=koSt.clientWidth,side=W>=1180,m=W<600,cx=W/2,s=m?.8:1;
+  // ring on open court: YOU bottom-left, then clockwise. Nothing sits on top of it.
+  const dx=m?Math.min(W*.37,150):210,top=side?440:m?330:410,bot=side?720:m?500:610;
+  return{side,top:bot+(m?60:90),c:{x:cx,y:(top+bot)/2-20},spots:[[cx-dx,bot],[cx-dx,top],[cx+dx,top],[cx+dx,bot]].map(([x,y])=>({x,y,s}))}}
+function koLayout(){const L=koSpots();$("#ko").classList.toggle("stack",!L.side);koSt.style.setProperty("--kotop",L.top+"px");
+  const r=$("#koRing");r.style.left=L.c.x+"px";r.style.top=L.c.y+"px";
+  const rim={x:koSt.clientWidth/2,y:70+16*8+3};KO.rim=rim;$("#koHoop").style.left=(rim.x-120)+"px";$("#koClock").style.left=(rim.x-72)+"px";
+  (KO.players||[]).forEach((p,i)=>{p.pos=L.spots[i];if(p.el&&!KO.flying){p.el.getAnimations().forEach(a=>a.cancel());p.el.style.transform=T(p.pos)}});ARENA.build()}
+addEventListener("resize",()=>{if(!$("#ko").hidden&&KO.players.length)koLayout()});
 const koPose=(p,pose,face)=>{p.el.querySelector(".kob").innerHTML=svgP({...p.look,pose,face:face||(p.alive?"mad":"shock")})};
-const koTag=(p,txt,cls="",h=true)=>{const t=p.el.querySelector(".kotag");t.innerHTML=esc(txt)+(h&&p.lives>0?` <span style="color:#ff4d4f">${"♥".repeat(p.lives)}</span><span style="color:#ff4d4f;opacity:.25">${"♥".repeat(3-p.lives)}</span>`:"");t.className="kotag "+cls};
+const KOHEART=(()=>{const g=[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."];let r="";g.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==="X")r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${y<2&&x%3===1&&x<5?"#ff9a9b":"#ff4d4f"}"/>`}));return r})();
+const koTag=(p,txt,cls="")=>{const t=p.el.querySelector(".kotag");t.textContent=txt;t.className="kotag "+cls};
+const koHearts=p=>{p.el.querySelector(".kohearts").innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 7 6" shape-rendering="crispEdges" class="${i<p.lives?"":"lost"}">${KOHEART}</svg>`).join("")};
+const koSay=(p,txt="",cls="")=>{const t=p.el.querySelector(".kosay");t.textContent=txt;t.className="kosay "+cls};
 // ball follows whoever holds it, with a dribble bounce
 (function f(t){requestAnimationFrame(f);if($("#ko").hidden||!KO.holder||KO.flying)return;
   const w=world(KO.holder.el,60,92+Math.abs(Math.sin(t/170))*40);koBallEl.style.transform=`translate(${w.x-12}px,${w.y-12}px)`;koBallEl.style.opacity=1})(0);
-function koPop(p,txt,col){const w=world(p.el,35,-30),d=document.createElement("div");d.className="kopop";d.textContent=txt;d.style.color=col;d.style.left=w.x+"px";d.style.top=w.y+"px";d.style.transform="translate(-50%,0)";
+function koPop(p,txt,col){const w=world(p.el,35,-80),d=document.createElement("div");d.className="kopop";d.textContent=txt;d.style.color=col;d.style.left=w.x+"px";d.style.top=w.y+"px";d.style.transform="translate(-50%,0)";
   koSt.appendChild(d);kan(d,[{transform:"translate(-50%,0)",opacity:1},{transform:"translate(-50%,-50px)",opacity:1,offset:.7},{transform:"translate(-50%,-70px)",opacity:0}],1400).then(()=>d.remove())}
 function koDrawClock(t,al){$("#koClock").innerHTML=clockSVG(t,al)}
 function koStartClock(onZero){clearInterval(koClockT);const dl=performance.now()+KOCLOCK*1000;koDrawClock(KOCLOCK);
@@ -943,14 +963,14 @@ function koStop(){KO.tok++;clearInterval(koClockT);koResolve=null}
 function koPickPrompt(){const used=KO.prompts||[];const c=BANK.filter(p=>Object.keys(p.a).length>=6&&!p.id.startsWith("w")&&!used.includes(p.id));
   const p=c[Math.floor(Math.random()*c.length)]||BANK[0];KO.prompts=[...used,p.id];return p}
 function koSetPrompt(p){KO.prompt=p;KO.used=[];$("#koQ").textContent=p.q;$("#koQs").textContent=p.s+" · "+Object.keys(p.a).length+" possible answers";$("#koUsed").innerHTML="";
-  $("#koTag").textContent=`KNOCKOUT · BETA · PROMPT ${KO.prompts.length}`;const pn=$("#koPanel");pn.classList.remove("up");void pn.offsetWidth;pn.classList.add("up")}
+  $("#koTag").textContent=`KNOCKOUT · BETA · PROMPT ${KO.prompts.length}`;const pn=$("#koPanel");pn.classList.remove("kopulse");void pn.offsetWidth;pn.classList.add("kopulse")}
 function koStart(){
   koStop();const tok=KO.tok;$("#home").hidden=true;$("#game").hidden=true;$("#ko").hidden=false;$("#scene").classList.remove("home");$("#koEnd").hidden=true;$("#koPanel").hidden=false;
   KO={tok,players:[{name:"YOU",me:true,look:ME},...KO_AI.map(a=>({...a}))],turn:0,prompts:[],order:[],meAnswers:[],meOut:false,done:false};
-  ARENA.build();const sp=koSpots(),rim={x:koSt.clientWidth/2,y:70+16*8+3};KO.rim=rim;
-  $("#koHoop").style.left=(rim.x-120)+"px";$("#koClock").style.left=(rim.x-72)+"px";$("#koPlayers").innerHTML="";
-  KO.players.forEach((p,i)=>{p.alive=true;p.lives=3;p.pos=sp[i];const el=document.createElement("div");el.className="sp";el.innerHTML=`<div class="kotag"></div><div class="kob"></div>`;
-    if(koSt.clientWidth<600&&(i===0||i===3))el.classList.add("tagdown");$("#koPlayers").appendChild(el);p.el=el;el.style.transform=T(p.pos);koPose(p,"idle");koTag(p,p.name,p.me?"on":"")});
+  $("#koPlayers").innerHTML="";
+  KO.players.forEach(p=>{p.alive=true;p.lives=3;const el=document.createElement("div");el.className="sp";el.innerHTML=`<div class="kosay"></div><div class="kohearts"></div><div class="kob"></div><div class="kotag"></div>`;
+    $("#koPlayers").appendChild(el);p.el=el});
+  koLayout();KO.players.forEach(p=>{koPose(p,"idle");koHearts(p);koTag(p,p.name,p.me?"on":"")});
   koDrawClock(KOCLOCK);$("#koLeft").textContent=4;koSetPrompt(koPickPrompt());KO.holder=KO.players[0];koInput(false);
   koTurn(tok);
 }
@@ -979,14 +999,14 @@ function aiPlan(p){
 }
 async function koTurn(tok){
   if(tok!==KO.tok)return;const p=KO.players[KO.turn];
-  KO.players.forEach(q=>q.alive&&koTag(q,q.name,q===p?"on":""));koPose(p,"idle","mad");
+  KO.players.forEach(q=>{koSay(q);if(q.alive)koTag(q,q.name,q===p?"on":"")});koPose(p,"idle","mad");
   let res;
   if(p.me){
     $("#koStatus").textContent="YOUR TURN · NAME ONE NOBODY HAS SAID";$("#koMsg").textContent="";koInput(true);
     res=await new Promise(r=>{koResolve=r;koStartClock(()=>r({kind:"time"}))});koResolve=null;koInput(false);
   }else{
     $("#koStatus").textContent=p.name+" IS THINKING…";
-    let dots=0;const iv=setInterval(()=>koTag(p,p.name+" "+".".repeat(1+dots++%3),"on"),300);
+    let dots=0;const iv=setInterval(()=>koSay(p,".".repeat(1+dots++%3)),300);
     const plan=aiPlan(p);
     res=await new Promise(r=>{koStartClock(()=>r({kind:"time"}));setTimeout(()=>r(plan),plan.kind==="time"?(KOCLOCK+1)*1000:Math.min(plan.delay*kfast(),(KOCLOCK-1)*1000))});
     clearInterval(iv);
@@ -995,20 +1015,20 @@ async function koTurn(tok){
   const who=p.me?"YOU":p.name;
   if(res.kind==="ok"){
     KO.used.push(res.name);if(p.me)KO.meAnswers.push(res.name);
-    const t=tierFor(KO.prompt.a[res.name]);koTag(p,res.name,"on",false);
+    const t=tierFor(KO.prompt.a[res.name]);koSay(p,res.name,"good");
     $("#koStatus").textContent=`${who}: ${res.name.toUpperCase()} ✓`;
     $("#koUsed").insertAdjacentHTML("beforeend",`<span style="background:${t.hex}">${esc(res.name)}</span>`);
     await koShot(p,true);koPop(p,t.name,t.hex);if(p.me)ARENA.hype(.3+t.id*.12,1400);
   }else{
     const why={used:"ALREADY SAID",wrong:"NOT A VALID ANSWER",time:"SHOT CLOCK VIOLATION",pass:"PASSED"}[res.kind];
-    if(res.name)koTag(p,res.name+"?","out",false);
+    koSay(p,res.name?res.name+"?":res.kind==="time"?"...":"PASS","bad");
     $("#koStatus").textContent=`${who}: ${res.name?res.name.toUpperCase()+" · ":""}${why}`;
     if(res.kind==="time")koDrawClock(0,true);
     await koShot(p,false);
-    p.lives--;
-    if(p.lives>0){koPose(p,"head","shock");koTag(p,p.name,"out");koPop(p,`-1 LIFE · ${p.lives} LEFT`,"#ff4d4f");ARENA.hype(.4,900,"groan");
+    p.lives--;koHearts(p);
+    if(p.lives>0){koPose(p,"head","shock");koPop(p,`-1 LIFE · ${p.lives} LEFT`,"#ff4d4f");ARENA.hype(.4,900,"groan");
       if(p.me)$("#koStatus").textContent=`${why} · YOU LOST A LIFE (${p.lives} LEFT)`;}
-    else{p.alive=false;p.el.classList.add("kout");koPose(p,"head","shock");koTag(p,p.name+" · OUT","out",false);koPop(p,"KNOCKED OUT","#ff4d4f");KO.order.push(p);
+    else{p.alive=false;p.el.classList.add("kout");koPose(p,"head","shock");koTag(p,p.name+" · OUT","out");koPop(p,"KNOCKED OUT","#ff4d4f");KO.order.push(p);
     ARENA.hype(.6,1200,"groan");if(p.me){KO.meOut=true;$("#koStatus").textContent="YOU'RE OUT · WATCHING THE REST…"}}
     $("#koLeft").textContent=KO.players.filter(q=>q.alive).length;
   }
@@ -1035,7 +1055,7 @@ async function koShot(p,make){
 }
 function koEnd(w){
   KO.done=true;clearInterval(koClockT);const tok=KO.tok;
-  if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");ARENA.hype(1,2600);if(w.me&&!reduce)confetti(80)}
+  if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");koSay(w);ARENA.hype(1,2600);if(w.me&&!reduce)confetti(80)}
   const stand=[w,...KO.order.slice().reverse()].filter(Boolean),place=stand.findIndex(q=>q.me)+1,ord=["1ST","2ND","3RD","4TH"];
   setTimeout(()=>{if(tok!==KO.tok)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;
     e.innerHTML=`<p class="tag" style="text-align:center">KNOCKOUT · BETA</p>
