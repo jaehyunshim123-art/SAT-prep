@@ -136,6 +136,29 @@ input::placeholder{color:#6b7591}
 .kotag.on{border-color:var(--gold);color:var(--gold)}
 .kotag.out{border-color:var(--bad);color:var(--bad)}
 .sp.kout .kob{filter:grayscale(1);opacity:.4}
+#locker{position:fixed;inset:0;z-index:30;background:rgba(5,6,10,.78);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+#locker[hidden]{display:none}
+.lkbox{width:min(880px,100%);position:relative}
+.lkhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}.lkhead h2{flex:1;font:14px var(--px);letter-spacing:3px;margin:0;color:var(--gold)}
+.lkcoins{display:inline-flex;align-items:center;gap:6px}
+.lkgrid{display:grid;grid-template-columns:200px 1fr;gap:20px}
+@media(max-width:640px){.lkgrid{grid-template-columns:1fr}}
+.lkprev{background:#0d1018;border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px 8px 12px;min-height:300px}
+.lkprev svg{image-rendering:pixelated}
+.lkprev p{margin:10px 0 0;font:10px var(--px);letter-spacing:2px;padding:5px 8px;border:3px solid var(--gold);color:var(--gold);background:rgba(11,13,20,.92)}
+.lkrow{margin:0 0 12px}.lkrow>span{display:block;font:9px var(--px);letter-spacing:2px;color:var(--muted);margin-bottom:6px}
+.lkrow input{font:22px var(--vt);background:#0d1018;color:var(--ink);border:3px solid var(--line);padding:4px 8px;width:220px;max-width:100%;text-transform:uppercase}
+.lkrow input:focus{outline:none;border-color:var(--cyan)}
+.lkopt{display:flex;flex-wrap:wrap;gap:6px}
+.lkopt button{min-width:40px;min-height:40px;border:3px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer;font:9px var(--px);letter-spacing:1px;background:var(--panel2);color:var(--ink);padding:0 8px}
+.lkopt button[aria-checked="true"]{outline:3px solid var(--gold);outline-offset:1px}
+.lkshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:8px}
+.lkshop button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;background:#0d1018;border:3px solid var(--line);color:var(--ink);cursor:pointer;font:8px/1.5 var(--px);letter-spacing:1px;text-align:center}
+.lkshop button:hover{border-color:var(--cyan)}
+.lkshop button.eq{border-color:var(--gold)}
+.lkshop button.poor{opacity:.55}
+.lkshop .pr{display:inline-flex;align-items:center;gap:4px;color:var(--gold)}
+.lkmsg{min-height:20px;margin:8px 0 0;font:18px var(--vt);color:var(--cyan)}
 .kolives{display:flex;align-items:center;gap:8px;margin:-4px 0 0;font:10px var(--px);letter-spacing:2px;text-shadow:2px 2px 0 #000}
 .kolives span{margin-right:4px}
 .kolives button{font:12px var(--px);min-width:44px;min-height:40px;background:var(--panel);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 #000;cursor:pointer}
@@ -155,6 +178,27 @@ input::placeholder{color:#6b7591}
 </style>
 </head>
 <body>
+<section id="locker" role="dialog" aria-modal="true" aria-labelledby="lkT" hidden>
+  <div class="pnl lkbox">
+    <div class="lkhead"><h2 id="lkT">LOCKER ROOM</h2><span class="chip lkcoins"></span><button class="chip" id="lkClose" type="button" aria-label="Close locker room">DONE ✕</button></div>
+    <div class="lkgrid">
+      <div class="lkprev"><div id="lkSp"></div><p id="lkNm"></p></div>
+      <div>
+        <label class="lkrow"><span>NAME</span><input id="lkName" maxlength="10" autocomplete="off" spellcheck="false"></label>
+        <label class="lkrow"><span>JERSEY NUMBER (0–99)</span><input id="lkNum" type="number" min="0" max="99" inputmode="numeric" style="width:100px"></label>
+        <div class="lkrow"><span id="lkS">SKIN TONE</span><div class="lkopt" id="lkSkin" role="radiogroup" aria-labelledby="lkS"></div></div>
+        <div class="lkrow"><span id="lkH">HAIR</span><div class="lkopt" id="lkHair" role="radiogroup" aria-labelledby="lkH"></div></div>
+        <div class="lkrow"><span id="lkHC">HAIR COLOR</span><div class="lkopt" id="lkHc" role="radiogroup" aria-labelledby="lkHC"></div></div>
+        <div class="lkrow"><span id="lkB">HEADBAND</span><div class="lkopt" id="lkBand" role="radiogroup" aria-labelledby="lkB"></div></div>
+        <div class="lkrow"><span id="lkF">FACIAL HAIR</span><div class="lkopt" id="lkBeard" role="radiogroup" aria-labelledby="lkF"></div></div>
+      </div>
+    </div>
+    <h3 class="h2" style="margin-top:18px">JERSEY SHOP</h3>
+    <p class="small" style="margin:6px 0 0">Earn coins by playing: Daily Dunk points pay out once per round, and Knockout pays by where you finish.</p>
+    <div class="lkshop" id="lkShop"></div>
+    <p class="lkmsg" id="lkMsg" aria-live="polite"></p>
+  </div>
+</section>
 <div id="scene">
   <canvas id="arena" aria-hidden="true"></canvas><div id="shade"></div>
 
@@ -163,6 +207,8 @@ input::placeholder{color:#6b7591}
       <span class="chip hot">STREAK&nbsp;<span id="hStreak">0</span></span>
       <span class="chip">DUNK&nbsp;<b id="hDay">#1</b></span>
       <span style="flex:1"></span>
+      <span class="chip lkcoins" aria-label="Coins"></span>
+      <button class="chip" id="lkBtn" type="button">LOCKER ROOM</button>
       <button class="chip" id="fxBtn" type="button"></button>
     </nav>
     <h1 class="logo">BALL KNOWLEDGE</h1>
@@ -368,8 +414,9 @@ document.documentElement.classList.toggle("reduce",reduce);
 // ================= sprites =================
 const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
 function shade(hex,k){const n=parseInt(hex.slice(1),16),f=c=>Math.max(0,Math.min(255,Math.round(c*(1+k))));return "#"+[(n>>16)&255,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,"0")).join("")}
+const DIG3=[["111","101","101","101","111"],["010","110","010","010","111"],["111","001","111","100","111"],["111","001","111","001","111"],["101","101","111","001","001"],["111","100","111","001","111"],["111","100","111","101","111"],["111","001","001","010","010"],["111","101","111","101","111"],["111","101","111","001","111"]];
 function person(o){
-  const{skin,hc="#1a1208",hair="short",jersey,trim="#fff",shorts,num=true,beard=false,band=null,pose="idle",face="neutral"}=o;
+  const{skin,hc="#1a1208",hair="short",jersey,trim="#fff",shorts,num=true,beard=false,band=null,pose="idle",face="neutral",pat=null,alt=null}=o;
   const dk=shade(skin,-.28),lt=shade(skin,.18),brow="#1a1208",mouth="#3a140c";let s="",late="";
   // arms
   const arm=(x,y,h)=>R(x,y,2,h,skin)+R(x,y+h-1,2,1,lt);
@@ -407,7 +454,12 @@ function person(o){
   else s+=R(5,9,4,1,mouth);
   // body
   s+=R(5,11,4,1,dk)+R(2,12,10,8,jersey)+R(5,12,4,1,trim)+R(2,12,1,8,shade(jersey,-.2))+R(11,12,1,8,shade(jersey,-.2));
-  if(num)s+=R(6,14,2,4,trim)+R(5,14,1,1,trim);
+  if(pat==="pin")for(let x=4;x<11;x+=2)s+=R(x,13,1,7,alt||shade(jersey,.18));
+  else if(pat==="side")s+=R(2,12,2,8,alt||trim)+R(10,12,2,8,alt||trim);
+  else if(pat==="split")s+=R(7,12,5,8,alt);
+  else if(pat==="band")s+=R(2,17,10,1,alt||trim);
+  if(typeof num==="number"){const d=String(num),x0=d.length>1?3:5;[...d].forEach((c,k)=>{const g=DIG3[+c];for(let r=0;r<5;r++)for(let q=0;q<3;q++)if(g[r][q]==="1")s+=R(x0+k*4+q,13+r,1,1,trim)})}
+  else if(num)s+=R(6,14,2,4,trim)+R(5,14,1,1,trim);
   s+=R(3,20,8,4,shorts)+R(3,20,1,4,trim)+R(10,20,1,4,trim);
   const W="#ffffff",sole=shade(jersey,-.1);let lg="";
   if(oy)lg=R(3,26,3,1,skin)+R(8,26,3,1,skin)+R(2,27,4,1,W)+R(8,27,4,1,W);
@@ -440,6 +492,27 @@ function clockSVG(t,alarm){
 }
 // player looks
 const ME={skin:"#8d5524",hc:"#120c08",hair:"short",jersey:"#e8702a",trim:"#ffffff",shorts:"#141826",band:"#ffffff"};
+// ---- locker room: name, look, jersey number, jerseys bought with coins
+const JERSEYS=[
+ {id:"street",name:"Blacktop Orange",price:0,jersey:"#e8702a",trim:"#ffffff",shorts:"#141826"},
+ {id:"bodega",name:"Bodega Green",price:120,jersey:"#2f7d4f",trim:"#f1ece0",shorts:"#1d3b2a"},
+ {id:"brick",name:"Brownstone Red",price:120,jersey:"#8e2f25",trim:"#ffd23f",shorts:"#4a1a14"},
+ {id:"summer",name:"Summer League",price:160,jersey:"#f2f0ea",trim:"#d9442b",shorts:"#f2f0ea"},
+ {id:"ice",name:"Ice Blue",price:200,jersey:"#9fd8ff",trim:"#1e3a5f",shorts:"#1e3a5f"},
+ {id:"midnight",name:"Midnight Run",price:240,jersey:"#23306b",trim:"#4fe3e8",shorts:"#151c40",pat:"side",alt:"#4fe3e8"},
+ {id:"teal",name:"Retro Teal",price:280,jersey:"#1fa39a",trim:"#f26b2a",shorts:"#14706a",pat:"band",alt:"#f26b2a"},
+ {id:"royal",name:"Royal Court",price:320,jersey:"#5b3fbf",trim:"#ffd23f",shorts:"#2d1f63"},
+ {id:"pin",name:"Pinstripe",price:400,jersey:"#1b1d22",trim:"#f2f0ea",shorts:"#1b1d22",pat:"pin",alt:"#3a3e47"},
+ {id:"split",name:"Two-Tone",price:450,jersey:"#d9442b",trim:"#ffffff",shorts:"#23306b",pat:"split",alt:"#23306b"},
+ {id:"gold",name:"Gold Rush",price:600,jersey:"#ffd23f",trim:"#1a1405",shorts:"#1a1405"}];
+const LK=Object.assign({name:"YOU",coins:150,num:1,look:{skin:"#8d5524",hc:"#120c08",hair:"short",band:"#ffffff",beard:false},jersey:"street",owned:["street"],paid:[]},store.get("dunk-locker",{}));
+const lkSave=()=>store.set("dunk-locker",LK);
+function lkApply(){const j=JERSEYS.find(x=>x.id===LK.jersey)||JERSEYS[0];for(const k of ["pat","alt"])delete ME[k];
+  Object.assign(ME,LK.look,{band:LK.look.band||null,num:LK.num,jersey:j.jersey,trim:j.trim,shorts:j.shorts},j.pat?{pat:j.pat,alt:j.alt}:{})}
+lkApply();
+const COIN=`<svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true" shape-rendering="crispEdges">${R(2,0,3,7,"#e0a800")+R(0,2,7,3,"#e0a800")+R(1,1,5,5,"#ffd23f")+R(3,2,1,3,"#b37f00")+R(2,1,1,1,"#fff3b0")}</svg>`;
+function lkEarn(n,key){if(key){if(LK.paid.includes(key))return 0;LK.paid=[...LK.paid,key].slice(-60)}LK.coins+=n;lkSave();lkCoins();return n}
+function lkCoins(){document.querySelectorAll(".lkcoins").forEach(e=>e.innerHTML=COIN+" "+LK.coins)}
 const OPP={jersey:"#23306b",trim:"#ffd23f",shorts:"#23306b"};
 const DEFS=[{...OPP,skin:"#5a3825",hc:"#120c08",hair:"locs",beard:true},{...OPP,skin:"#f1c27d",hc:"#6b3e1f",hair:"short",band:"#ffffff"},{...OPP,skin:"#c68642",hc:"#120c08",hair:"afro"},{...OPP,skin:"#8d5524",hc:"#120c08",hair:"buzz",beard:true}];
 
@@ -968,6 +1041,7 @@ function finishDay(){if(S.round>1||L.last===dayNo)return;L.streak=L.last===dayNo
 const shareLine=()=>`Ball Knowledge · Daily Dunk #${dayNo}${S.round>1?" · Bonus "+(S.round-1):""} 🏀 ${S.score}/${MAXPTS}\n`+S.res.map(r=>r.miss?"❌":TIERS[r.tier-1].emoji).join("");
 function results(){
   finishDay();hud();place(me,G.podium);
+  const coinKey=dayNo+"-"+S.round,newCoins=lkEarn(Math.round(S.score/(S.round>1?10:5)),coinKey);
   const pct=S.score/MAXPTS,[,rank,line]=RANKS.find(r=>pct>=r[0]);
   const made=S.res.filter(r=>!r.miss),rare=made.slice().sort((a,b)=>a.share-b.share)[0];
   const el=$("#res");el.hidden=false;
@@ -976,6 +1050,7 @@ function results(){
    <p class="total" id="tot">0</p>
    <div class="chips">${S.res.map(r=>r.miss?`<span style="background:#ff4d4f">0</span>`:`<span style="background:${TIERS[r.tier-1].hex}">${TIERS[r.tier-1].pts}</span>`).join("")}</div>
    <p class="small" style="margin:12px 0 0">${made.length} of ${N} made${rare?` · rarest pick <span style="color:var(--gold)">${esc(rare.name)}</span> (${rare.share}%)`:""}</p>
+   ${newCoins?`<p class="small" style="margin:4px 0 0;color:var(--gold)">+${newCoins} coins for the Locker Room</p>`:""}
    <p class="small" style="margin:4px 0 0">Streak: ${streakNow()} day${streakNow()===1?"":"s"}</p>
    ${S.round<ROUNDS?`<button class="btn cyan" id="again" type="button" style="margin-top:12px">PLAY ANOTHER DUNK ▶</button><p class="small" style="margin:6px 0 0">Bonus rounds are just for fun. Your streak and stats only count the daily dunk.</p>`:`<p class="small" style="margin:12px 0 0">That's every prompt for today. New dunk at midnight.</p>`}
    <button class="btn dark" id="bh" type="button" style="margin-top:12px">BACK HOME</button>`;
@@ -1047,7 +1122,7 @@ function koSetPrompt(p){KO.prompt=p;KO.used=[];$("#koQ").textContent=p.q;$("#koQ
   $("#koTag").textContent=`KNOCKOUT · BETA · PROMPT ${KO.prompts.length}`;const pn=$("#koPanel");pn.classList.remove("kopulse");void pn.offsetWidth;pn.classList.add("kopulse")}
 function koStart(){
   koStop();const tok=KO.tok;$("#home").hidden=true;$("#game").hidden=true;$("#ko").hidden=false;$("#scene").classList.remove("home");$("#koEnd").hidden=true;$("#koPanel").hidden=false;
-  KO={tok,players:[{name:"YOU",me:true,look:ME},...KO_AI.map(a=>({...a}))],turn:0,prompts:[],order:[],meAnswers:[],meOut:false,done:false};
+  KO={tok,players:[{name:LK.name,me:true,look:ME},...KO_AI.map(a=>({...a}))],turn:0,prompts:[],order:[],meAnswers:[],meOut:false,done:false};
   $("#koPlayers").innerHTML="";
   KO.players.forEach(p=>{p.alive=true;p.lives=koLives;const el=document.createElement("div");el.className="sp";el.style.setProperty("--hw",koLives>3?"15px":"21px");el.innerHTML=`<div class="kosay"></div><div class="kohearts"></div><div class="kob"></div><div class="kotag"></div>`;
     $("#koPlayers").appendChild(el);p.el=el});
@@ -1138,10 +1213,12 @@ function koEnd(w){
   KO.done=true;clearInterval(koClockT);const tok=KO.tok;
   if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");koSay(w);ARENA.hype(1,2600);if(w.me&&!reduce)confetti(80)}
   const stand=[w,...KO.order.slice().reverse()].filter(Boolean),place=stand.findIndex(q=>q.me)+1,ord=["1ST","2ND","3RD","4TH"];
+  const earned=lkEarn([60,30,15,5][place-1]+5*KO.meAnswers.length);
   setTimeout(()=>{if(tok!==KO.tok)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;
     e.innerHTML=`<p class="tag" style="text-align:center">KNOCKOUT · BETA</p>
      <p class="rank">${w&&w.me?"YOU WIN!":"YOU FINISHED "+ord[place-1]}</p>
      <p class="small" style="margin:0">${KO.meAnswers.length} answer${KO.meAnswers.length===1?"":"s"} made${KO.meAnswers.length?": "+KO.meAnswers.map(esc).join(", "):""}</p>
+     <p class="small" style="margin:6px 0 0;color:var(--gold)">+${earned} coins · spend them in the Locker Room</p>
      <ol class="kostand">${stand.map((q,i)=>`<li class="${q.me?"me":""}"><span>${ord[i]} · ${esc(q.name)}</span><span>${i===0?"🏆 "+"♥".repeat(q.lives):"OUT"}</span></li>`).join("")}</ol>
      <button class="btn gold" id="koAgain" type="button">PLAY AGAIN ▶</button>
      <button class="btn dark" id="koBack" type="button" style="margin-top:12px">BACK HOME</button>`;
@@ -1150,6 +1227,35 @@ function koEnd(w){
 $("#koBtn").onclick=koStart;
 $("#koHome").onclick=()=>{S.view="home";show()};
 
+// ================= locker room UI =================
+const LK_SKIN=["#ffdbac","#f1c27d","#e0ac69","#c68642","#8d5524","#5a3825"],LK_HAIR=["short","buzz","afro","locs","bald"],LK_HC=["#120c08","#3b2416","#6b3e1f","#c9a24a","#d9442b","#e9e9e9"],LK_BAND=[null,"#ffffff","#d9442b","#4fb3e8","#ffd23f","#111111"];
+let lkFrom=null;
+function lkRadio(box,vals,cur,label,paint,set){box.innerHTML=vals.map((v,i)=>`<button type="button" role="radio" aria-checked="${v===cur}" aria-label="${label(v,i)}" data-i="${i}" style="${paint(v)}">${paint(v)?"":label(v,i).toUpperCase()}</button>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(vals[+b.dataset.i]);lkSave();lkApply();lkDraw()})}
+function lkDraw(){
+  $("#lkSp").innerHTML=svgP({...ME,pose:"cheer",face:"happy"},100,200);$("#lkNm").textContent=LK.name;lkCoins();
+  lkRadio($("#lkSkin"),LK_SKIN,LK.look.skin,(v,i)=>"Skin tone "+(i+1),v=>`background:${v}`,v=>LK.look.skin=v);
+  lkRadio($("#lkHair"),LK_HAIR,LK.look.hair,v=>v,()=>"",v=>LK.look.hair=v);
+  lkRadio($("#lkHc"),LK_HC,LK.look.hc,(v,i)=>"Hair color "+(i+1),v=>`background:${v}`,v=>LK.look.hc=v);
+  lkRadio($("#lkBand"),LK_BAND,LK.look.band||null,(v,i)=>v?"Headband color "+i:"none",v=>v?`background:${v}`:"",v=>LK.look.band=v);
+  lkRadio($("#lkBeard"),[false,true],!!LK.look.beard,v=>v?"beard":"none",()=>"",v=>LK.look.beard=v);
+  $("#lkShop").innerHTML=JERSEYS.map(j=>{const own=LK.owned.includes(j.id),eq=LK.jersey===j.id;
+    return `<button type="button" data-id="${j.id}" class="${eq?"eq":""} ${!own&&LK.coins<j.price?"poor":""}" aria-label="${j.name}, ${eq?"equipped":own?"owned, tap to wear":j.price+" coins"}">${svgP({...ME,jersey:j.jersey,trim:j.trim,shorts:j.shorts,pat:j.pat||null,alt:j.alt||null,pose:"idle"},42,84)}<span>${j.name}</span>${eq?`<span style="color:var(--gold)">WEARING</span>`:own?`<span style="color:var(--cyan)">OWNED · WEAR</span>`:`<span class="pr">${COIN} ${j.price}</span>`}</button>`}).join("");
+  $("#lkShop").querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=JERSEYS.find(x=>x.id===b.dataset.id),m=$("#lkMsg");
+    if(!LK.owned.includes(j.id)){if(LK.coins<j.price){m.textContent=`Need ${j.price-LK.coins} more coins for ${j.name}.`;return}
+      LK.coins-=j.price;LK.owned=[...LK.owned,j.id];m.textContent=`Bought ${j.name}. Looking fresh.`;if(!reduce)confetti(30)}else m.textContent=`Wearing ${j.name}.`;
+    LK.jersey=j.id;lkSave();lkApply();lkDraw();$(`#lkShop [data-id="${j.id}"]`).focus()});
+}
+function lkOpen(){lkFrom=document.activeElement;$("#lkName").value=LK.name==="YOU"?"":LK.name;$("#lkName").placeholder="YOU";$("#lkNum").value=LK.num;$("#lkMsg").textContent="";lkDraw();$("#locker").hidden=false;$("#lkClose").focus()}
+function lkClose(){$("#locker").hidden=true;home();if(lkFrom)lkFrom.focus()}
+$("#lkBtn").onclick=lkOpen;$("#lkClose").onclick=lkClose;
+$("#locker").addEventListener("keydown",e=>{if(e.key==="Escape")lkClose();
+  if(e.key==="Tab"){const f=[...$("#locker").querySelectorAll("button,input")].filter(x=>!x.disabled),a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+$("#locker").addEventListener("click",e=>{if(e.target.id==="locker")lkClose()});
+$("#lkName").oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9 .'-]/g,"").slice(0,10);e.target.value=v;LK.name=v.trim()||"YOU";lkSave();$("#lkNm").textContent=LK.name};
+$("#lkNum").oninput=e=>{const n=Math.max(0,Math.min(99,parseInt(e.target.value,10)));if(!isNaN(n)){LK.num=n;lkSave();lkApply();lkDraw()}};
+lkCoins();
 function show(){
   koStop();$("#ko").hidden=true;
   const gm=S.view==="game";$("#home").hidden=gm;$("#game").hidden=!gm;
