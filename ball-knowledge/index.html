@@ -114,6 +114,24 @@ input::placeholder{color:#6b7591}
 .share{font:20px var(--vt);background:#0b0e17;border:3px solid var(--line);padding:12px;white-space:pre-wrap;margin:14px 0;text-align:left}
 .small{font-size:19px;color:var(--muted)}
 #skip{position:fixed;z-index:21;left:0;right:0;bottom:12px;text-align:center;font:8px var(--px);letter-spacing:2px;color:var(--ink);text-shadow:2px 2px 0 #000;margin:0;pointer-events:none}
+/* knockout (beta) */
+#koClock{position:absolute;top:2px;width:144px;height:64px}
+#koHoop{position:absolute;top:70px}
+#koBall{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0;z-index:3}
+#koPanel{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:84px;width:min(560px,calc(100% - 32px))}
+#koEnd{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:24px;width:min(560px,calc(100% - 32px));border-color:var(--cyan);text-align:center}
+.kotag{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);white-space:nowrap;font:9px/1.4 var(--px);padding:6px 8px;background:rgba(11,13,20,.92);border:3px solid var(--line);color:var(--ink);letter-spacing:1px}
+.kotag.on{border-color:var(--gold);color:var(--gold)}
+@media(max-width:600px){.sp.tagdown .kotag{bottom:auto;top:146px}}
+.kotag.out{border-color:var(--bad);color:var(--bad)}
+.sp.kout .kob{filter:grayscale(1);opacity:.4}
+.kostatus{margin:0 0 10px;font:10px/1.6 var(--px);letter-spacing:1px;color:var(--cyan)}
+.kousd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kousd:empty{display:none}
+.kousd span{font:18px var(--vt);padding:1px 8px;border:2px solid #000;color:#111}
+.kopop{position:absolute;z-index:6;font:13px var(--px);text-shadow:3px 3px 0 #000;pointer-events:none;white-space:nowrap}
+.kostand{list-style:none;margin:14px 0;padding:0;text-align:left}
+.kostand li{display:flex;justify-content:space-between;padding:8px 12px;border:3px solid var(--line);margin-top:6px;background:var(--panel2);font-size:22px}
+.kostand li.me{border-color:var(--gold)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;image-rendering:pixelated}
 #flash{position:fixed;inset:0;pointer-events:none;z-index:19;opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -137,6 +155,8 @@ input::placeholder{color:#6b7591}
     <div class="grid">
       <div class="col">
         <button class="btn gold big" id="playBtn" type="button">PLAY THE DAILY DUNK ▶</button>
+        <button class="btn cyan" id="koBtn" type="button">KNOCKOUT · BETA ▶</button>
+        <p class="small" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000">You vs 3 AI ballers. Take turns naming answers. Miss and you're out.</p>
         <section class="pnl how">
           <h2 class="h2">HOW IT WORKS</h2>
           <p>7 prompts. Name one NBA player for each before the 24-second shot clock hits zero.</p>
@@ -193,6 +213,34 @@ input::placeholder{color:#6b7591}
       </section>
       <section class="pnl" id="res" hidden></section>
       <p id="skip" class="blink" hidden>TAP OR PRESS ENTER TO SKIP</p>
+    </div>
+  </section>
+  <section id="ko" hidden>
+    <header class="hud">
+      <button class="brand" id="koHome" type="button" aria-label="Ball Knowledge home">BALL KNOWLEDGE</button>
+      <span class="chip hot">KNOCKOUT · BETA</span>
+      <span class="chip">LEFT&nbsp;<b id="koLeft">4</b></span>
+    </header>
+    <div class="stage" id="koStage">
+      <div id="koClock" role="timer" aria-label="Shot clock"></div>
+      <svg id="koHoop" viewBox="0 0 30 45" width="240" height="360" aria-hidden="true"></svg>
+      <div id="koPlayers" aria-hidden="true"></div>
+      <div id="koBall" aria-hidden="true"></div>
+      <section class="pnl" id="koPanel">
+        <p class="tag" id="koTag"></p>
+        <h1 class="q" id="koQ"></h1>
+        <p class="qs" id="koQs"></p>
+        <p class="kostatus" id="koStatus" aria-live="polite"></p>
+        <label for="koIn" class="sr">Your answer</label>
+        <div class="row">
+          <input id="koIn" autocomplete="off" spellcheck="false" placeholder="Wait for your turn…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="koSg" disabled>
+          <button class="shoot" id="koSub" type="button" aria-disabled="true">SHOOT</button>
+        </div>
+        <ul class="sugg" id="koSg" role="listbox" aria-label="Suggestions"></ul>
+        <div class="prow"><p class="msg" id="koMsg"></p><button class="pass" id="koPass" type="button" disabled>I'M OUT · PASS</button></div>
+        <div class="kousd" id="koUsed"></div>
+      </section>
+      <section class="pnl" id="koEnd" hidden></section>
     </div>
   </section>
   <div class="foot">Preview build · sample puzzle · rarity uses seeded day-one estimates · <button id="resetBtn" type="button">reset today</button></div>
@@ -371,7 +419,7 @@ const ARENA=(()=>{
   function build(){
     const r=$("#scene").getBoundingClientRect();W=Math.ceil(r.width/U);H=Math.ceil($("#scene").scrollHeight/U);
     cv.width=st.width=W;cv.height=st.height=H;seed=11;people=[];photogs=[];
-    const F=108,cx=Math.round(W/2),hoopBase=Math.round((($("#game").hidden?0:68)+430)/U);
+    const F=108,cx=Math.round(W/2),hoopBase=Math.round((($("#game").hidden&&$("#ko").hidden?0:68)+430)/U);
     sx.fillStyle="#0e111a";sx.fillRect(0,0,W,F);
     for(let y=0;y<F;y+=8){sx.fillStyle="#141927";sx.fillRect(0,y+6,W,2)}
     for(let y=3,row=0;y<F-8;y+=8,row++)for(let x=row%2?1:3;x<W-3;x+=5){if(rnd()<.07)continue;people.push({x,y,s:SK[(rnd()*6)|0],j:JE[(rnd()*JE.length)|0],ph:rnd()*6.28})}
@@ -865,7 +913,141 @@ function celebrate(t){if(reduce||skipping)return;const[sx,sy]=scr(G.rim.x,G.rim.
   if(t.id===4)flash(t.hex,[.15,0,.08,0]);
   if(t.id===5){flash("#ffd23f",[.45,0,.28,0]);confetti(100)}}
 
+// ================= KNOCKOUT (beta): pass-around elimination vs AI =================
+const KO_AI=[{name:"SPLASH",skill:.9,look:{skin:"#f1c27d",hc:"#6b3e1f",hair:"short",jersey:"#4fb3e8",trim:"#fff",shorts:"#1e3a5f",band:"#ffffff"}},
+  {name:"BOARDS",skill:.8,look:{skin:"#5a3825",hc:"#120c08",hair:"locs",beard:true,jersey:"#7c5cff",trim:"#fff",shorts:"#2a1a5e"}},
+  {name:"HANDLES",skill:.68,look:{skin:"#c68642",hc:"#120c08",hair:"afro",jersey:"#3ccb7f",trim:"#fff",shorts:"#14402a"}}];
+const KOCLOCK=12,koSt=$("#koStage"),koBallEl=$("#koBall");
+let KO={tok:0,players:[]},koClockT=0,koResolve=null,koSel=null,koList=[],koHi=-1;
+$("#koHoop").innerHTML=HOOP().replace('id="net"','id="koNet"').replace('id="rim"','id="koRim"').replace('id="lights"','');
+koBallEl.innerHTML=BALL;
+const kfast=()=>KO.meOut&&!KO.done?.45:1;
+const ksleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms*kfast()));
+function kan(el,kf,ms,ease="linear"){if(reduce||!ms){const l=kf[kf.length-1];for(const k in l)if(k!=="offset")el.style[k]=l[k];return Promise.resolve()}
+  const a=el.animate(kf,{duration:ms*kfast(),easing:ease,fill:"forwards"});return a.finished.then(()=>{try{a.commitStyles()}catch(e){}a.cancel()},()=>{})}
+function koSpots(){const W=koSt.clientWidth,H=koSt.clientHeight,cx=W/2,m=W<600;
+  if(m)return[[.15,600],[.38,700],[.62,700],[.85,600]].map(([f,y])=>({x:W*f,y,s:.8}));
+  const off=koSt.getBoundingClientRect().top-$("#scene").getBoundingClientRect().top,uw=Math.ceil(innerWidth/4),rx=(uw>200?Math.round(uw*.34):Math.round(uw/2)-4)*4;
+  return[166,118,62,14].map(a=>{const r=a*Math.PI/180;return{x:Math.max(50,Math.min(W-50,cx+Math.cos(r)*(rx+18))),y:(108+14)*4+Math.sin(r)*(70*4+18)-off,s:1}})}
+const koPose=(p,pose,face)=>{p.el.querySelector(".kob").innerHTML=svgP({...p.look,pose,face:face||(p.alive?"mad":"shock")})};
+const koTag=(p,txt,cls="")=>{const t=p.el.querySelector(".kotag");t.textContent=txt;t.className="kotag "+cls};
+// ball follows whoever holds it, with a dribble bounce
+(function f(t){requestAnimationFrame(f);if($("#ko").hidden||!KO.holder||KO.flying)return;
+  const w=world(KO.holder.el,60,92+Math.abs(Math.sin(t/170))*40);koBallEl.style.transform=`translate(${w.x-12}px,${w.y-12}px)`;koBallEl.style.opacity=1})(0);
+function koPop(p,txt,col){const w=world(p.el,35,-30),d=document.createElement("div");d.className="kopop";d.textContent=txt;d.style.color=col;d.style.left=w.x+"px";d.style.top=w.y+"px";d.style.transform="translate(-50%,0)";
+  koSt.appendChild(d);kan(d,[{transform:"translate(-50%,0)",opacity:1},{transform:"translate(-50%,-50px)",opacity:1,offset:.7},{transform:"translate(-50%,-70px)",opacity:0}],1400).then(()=>d.remove())}
+function koDrawClock(t,al){$("#koClock").innerHTML=clockSVG(t,al)}
+function koStartClock(onZero){clearInterval(koClockT);const dl=performance.now()+KOCLOCK*1000;koDrawClock(KOCLOCK);
+  koClockT=setInterval(()=>{const l=Math.max(0,(dl-performance.now())/1000);koDrawClock(l);if(l<=0){clearInterval(koClockT);onZero()}},50)}
+function koStop(){KO.tok++;clearInterval(koClockT);koResolve=null}
+function koPickPrompt(){const used=KO.prompts||[];const c=BANK.filter(p=>Object.keys(p.a).length>=6&&!p.id.startsWith("w")&&!used.includes(p.id));
+  const p=c[Math.floor(Math.random()*c.length)]||BANK[0];KO.prompts=[...used,p.id];return p}
+function koSetPrompt(p){KO.prompt=p;KO.used=[];$("#koQ").textContent=p.q;$("#koQs").textContent=p.s+" · "+Object.keys(p.a).length+" possible answers";$("#koUsed").innerHTML="";
+  $("#koTag").textContent=`KNOCKOUT · BETA · PROMPT ${KO.prompts.length}`;const pn=$("#koPanel");pn.classList.remove("up");void pn.offsetWidth;pn.classList.add("up")}
+function koStart(){
+  koStop();const tok=KO.tok;$("#home").hidden=true;$("#game").hidden=true;$("#ko").hidden=false;$("#scene").classList.remove("home");$("#koEnd").hidden=true;$("#koPanel").hidden=false;
+  KO={tok,players:[{name:"YOU",me:true,look:ME},...KO_AI.map(a=>({...a}))],turn:0,prompts:[],order:[],meAnswers:[],meOut:false,done:false};
+  ARENA.build();const sp=koSpots(),rim={x:koSt.clientWidth/2,y:70+16*8+3};KO.rim=rim;
+  $("#koHoop").style.left=(rim.x-120)+"px";$("#koClock").style.left=(rim.x-72)+"px";$("#koPlayers").innerHTML="";
+  KO.players.forEach((p,i)=>{p.alive=true;p.pos=sp[i];const el=document.createElement("div");el.className="sp";el.innerHTML=`<div class="kotag"></div><div class="kob"></div>`;
+    if(koSt.clientWidth<600&&(i===0||i===3))el.classList.add("tagdown");$("#koPlayers").appendChild(el);p.el=el;el.style.transform=T(p.pos);koPose(p,"idle");koTag(p,p.name,p.me?"on":"")});
+  koDrawClock(KOCLOCK);$("#koLeft").textContent=4;koSetPrompt(koPickPrompt());KO.holder=KO.players[0];koInput(false);
+  koTurn(tok);
+}
+function koInput(on){const i=$("#koIn");i.disabled=!on;$("#koPass").disabled=!on;i.value="";koSel=null;koList=[];koDraw();$("#koSub").setAttribute("aria-disabled","true");
+  i.placeholder=on?`Type a ${nounOf(KO.prompt)}…`:"Wait for your turn…";if(on&&!matchMedia("(pointer:coarse)").matches)i.focus()}
+function koDraw(){const sg=$("#koSg");sg.innerHTML=koList.map((n,i)=>`<li role="option" id="k${i}" data-i="${i}" aria-selected="${i===koHi}"><span>${esc(n)}</span></li>`).join("");
+  $("#koIn").setAttribute("aria-expanded",koList.length?"true":"false");sg.querySelectorAll("li").forEach(li=>li.onmousedown=e=>{e.preventDefault();koPick(koList[+li.dataset.i])})}
+function koPick(n){koSel=n;$("#koIn").value=n;koList=[];koDraw();$("#koSub").setAttribute("aria-disabled","false");$("#koSub").focus()}
+$("#koIn").oninput=()=>{const q=norm($("#koIn").value);koSel=null;$("#koSub").setAttribute("aria-disabled","true");koHi=-1;
+  if(q.length<2){koList=[];return koDraw()}const nick=NICK[q];
+  koList=poolOf(KO.prompt).map(n=>{const v=NORM[n];let r=v.startsWith(q)?0:v.split(" ").some(w=>w.startsWith(q))?1:v.includes(q)?2:9;if(nick===n)r=-1;return[r,n]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).slice(0,innerWidth<600?4:6).map(x=>x[1]);
+  koHi=koList.length?0:-1;koDraw()};
+$("#koIn").onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!koList.length)return;koHi=(koHi+(e.key==="ArrowDown"?1:-1)+koList.length)%koList.length;koDraw()}
+  else if(e.key==="Enter"){e.preventDefault();if(koSel)koAnswer(koSel);else if(koHi>=0)koPick(koList[koHi])}};
+$("#koSub").onclick=()=>{if(koSel)koAnswer(koSel);else $("#koMsg").textContent="Pick from the list first."};
+$("#koPass").onclick=()=>{if(koResolve)koResolve({kind:"pass"})};
+function koAnswer(n){if(!koResolve)return;const r=KO.used.includes(n)?{kind:"used",name:n}:KO.prompt.a[n]!==undefined?{kind:"ok",name:n}:{kind:"wrong",name:n};koResolve(r)}
+function aiPlan(p){
+  const a=KO.prompt.a,rem=Object.keys(a).filter(n=>!KO.used.includes(n)),tot=Object.keys(a).length;
+  const know=Math.min(.97,p.skill*(.45+.55*rem.length/tot)+.06),delay=1400+Math.random()*4200;
+  if(rem.length&&Math.random()<know){let r=Math.random()*rem.reduce((s,n)=>s+Math.pow(a[n],.7),0);for(const n of rem){r-=Math.pow(a[n],.7);if(r<=0)return{delay,kind:"ok",name:n}}return{delay,kind:"ok",name:rem[0]}}
+  const x=Math.random();
+  if(x<.35&&KO.used.length)return{delay,kind:"used",name:KO.used[Math.floor(Math.random()*KO.used.length)]};
+  if(x<.75){const bad=poolOf(KO.prompt).filter(n=>a[n]===undefined);return{delay,kind:"wrong",name:bad[Math.floor(Math.random()*bad.length)]}}
+  return{delay:(KOCLOCK+1)*1000,kind:"time"};
+}
+async function koTurn(tok){
+  if(tok!==KO.tok)return;const p=KO.players[KO.turn];
+  KO.players.forEach(q=>q.alive&&koTag(q,q.name,q===p?"on":""));koPose(p,"idle","mad");
+  let res;
+  if(p.me){
+    $("#koStatus").textContent="YOUR TURN · NAME ONE NOBODY HAS SAID";$("#koMsg").textContent="";koInput(true);
+    res=await new Promise(r=>{koResolve=r;koStartClock(()=>r({kind:"time"}))});koResolve=null;koInput(false);
+  }else{
+    $("#koStatus").textContent=p.name+" IS THINKING…";
+    let dots=0;const iv=setInterval(()=>koTag(p,p.name+" "+".".repeat(1+dots++%3),"on"),300);
+    const plan=aiPlan(p);
+    res=await new Promise(r=>{koStartClock(()=>r({kind:"time"}));setTimeout(()=>r(plan),plan.kind==="time"?(KOCLOCK+1)*1000:Math.min(plan.delay*kfast(),(KOCLOCK-1)*1000))});
+    clearInterval(iv);
+  }
+  clearInterval(koClockT);if(tok!==KO.tok)return;
+  const who=p.me?"YOU":p.name;
+  if(res.kind==="ok"){
+    KO.used.push(res.name);if(p.me)KO.meAnswers.push(res.name);
+    const t=tierFor(KO.prompt.a[res.name]);koTag(p,res.name,"on");
+    $("#koStatus").textContent=`${who}: ${res.name.toUpperCase()} ✓`;
+    $("#koUsed").insertAdjacentHTML("beforeend",`<span style="background:${t.hex}">${esc(res.name)}</span>`);
+    await koShot(p,true);koPop(p,t.name,t.hex);if(p.me)ARENA.hype(.3+t.id*.12,1400);
+  }else{
+    const why={used:"ALREADY SAID",wrong:"NOT A VALID ANSWER",time:"SHOT CLOCK VIOLATION",pass:"PASSED"}[res.kind];
+    if(res.name)koTag(p,res.name+"?","out");
+    $("#koStatus").textContent=`${who}: ${res.name?res.name.toUpperCase()+" · ":""}${why}`;
+    if(res.kind==="time")koDrawClock(0,true);
+    await koShot(p,false);
+    p.alive=false;p.el.classList.add("kout");koPose(p,"head","shock");koTag(p,p.name+" · OUT","out");koPop(p,"KNOCKED OUT","#ff4d4f");KO.order.push(p);
+    ARENA.hype(.6,1200,"groan");if(p.me){KO.meOut=true;$("#koStatus").textContent="YOU'RE OUT · WATCHING THE REST…"}
+    $("#koLeft").textContent=KO.players.filter(q=>q.alive).length;
+  }
+  await ksleep(700);if(tok!==KO.tok)return;
+  const alive=KO.players.filter(q=>q.alive);
+  if(alive.length<=1)return koEnd(alive[0]);
+  if(Object.keys(KO.prompt.a).every(n=>KO.used.includes(n))){ // every answer gone: fresh prompt, nobody out
+    $("#koStatus").textContent="EVERY ANSWER IS GONE · NEW PROMPT";await ksleep(1100);if(tok!==KO.tok)return;koSetPrompt(koPickPrompt())}
+  let n=KO.turn;do{n=(n+1)%KO.players.length}while(!KO.players[n].alive);
+  await koPassTo(KO.players[n]);KO.turn=n;koTurn(tok);
+}
+async function koPassTo(b){KO.flying=true;const m=new DOMMatrix(getComputedStyle(koBallEl).transform),s={x:m.e+12,y:m.f+12},e=world(b.el,60,92);
+  await kan(koBallEl,arcKF(s,e,70),480);KO.flying=false;KO.holder=b}
+async function koShot(p,make){
+  KO.flying=true;const pos=p.pos,rim=KO.rim;koPose(p,"crouch","mad");await ksleep(120);koPose(p,"shoot","mad");
+  kan(p.el,[{transform:T(pos)},{transform:T({...pos,y:pos.y-28*pos.s})},{transform:T(pos)}],480,"ease-out");await ksleep(200);
+  const s=world(p.el,60,3);
+  if(make){await kan(koBallEl,arcKF(s,{x:rim.x,y:rim.y-12},180+Math.abs(s.x-rim.x)*.1),820);
+    if(!reduce)$("#koNet").animate([{transform:"scaleY(1)"},{transform:"scaleY(1.4)"},{transform:"scaleY(.85)"},{transform:"scaleY(1)"}],{duration:420,easing:"steps(4)"});
+    await kan(koBallEl,[ballAt(rim.x,rim.y-12),ballAt(rim.x,rim.y+30),ballAt(rim.x+6,rim.y+120)],420);koPose(p,"cheer","happy")}
+  else{await kan(koBallEl,arcKF(s,{x:rim.x-26,y:rim.y-4},170),780);
+    if(!reduce)$("#koRim").animate([{transform:"translateY(0)"},{transform:"translateY(2px)"},{transform:"translateY(0)"}],{duration:240,easing:"steps(3)"});
+    await kan(koBallEl,arcKF({x:rim.x-26,y:rim.y-4},{x:rim.x-110,y:rim.y+180},60),560)}
+}
+function koEnd(w){
+  KO.done=true;clearInterval(koClockT);const tok=KO.tok;
+  if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");ARENA.hype(1,2600);if(w.me&&!reduce)confetti(80)}
+  const stand=[w,...KO.order.slice().reverse()].filter(Boolean),place=stand.findIndex(q=>q.me)+1,ord=["1ST","2ND","3RD","4TH"];
+  setTimeout(()=>{if(tok!==KO.tok)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;
+    e.innerHTML=`<p class="tag" style="text-align:center">KNOCKOUT · BETA</p>
+     <p class="rank">${w&&w.me?"YOU WIN!":"YOU FINISHED "+ord[place-1]}</p>
+     <p class="small" style="margin:0">${KO.meAnswers.length} answer${KO.meAnswers.length===1?"":"s"} made${KO.meAnswers.length?": "+KO.meAnswers.map(esc).join(", "):""}</p>
+     <ol class="kostand">${stand.map((q,i)=>`<li class="${q.me?"me":""}"><span>${ord[i]} · ${esc(q.name)}</span><span>${i===0?"🏆":"OUT"}</span></li>`).join("")}</ol>
+     <button class="btn gold" id="koAgain" type="button">PLAY AGAIN ▶</button>
+     <button class="btn dark" id="koBack" type="button" style="margin-top:12px">BACK HOME</button>`;
+    $("#koAgain").onclick=koStart;$("#koBack").onclick=()=>{S.view="home";show()};$("#koAgain").focus({preventScroll:true})},1400);
+}
+$("#koBtn").onclick=koStart;
+$("#koHome").onclick=()=>{S.view="home";show()};
+
 function show(){
+  koStop();$("#ko").hidden=true;
   const gm=S.view==="game";$("#home").hidden=gm;$("#game").hidden=!gm;
   if(gm)game();else{stopClock();home();ARENA.build()}
 }
