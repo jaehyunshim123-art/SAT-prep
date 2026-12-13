@@ -167,7 +167,7 @@ input::placeholder{color:#6b7591}
 .lknum output{font:40px var(--px);color:var(--gold);min-width:130px;text-align:center;text-shadow:4px 4px 0 #000}
 .lkopt{display:flex;flex-wrap:wrap;gap:6px}
 .lkopt button{min-width:42px;min-height:42px;border:3px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer;font:9px var(--px);letter-spacing:1px;background:var(--panel2);color:var(--ink);padding:0 8px}
-.lkopt button[aria-checked="true"]{outline:3px solid var(--gold);outline-offset:1px}
+.lkopt button[aria-pressed="true"],.lkopt button[aria-checked="true"]{outline:3px solid var(--gold);outline-offset:1px}
 .lkshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;margin-top:10px}
 .lkshop button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;background:#0d1018;border:3px solid var(--line);color:var(--ink);cursor:pointer;font:8px/1.5 var(--px);letter-spacing:1px;text-align:center}
 .lkshop button:hover{border-color:var(--cyan)}
@@ -211,6 +211,18 @@ input::placeholder{color:#6b7591}
 .pfx-walker{left:50%;bottom:8%;transform-origin:50% 100%;transform:translateX(-50%) scale(.22)}
 .pfx-walker svg{display:block;image-rendering:pixelated}
 .pfx-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 26px;min-width:min(320px,88vw);background:#0d1018;border:5px solid;box-shadow:0 0 0 4px #000,0 0 40px var(--rc),8px 8px 0 #000;text-align:center}
+.pfx-ovr{display:flex;align-items:center;gap:8px;color:var(--ink)}.pfx-ovr i{font-style:normal;color:#000;padding:4px 6px;border:3px solid #000}
+.pfx-mtag{top:5%;font:clamp(11px,2.8vw,18px) var(--px);letter-spacing:4px;color:var(--rc);text-shadow:3px 3px 0 #000,0 0 18px var(--rc);animation:mblink .5s steps(2) infinite}@keyframes mblink{50%{opacity:.45}}
+.pfx-mom{width:min(520px,92vw);height:min(320px,50vh);border:5px solid #000;box-shadow:0 0 0 4px var(--rc),0 0 40px var(--rc);overflow:hidden;background:#0b0912}
+.pm-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 78%,rgba(255,240,200,.35),transparent 45%),radial-gradient(circle,#4a3d5c 0 2px,transparent 2.5px) 0 0/9px 9px,linear-gradient(#120e1c 0 64%,#000 64% 65%,#c98d47 65%)}
+.pfx-mom.old .pm-bg{filter:sepia(1) contrast(1.1)}
+.pm-hoop{position:absolute;right:8%;top:10%;width:22%;aspect-ratio:1;transform-origin:50% 55%}.pm-hoop svg{width:100%;height:100%;display:block}
+.pm-p{position:absolute;left:12%;bottom:5%;width:70px;height:140px;filter:brightness(0) drop-shadow(0 0 6px var(--rc))}.pm-p.lit{filter:drop-shadow(0 0 12px var(--rc))}.pm-p svg{display:block}
+.pm-b{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0}
+.pm-fl{position:absolute;width:8px;height:8px;background:#fff;box-shadow:0 0 14px 6px #fff;opacity:0}
+.pfx-mcap{bottom:5%;font:clamp(10px,2.4vw,14px)/1.8 var(--px);letter-spacing:2px;color:#f2f0ea;text-align:center;text-shadow:3px 3px 0 #000;max-width:92vw;min-height:3.6em;padding:0 8px}
+.pfx-mcap b{display:block;font-size:clamp(16px,4.4vw,28px);color:var(--rc);text-shadow:4px 4px 0 #000,0 0 20px var(--rc)}
+#egg.moment{z-index:48}#egg.moment #eggK{color:var(--gold)}
 .pfx-card b{font:16px/1.5 var(--px);letter-spacing:2px}.pfx-card>span{font:10px/1.6 var(--px);letter-spacing:2px}
 #pfxSkip{position:absolute;right:16px;bottom:16px}
 #egg{position:fixed;inset:0;z-index:45;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
@@ -232,7 +244,7 @@ input::placeholder{color:#6b7591}
 .egc.zero b{color:#fff;background:#b3261e;text-shadow:none}
 #eggCap{margin:0;font:22px var(--vt);color:var(--ink);text-align:center;min-height:26px;max-width:800px}
 #eggBtn{min-width:200px}
-@media(max-width:860px){.lkwrap{grid-template-columns:1fr;padding:12px 12px 28px;gap:12px}.lkrail{position:static;display:grid;grid-template-columns:repeat(3,1fr);order:2}.lkrail button{font-size:8px;letter-spacing:1px;min-height:46px;padding:0 8px;justify-content:center}.lkrail button[aria-selected="true"]{transform:none}.lkrail button i{display:none}.lkstage{order:1}.lkpanel{order:3}.lkstage{padding:10px 0 0}.lkpanel{max-height:none}}
+@media(max-width:860px){.lkwrap{grid-template-columns:1fr;padding:12px 12px 28px;gap:12px}.lkrail{position:static;display:grid;grid-template-columns:repeat(4,1fr);order:2}.lkrail button{font-size:8px;letter-spacing:1px;min-height:46px;padding:0 8px;justify-content:center}.lkrail button[aria-selected="true"]{transform:none}.lkrail button i{display:none}.lkstage{order:1}.lkpanel{order:3}.lkstage{padding:10px 0 0}.lkpanel{max-height:none}}
 #lkDoors{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;overflow:hidden}
 #lkDoors i{position:absolute;top:0;bottom:0;width:50.5%;background:#2f4f80;border:6px solid #1b2d4d;
   background-image:repeating-linear-gradient(180deg,transparent 0 10px,#1b2d4d 10px 16px);background-size:60% 120px;background-repeat:no-repeat;background-position:50% 40px;box-shadow:inset 0 0 0 6px #3d64a0}
@@ -281,6 +293,7 @@ input::placeholder{color:#6b7591}
       <button type="button" role="tab" id="lkt-look" data-t="look" aria-controls="lkp-look"><i style="background:#e0ac69"></i>LOOK</button>
       <button type="button" role="tab" id="lkt-shop" data-t="shop" aria-controls="lkp-shop"><i style="background:#3ccb7f"></i>JERSEYS</button>
       <button type="button" role="tab" id="lkt-pack" data-t="pack" aria-controls="lkp-pack"><i style="background:#8f74ff"></i>PACKS</button>
+      <button type="button" role="tab" id="lkt-plr" data-t="plr" aria-controls="lkp-plr"><i style="background:#ffd23f"></i>PLAYERS</button>
       <button type="button" role="tab" id="lkt-egg" data-t="egg" aria-controls="lkp-egg"><i style="background:#f2f0ea;border-radius:50% 50% 45% 45%"></i>EGGS</button>
     </nav>
     <div class="lkstage"><div id="lkSp"></div><p id="lkNm"></p></div>
@@ -311,10 +324,16 @@ input::placeholder{color:#6b7591}
         <div class="lkshop" id="lkShop"></div>
       </div>
       <div class="lktab" id="lkp-pack" role="tabpanel" aria-labelledby="lkt-pack" hidden>
-        <p class="small" style="margin:0"><b style="color:var(--gold)">Baller Pack</b>: always a player (look, number and jersey). <b style="color:#b6a4ff">Style Pack</b>: hairstyles, dyes and kicks. Doubles pay back coins.</p>
+        <p class="small" style="margin:0"><b style="color:var(--gold)">Baller Pack</b>: always a player (look, number and team jersey). The higher the rating, the rarer the pull. <b style="color:#b6a4ff">Style Pack</b>: hairstyles, dyes and kicks. Pull a player you already have and you get a free Style Pack. Style doubles pay back 40 coins.</p>
         <div class="pack"><div id="packArt"></div><div id="packOut" aria-live="polite"></div>
           <div class="prow2"><button class="btn gold" id="packBuy2" type="button" style="width:auto;padding:14px 18px"></button><button class="btn lk" id="packBuy" type="button" style="width:auto;padding:14px 18px"></button></div>
           <p class="small" id="packOdds" style="margin:0;text-align:center"></p></div>
+      </div>
+      <div class="lktab" id="lkp-plr" role="tabpanel" aria-labelledby="lkt-plr" hidden>
+        <p class="small" id="plrCount" style="margin:0"></p>
+        <div class="lkopt" id="plrFilt" role="group" aria-label="Filter players" style="margin-top:12px"></div>
+        <label class="lkrow" style="margin-top:12px"><span>SEARCH</span><input id="plrQ" autocomplete="off" spellcheck="false" placeholder="NAME OR TEAM"></label>
+        <div class="lkshop" id="plrList"></div>
       </div>
       <div class="lktab" id="lkp-egg" role="tabpanel" aria-labelledby="lkt-egg" hidden>
         <p class="small" style="margin:0">Some answers hide a famous moment. Name the right player in either mode to unlock the highlight, then replay it here.</p>
@@ -346,6 +365,7 @@ input::placeholder{color:#6b7591}
       <span style="flex:1"></span>
       <span class="chip lkcoins" aria-label="Coins"></span>
       <button class="chip" id="fxBtn" type="button"></button>
+      <button class="chip" id="sndBtn" type="button"></button>
     </nav>
     <h1 class="logo">BALL KNOWLEDGE</h1>
     <p class="sub">THE DAILY DUNK</p>
@@ -553,6 +573,21 @@ let L=store.get("dunk2-life",{streak:0,last:0,played:0,best:0,total:0});
 let reduce=store.get("dunk-reduce",matchMedia("(prefers-reduced-motion: reduce)").matches);
 const save=()=>{store.set(keyOf(S.round),S);store.set("dunk4-cur-"+dayNo,S.round)};
 const $=s=>document.querySelector(s);
+// ---------- sound: synthesized 8-bit effects (Web Audio), toggled with the SOUND chip
+const SND={on:store.get("dunk-snd",true),ctx:null};
+function ac(){if(!SND.on)return null;if(!SND.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;SND.ctx=new A()}if(SND.ctx.state==="suspended")SND.ctx.resume();return SND.ctx}
+function tone(f,d,{type="square",vol=.07,at=0,slide=0}={}){const c=ac();if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,{vol=.12,at=0,f=1200,f2=0,q=.7,type="bandpass"}={}){const c=ac();if(!c)return;const t=c.currentTime+at,b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;
+  const sr=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();sr.buffer=b;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.03,d/4));g.gain.exponentialRampToValueAtTime(.0001,t+d);sr.connect(fl).connect(g).connect(c.destination);sr.start(t);sr.stop(t+d+.05)}
+const sfx={drop:()=>tone(200,.2,{type:"triangle",vol:.22,slide:60}),rumble:d=>noise(d,{vol:.1,f:180,type:"lowpass"}),tear:()=>noise(.35,{vol:.2,f:700,f2:6000,type:"highpass"}),
+  riser:r=>tone(180,1,{type:"sawtooth",vol:.035,slide:180*(2+r)}),boom:()=>{tone(110,.7,{type:"sine",vol:.35,slide:32});noise(.5,{vol:.18,f:240,type:"lowpass"})},
+  badge:r=>[523,659,784,1047,1319].slice(0,r+2).forEach((f,i)=>tone(f,.22,{at:i*.08})),
+  fanfare:()=>{[[523,0],[659,.13],[784,.26],[1047,.39],[784,.56],[1047,.69]].forEach(([f,a])=>{tone(f,.28,{at:a});tone(f/2,.28,{at:a,type:"triangle",vol:.05})});tone(1047,1,{at:.86,vol:.06});tone(1319,1,{at:.86,vol:.05})},
+  crowd:(d=1.6,v=.14)=>{noise(d,{vol:v,f:900,q:.5});noise(d*.8,{vol:v*.6,f:2200,q:.8,at:.06})},swish:()=>noise(.22,{vol:.14,f:5000,f2:2000,type:"highpass"}),
+  bounce:()=>tone(150,.12,{type:"sine",vol:.22,slide:70}),coin:()=>{tone(988,.08);tone(1319,.3,{at:.08})},tick:()=>tone(1500,.025,{vol:.035}),
+  step:()=>noise(.05,{vol:.06,f:350,type:"lowpass"}),whoosh:()=>noise(.5,{vol:.12,f:300,f2:3500}),flash:()=>noise(.05,{vol:.06,f:6000,type:"highpass"})};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,30)};
 const streakNow=()=>(L.last===dayNo-1||L.last===dayNo)?L.streak:0;
@@ -595,6 +630,8 @@ function person(o){
   else if(hair==="spikes")s+=R(3,2,8,1,hc)+R(3,1,2,1,hc)+R(6,1,2,1,hc)+R(9,1,2,1,hc)+R(4,0,1,1,hc)+R(7,0,1,1,hc)+R(10,0,1,1,hc);
   else if(hair==="durag")s+=R(3,1,8,3,hc)+R(2,2,1,3,hc)+R(11,2,1,3,hc)+R(4,1,3,1,shade(hc,.35))+R(12,4,1,5,hc)+R(11,8,1,2,hc);
   else if(hair==="puffs")s+=R(1,0,4,3,hc)+R(9,0,4,3,hc)+R(3,2,8,1,hc)+R(2,0,2,1,shade(hc,.3))+R(10,0,2,1,shade(hc,.3));
+  else if(hair==="pony")s+=R(3,1,8,2,hc)+R(3,3,1,2,hc)+R(10,3,1,1,hc)+R(11,2,1,2,hc)+R(12,3,1,6,hc)+R(12,3,1,1,shade(hc,.3));
+  else if(hair==="long")s+=R(3,1,8,2,hc)+R(2,2,1,10,hc)+R(11,2,1,10,hc)+R(3,3,1,2,hc)+R(10,3,1,2,hc)+R(4,1,3,1,shade(hc,.3));
   else if(hair==="crown")s+=R(3,2,8,1,hc)+R(3,3,1,2,hc)+R(10,3,1,2,hc)+R(4,1,6,1,"#ffd23f")+R(4,0,1,1,"#ffd23f")+R(6,0,2,1,"#ffd23f")+R(9,0,1,1,"#ffd23f")+R(6,1,2,1,"#d9442b");
   if(band)s+=R(3,3,8,1,band);
   if(face==="mad")s+=R(4,3,1,1,brow)+R(5,4,1,1,brow)+R(9,3,1,1,brow)+R(8,4,1,1,brow);
@@ -692,7 +729,7 @@ lkApply();
 const COIN=`<svg viewBox="0 0 7 7" width="14" height="14" aria-hidden="true" shape-rendering="crispEdges">${R(2,0,3,7,"#e0a800")+R(0,2,7,3,"#e0a800")+R(1,1,5,5,"#ffd23f")+R(3,2,1,3,"#b37f00")+R(2,1,1,1,"#fff3b0")}</svg>`;
 function lkEarn(n,key){if(key){if(LK.paid.includes(key))return 0;LK.paid=[...LK.paid,key].slice(-60)}LK.coins+=n;lkSave();lkCoins();return n}
 /* tester account: name JJ3724 gets 9999 coins (topped up on load), every easter egg and unlimited spins */
-const isAdmin=()=>LK.name==="JJ3724";
+const isAdmin=()=>LK.name==="JJ3724"||LK.name==="JJ37243",isBoost=()=>LK.name==="JJ37243";
 function adminUp(){if(!isAdmin())return false;let ch=false;if(LK.coins<9999){LK.coins=9999;ch=true}
   const all=EGGS.map(e=>e.id);if(all.some(i=>!LK.eggs.includes(i))){LK.eggs=all;ch=true;if(!$("#locker").hidden)eggUI()}
   if(ch){lkSave();lkCoins()}return true}
@@ -879,6 +916,8 @@ function home(){
 $("#playBtn").onclick=()=>{S.view="game";if(S.res.length===N)S.phase="results";save();show()};
 $("#homeBtn").onclick=()=>{if(seqOn)return;stopClock();S.view="home";save();show()};
 const fxLabel=()=>$("#fxBtn").textContent=reduce?"FX: LOW":"FX: ON";
+const sndLabel=()=>{$("#sndBtn").textContent=SND.on?"SOUND: ON":"SOUND: OFF";$("#sndBtn").setAttribute("aria-pressed",SND.on)};sndLabel();
+$("#sndBtn").onclick=()=>{SND.on=!SND.on;store.set("dunk-snd",SND.on);sndLabel();sfx.coin()};
 $("#fxBtn").onclick=()=>{reduce=!reduce;store.set("dunk-reduce",reduce);document.documentElement.classList.toggle("reduce",reduce);fxLabel()};
 $("#resetBtn").onclick=()=>{if(seqOn)return;stopClock();for(let r=1;r<=ROUNDS;r++)try{localStorage.removeItem(keyOf(r))}catch(e){}S=fresh(1);save();show()};
 setInterval(()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1e3),p=v=>String(v).padStart(2,"0");$("#cd").textContent=`NEXT DUNK IN ${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`},1000);
@@ -1441,7 +1480,7 @@ function lkDraw(){
   lkRadio($("#lkSkin"),LK_SKIN,LK.look.skin,(v,i)=>"Skin tone "+(i+1),v=>`background:${v}`,v=>LK.look.skin=v);
   lkRadio($("#lkHair"),[...LK_HAIR,...PACK_ITEMS.filter(x=>x.kind==="hair").map(x=>x.v)],LK.look.hair,v=>HAIRNAME[v]||v,()=>"",v=>LK.look.hair=v,v=>!LK_HAIR.includes(v)&&!LK.unlocked.includes("hair:"+v));
   lkRadio($("#lkHc"),[...LK_HC,...PACK_ITEMS.filter(x=>x.kind==="dye").map(x=>x.v)],LK.look.hc,(v,i)=>{const d=PACK_ITEMS.find(x=>x.v===v);return d?d.name:"Hair color "+(i+1)},v=>`background:${v}`,v=>LK.look.hc=v,v=>!LK_HC.includes(v)&&!LK.unlocked.includes("dye:"+v));
-  packUI();eggUI();
+  packUI();eggUI();plrUI();
   lkRadio($("#lkBand"),LK_BAND,LK.look.band||null,(v,i)=>v?"Headband color "+i:"none",v=>v?`background:${v}`:"",v=>LK.look.band=v);
   lkRadio($("#lkShoe"),["#ffffff","#111111",...PACK_ITEMS.filter(x=>x.kind==="shoe").map(x=>x.v)],LK.look.shoe||"#ffffff",v=>{const d=PACK_ITEMS.find(x=>x.v===v&&x.kind==="shoe");return d?d.name:v==="#111111"?"Black shoes":"White shoes"},v=>`background:${v}`,v=>LK.look.shoe=v,v=>!["#ffffff","#111111"].includes(v)&&!LK.unlocked.includes("shoe:"+v));
   lkRadio($("#lkBeard"),[false,true],!!LK.look.beard,v=>v?"beard":"none",()=>"",v=>LK.look.beard=v);
@@ -1462,35 +1501,309 @@ const PACK_ITEMS=[
  {id:"hair:durag",kind:"hair",v:"durag",name:"Durag",r:2},{id:"hair:puffs",kind:"hair",v:"puffs",name:"Puffs",r:2},
  {id:"dye:#3fa9ff",kind:"dye",v:"#3fa9ff",name:"Electric Blue Dye",r:2},{id:"dye:#8be04e",kind:"dye",v:"#8be04e",name:"Lime Dye",r:2},
  {id:"hair:crown",kind:"hair",v:"crown",name:"The Crown",r:3},{id:"dye:#ffcf3a",kind:"dye",v:"#ffcf3a",name:"Gold Dye",r:3},
- // player lookalikes: a full preset (look + number + signature jersey)
- {id:"look:steph",kind:"look",name:"Steph Curry Look",r:3,num:30,jid:"sig-steph",look:{skin:"#e0ac69",hair:"short",hc:"#2a1a10",band:null,beard:false}},
- {id:"look:lebron",kind:"look",name:"LeBron James Look",r:3,num:23,jid:"sig-lebron",look:{skin:"#8d5524",hair:"buzz",hc:"#120c08",band:"#ffffff",beard:true}},
- {id:"look:mj",kind:"look",name:"Michael Jordan Look",r:3,num:23,jid:"sig-mj",look:{skin:"#5a3825",hair:"bald",hc:"#120c08",band:null,beard:false}},
- {id:"look:kobe",kind:"look",name:"Kobe Bryant Look",r:3,num:24,jid:"sig-kobe",look:{skin:"#8d5524",hair:"bald",hc:"#120c08",band:null,beard:false}},
- {id:"look:kd",kind:"look",name:"Kevin Durant Look",r:2,num:35,jid:"sig-kd",look:{skin:"#8d5524",hair:"short",hc:"#120c08",band:null,beard:true}},
- {id:"look:giannis",kind:"look",name:"Giannis Look",r:2,num:34,jid:"sig-giannis",look:{skin:"#8d5524",hair:"short",hc:"#120c08",band:null,beard:true}},
- {id:"look:luka",kind:"look",name:"Luka Dončić Look",r:2,num:77,jid:"sig-luka",look:{skin:"#f1c27d",hair:"short",hc:"#7a4a25",band:null,beard:true}},
- {id:"look:wemby",kind:"look",name:"Wembanyama Look",r:2,num:1,jid:"sig-wemby",look:{skin:"#5a3825",hair:"twists",hc:"#120c08",band:null,beard:false}},
- {id:"look:shaq",kind:"look",name:"Shaq Look",r:2,num:34,jid:"sig-shaq",look:{skin:"#5a3825",hair:"bald",hc:"#120c08",band:null,beard:true}},
- {id:"look:ai",kind:"look",name:"Allen Iverson Look",r:2,num:3,jid:"sig-ai",look:{skin:"#8d5524",hair:"cornrows",hc:"#120c08",band:"#ffffff",beard:false}},
- {id:"look:jokic",kind:"look",name:"Nikola Jokić Look",r:2,num:15,jid:"sig-jokic",look:{skin:"#ffdbac",hair:"short",hc:"#4a3020",band:null,beard:false}},
- {id:"look:magic",kind:"look",name:"Magic Johnson Look",r:3,num:32,jid:"sig-magic",look:{skin:"#8d5524",hair:"short",hc:"#120c08",band:null,beard:false}},
- {id:"look:sga",kind:"look",name:"Shai Gilgeous-Alexander Look",r:2,num:2,jid:"sig-sga",look:{skin:"#8d5524",hair:"short",hc:"#120c08",band:null,beard:false}},
- {id:"look:ant",kind:"look",name:"Anthony Edwards Look",r:2,num:5,jid:"sig-ant",look:{skin:"#8d5524",hair:"buzz",hc:"#120c08",band:null,beard:false}},
- {id:"look:flagg",kind:"look",name:"Cooper Flagg Look",r:1,num:32,jid:"sig-flagg",look:{skin:"#f1c27d",hair:"short",hc:"#6b3e1f",band:null,beard:false}},
- {id:"look:tatum",kind:"look",name:"Jayson Tatum Look",r:1,num:0,jid:"sig-tatum",look:{skin:"#c68642",hair:"short",hc:"#120c08",band:null,beard:true}},
- {id:"look:ja",kind:"look",name:"Ja Morant Look",r:1,num:12,jid:"sig-ja",look:{skin:"#8d5524",hair:"short",hc:"#120c08",band:null,beard:false}},
- {id:"look:kyrie",kind:"look",name:"Kyrie Irving Look",r:1,num:11,jid:"sig-kyrie",look:{skin:"#c68642",hair:"short",hc:"#120c08",band:"#111111",beard:true}},
- {id:"look:dame",kind:"look",name:"Damian Lillard Look",r:1,num:0,jid:"sig-dame",look:{skin:"#8d5524",hair:"short",hc:"#120c08",band:null,beard:true}},
- {id:"look:ray",kind:"look",name:"Ray Allen Look",r:1,num:34,jid:"sig-ray",look:{skin:"#8d5524",hair:"buzz",hc:"#120c08",band:null,beard:false}},
- {id:"look:vince",kind:"look",name:"Vince Carter Look",r:1,num:15,jid:"sig-vince",look:{skin:"#8d5524",hair:"short",hc:"#120c08",band:null,beard:false}},
  // shoes (style pack)
  {id:"shoe:#1e5bd8",kind:"shoe",v:"#1e5bd8",name:"Royal Kicks",r:0},{id:"shoe:#c8102e",kind:"shoe",v:"#c8102e",name:"Crimson Kicks",r:0},
  {id:"shoe:#d7ff3b",kind:"shoe",v:"#d7ff3b",name:"Volt Kicks",r:1},{id:"shoe:#1fa39a",kind:"shoe",v:"#1fa39a",name:"Teal Kicks",r:1},
  {id:"shoe:#ff6fb5",kind:"shoe",v:"#ff6fb5",name:"Pink Kicks",r:2},{id:"shoe:#8f74ff",kind:"shoe",v:"#8f74ff",name:"Purple Kicks",r:2},
  {id:"shoe:#ffd23f",kind:"shoe",v:"#ffd23f",name:"Gold Kicks",r:3}];
-const HAIRNAME={short:"short",buzz:"buzz",afro:"afro",locs:"locs",bald:"bald",flattop:"high-top",cornrows:"cornrows",twists:"twists",bun:"top bun",mohawk:"mohawk",frohawk:"frohawk",spikes:"spikes",durag:"durag",puffs:"puffs",crown:"crown"};
+const HAIRNAME={short:"short",buzz:"buzz",afro:"afro",locs:"locs",bald:"bald",flattop:"high-top",cornrows:"cornrows",twists:"twists",bun:"top bun",mohawk:"mohawk",frohawk:"frohawk",spikes:"spikes",durag:"durag",puffs:"puffs",crown:"crown",pony:"ponytail",long:"long hair"};
 const KINDNAME={hair:"HAIRSTYLE",dye:"HAIR DYE",look:"PLAYER",shoe:"SHOES"};
+// ---------- the player pool: every lookalike a Baller Pack can drop.
+// slug|name|team|number|OVR|skin(0-5)|hair|flags|moment
+// hair: s short z buzz a afro l locs d bald f high-top c cornrows t twists n bun p pony g long
+// flags: b beard, w white headband, k black headband, hair color Y blonde B brown R ginger G grey V green
+// OVR is our 2K-style estimate; rarity follows it: 94+ legendary, 88-93 epic, 82-87 rare, 81 and under common.
+// moment (legendary only): egg:<id> replays that easter egg, or pose:caption (s shot, d dunk, c celebration)
+const TEAMS={ATL:["Hawks","#e03a3e","#c1d32f"],BOS:["Celtics","#007a33","#ffffff"],BKN:["Nets","#111111","#ffffff"],CHA:["Hornets","#00788c","#1d1160"],CHI:["Bulls","#ce1141","#111111"],
+  CLE:["Cavaliers","#860038","#fdbb30"],DAL:["Mavericks","#00538c","#b8c4ca"],DEN:["Nuggets","#0e2240","#fec524"],DET:["Pistons","#c8102e","#1d42ba"],GSW:["Warriors","#1d428a","#ffc72c"],
+  HOU:["Rockets","#ce1141","#c4ced4"],IND:["Pacers","#002d62","#fdbb30"],LAC:["Clippers","#1d428a","#c8102e"],LAL:["Lakers","#fdb927","#552583"],MEM:["Grizzlies","#5d76a9","#12173f"],
+  MIA:["Heat","#98002e","#f9a01b"],MIL:["Bucks","#00471b","#eee1c6"],MIN:["Timberwolves","#0c2340","#78be20"],NOP:["Pelicans","#0c2340","#c8102e"],NYK:["Knicks","#006bb6","#f58426"],
+  OKC:["Thunder","#007ac1","#ef3b24"],ORL:["Magic","#0077c0","#111111"],PHI:["76ers","#006bb6","#ed174c"],PHX:["Suns","#1d1160","#e56020"],POR:["Trail Blazers","#111111","#e03a3e"],
+  SAC:["Kings","#5a2d81","#63727a"],SAS:["Spurs","#111111","#c4ced4"],TOR:["Raptors","#ce1141","#111111"],UTA:["Jazz","#002b5c","#f9a01b"],WAS:["Wizards","#002b5c","#e31837"],
+  SEA:["SuperSonics","#00653a","#ffc200"],NJN:["New Jersey Nets","#002a60","#cd1041"],NOJ:["New Orleans Jazz","#4b2e83","#ffc72c"],
+  wATL:["Dream","#e31837","#5091cd"],wCHI:["Sky","#418fde","#ffcd00"],wCON:["Sun","#f05023","#0a2240"],wDAL:["Wings","#002b5c","#c4d600"],wGSV:["Valkyries","#6f2da8","#111111"],
+  wIND:["Fever","#002d62","#e03a3e"],wLV:["Aces","#111111","#ba0c2f"],wLA:["Sparks","#702f8a","#ffc72c"],wMIN:["Lynx","#0c2340","#236192"],wNY:["Liberty","#6eceb2","#111111"],
+  wPHX:["Mercury","#201747","#cb6015"],wSEA:["Storm","#2c5235","#fee11a"],wWAS:["Mystics","#002b5c","#e03a3e"],wHOU:["Comets","#c8102e","#002b5c"]};
+const P_NBA=`jjohnson|Jalen Johnson|ATL|1|87|4|s|
+daniels|Dyson Daniels|ATL|5|83|1|s|B
+porzingis|Kristaps Porziņģis|ATL|8|82|0|s|B
+okongwu|Onyeka Okongwu|ATL|17|80|5|s|b
+nickeil|Nickeil Alexander-Walker|ATL|7|80|4|s|b
+mccollum|CJ McCollum|ATL|3|80|4|s|b
+risacher|Zaccharie Risacher|ATL|10|76|1|s|B
+jbrown|Jaylen Brown|BOS|7|91|4|z|b
+tatum|Jayson Tatum|BOS|0|89|3|s|b
+dwhite|Derrick White|BOS|9|84|1|d|b
+pritchard|Payton Pritchard|BOS|11|81|1|s|bB
+simons|Anfernee Simons|BOS|4|80|4|l|
+queta|Neemias Queta|BOS|88|77|4|s|b
+mpj|Michael Porter Jr.|BKN|17|83|1|s|bB
+camthomas|Cam Thomas|BKN|24|78|4|s|
+claxton|Nic Claxton|BKN|33|78|4|s|
+demin|Egor Demin|BKN|8|74|0|s|B
+lamelo|LaMelo Ball|CHA|1|86|3|s|
+bmiller|Brandon Miller|CHA|24|83|4|z|
+knueppel|Kon Knueppel|CHA|7|82|0|s|B
+mbridges|Miles Bridges|CHA|0|80|4|s|b
+giddey|Josh Giddey|CHI|3|83|1|s|B
+cwhite|Coby White|CHI|0|82|4|l|
+vucevic|Nikola Vučević|CHI|9|80|0|s|bB
+buzelis|Matas Buzelis|CHI|14|78|0|s|B
+dosunmu|Ayo Dosunmu|CHI|11|78|4|s|b
+mitchell|Donovan Mitchell|CLE|45|92|4|z|b
+mobley|Evan Mobley|CLE|4|89|4|s|
+garland|Darius Garland|CLE|10|84|4|l|
+jallen|Jarrett Allen|CLE|31|82|4|a|b
+hunter|De'Andre Hunter|CLE|12|79|4|s|b
+flagg|Cooper Flagg|DAL|32|85|1|s|B
+ad|Anthony Davis|DAL|3|88|4|s|b
+kyrie|Kyrie Irving|DAL|11|85|3|s|bk
+klay|Klay Thompson|DAL|31|79|3|s|b
+pjw|P.J. Washington|DAL|25|80|4|s|b
+lively|Dereck Lively II|DAL|2|80|4|s|
+jokic|Nikola Jokić|DEN|15|98|0|s|B|s:2023 FINALS · DENVER'S FIRST TITLE
+murray|Jamal Murray|DEN|27|87|3|s|b
+agordon|Aaron Gordon|DEN|32|82|4|s|b
+camj|Cameron Johnson|DEN|23|81|1|s|bB
+braun|Christian Braun|DEN|0|79|1|s|Y
+cade|Cade Cunningham|DET|2|93|4|s|b
+duren|Jalen Duren|DET|0|84|4|s|
+ausar|Ausar Thompson|DET|9|80|4|s|
+tharris|Tobias Harris|DET|12|78|4|s|b
+ivey|Jaden Ivey|DET|23|78|4|s|
+steph|Stephen Curry|GSW|30|92|2|s|
+jimmy|Jimmy Butler|GSW|10|87|4|s|b
+draymond|Draymond Green|GSW|23|80|4|z|b
+kuminga|Jonathan Kuminga|GSW|1|80|5|s|
+podz|Brandin Podziemski|GSW|2|78|0|s|B
+kd|Kevin Durant|HOU|7|89|4|s|b
+sengun|Alperen Şengün|HOU|28|87|1|s|bB
+amen|Amen Thompson|HOU|1|85|4|s|
+jsmith|Jabari Smith Jr.|HOU|10|80|4|s|
+fvv|Fred VanVleet|HOU|5|79|4|s|b
+hali|Tyrese Haliburton|IND|0|87|4|s|
+siakam|Pascal Siakam|IND|43|86|5|s|b
+nembhard|Andrew Nembhard|IND|2|80|3|s|
+mathurin|Bennedict Mathurin|IND|0|79|4|l|
+mcconnell|T.J. McConnell|IND|9|76|1|s|R
+kawhi|Kawhi Leonard|LAC|2|89|4|c|b
+harden|James Harden|LAC|1|87|4|s|b
+zubac|Ivica Zubac|LAC|40|82|0|s|bB
+jcollins|John Collins|LAC|20|80|4|s|
+beal|Bradley Beal|LAC|0|79|4|s|b
+luka|Luka Dončić|LAL|77|96|1|s|bB|s:2024 WEST FINALS · THE BUZZER-BEATING THREE
+lebron|LeBron James|LAL|23|89|4|z|bw
+reaves|Austin Reaves|LAL|15|86|0|s|B
+ayton|Deandre Ayton|LAL|5|80|4|s|
+hachimura|Rui Hachimura|LAL|28|79|3|s|b
+smart|Marcus Smart|LAL|36|77|4|z|b
+ja|Ja Morant|MEM|12|85|4|s|
+jjj|Jaren Jackson Jr.|MEM|13|85|4|s|
+edey|Zach Edey|MEM|14|79|0|s|B
+jwells|Jaylen Wells|MEM|0|77|4|s|
+bam|Bam Adebayo|MIA|13|86|4|s|b
+herro|Tyler Herro|MIA|14|85|0|s|B
+npowell|Norman Powell|MIA|24|83|4|s|b
+wiggins|Andrew Wiggins|MIA|22|80|4|s|
+ware|Kel'el Ware|MIA|7|80|4|s|
+giannis|Giannis Antetokounmpo|MIL|34|96|4|s|b|d:2021 FINALS · 50 POINTS TO CLINCH THE TITLE
+mturner|Myles Turner|MIL|3|82|4|s|
+kpj|Kevin Porter Jr.|MIL|7|80|4|s|
+portis|Bobby Portis|MIL|9|78|4|s|b
+kuzma|Kyle Kuzma|MIL|18|77|3|s|b
+ant|Anthony Edwards|MIN|5|93|4|z|
+randle|Julius Randle|MIN|30|84|4|s|b
+gobert|Rudy Gobert|MIN|27|83|4|s|b
+mcdaniels|Jaden McDaniels|MIN|3|80|4|s|
+naz|Naz Reid|MIN|11|80|4|s|b
+zion|Zion Williamson|NOP|1|85|4|s|
+trey|Trey Murphy III|NOP|25|83|3|s|
+herb|Herb Jones|NOP|5|80|4|s|b
+poole|Jordan Poole|NOP|3|79|4|s|
+dqueen|Derik Queen|NOP|22|76|4|s|
+brunson|Jalen Brunson|NYK|11|91|4|s|b
+kat|Karl-Anthony Towns|NYK|32|87|3|s|b
+og|OG Anunoby|NYK|8|84|4|s|b
+mikal|Mikal Bridges|NYK|25|83|4|s|
+hart|Josh Hart|NYK|3|81|4|s|b
+mitchrob|Mitchell Robinson|NYK|23|78|4|s|
+sga|Shai Gilgeous-Alexander|OKC|2|97|4|s||s:2025 · MVP, SCORING TITLE AND A RING
+jdub|Jalen Williams|OKC|8|88|4|s|
+chet|Chet Holmgren|OKC|7|87|0|s|B
+hartenstein|Isaiah Hartenstein|OKC|55|81|0|s|bB
+dort|Luguentz Dort|OKC|5|79|4|s|b
+caruso|Alex Caruso|OKC|9|79|0|d|b
+paolo|Paolo Banchero|ORL|5|87|3|s|
+franz|Franz Wagner|ORL|22|86|0|s|B
+bane|Desmond Bane|ORL|3|84|4|s|b
+suggs|Jalen Suggs|ORL|4|81|4|s|
+wcj|Wendell Carter Jr.|ORL|34|79|4|s|b
+maxey|Tyrese Maxey|PHI|0|89|4|s|
+embiid|Joel Embiid|PHI|21|86|4|s|b
+pg|Paul George|PHI|8|82|4|s|b
+vj|VJ Edgecombe|PHI|77|82|4|s|
+oubre|Kelly Oubre Jr.|PHI|9|78|4|s|b
+booker|Devin Booker|PHX|1|89|3|s|b
+jgreen|Jalen Green|PHX|4|81|3|s|
+dbrooks|Dillon Brooks|PHX|3|78|4|z|b
+markw|Mark Williams|PHX|15|79|4|s|
+deni|Deni Avdija|POR|8|85|0|s|bB
+dame|Damian Lillard|POR|0|82|4|s|b
+sharpe|Shaedon Sharpe|POR|17|80|4|s|
+jrue|Jrue Holiday|POR|5|80|4|z|b
+clingan|Donovan Clingan|POR|23|79|0|s|B
+scoot|Scoot Henderson|POR|0|76|4|s|
+sabonis|Domantas Sabonis|SAC|11|85|0|s|bB
+lavine|Zach LaVine|SAC|8|83|4|s|
+derozan|DeMar DeRozan|SAC|10|82|4|z|b
+monk|Malik Monk|SAC|0|79|4|s|
+wemby|Victor Wembanyama|SAS|1|96|5|t||d:2024 · UNANIMOUS ROOKIE OF THE YEAR
+fox|De'Aaron Fox|SAS|4|85|4|s|
+castle|Stephon Castle|SAS|5|82|4|s|
+vassell|Devin Vassell|SAS|24|79|4|l|
+harper|Dylan Harper|SAS|2|78|4|s|
+keldon|Keldon Johnson|SAS|3|78|4|s|
+scottie|Scottie Barnes|TOR|4|87|4|s|
+ingram|Brandon Ingram|TOR|3|84|4|s|
+rj|RJ Barrett|TOR|9|82|4|s|b
+quickley|Immanuel Quickley|TOR|5|80|4|s|
+poeltl|Jakob Poeltl|TOR|19|79|0|s|bB
+lauri|Lauri Markkanen|UTA|23|84|0|s|Y
+keyonte|Keyonte George|UTA|3|80|4|s|
+kessler|Walker Kessler|UTA|24|80|0|s|B
+ace|Ace Bailey|UTA|19|77|4|s|
+trae|Trae Young|WAS|11|86|4|s|
+sarr|Alex Sarr|WAS|20|79|5|s|
+coulibaly|Bilal Coulibaly|WAS|0|77|4|s|
+kgeorge|Kyshawn George|WAS|18|76|4|s|`;
+const P_WNBA=`aja|A'ja Wilson|wLV|22|96|4|g||s:2024 · THE FIRST 1,000-POINT WNBA SEASON
+jyoung|Jackie Young|wLV|0|87|4|p|
+cgray|Chelsea Gray|wLV|12|86|4|n|
+loyd|Jewell Loyd|wLV|24|84|4|p|
+phee|Napheesa Collier|wMIN|24|95|3|p||c:2024 · DEFENSIVE PLAYER OF THE YEAR
+mcbride|Kayla McBride|wMIN|21|85|4|p|
+cwilliams|Courtney Williams|wMIN|10|84|4|l|
+stewie|Breanna Stewart|wNY|30|93|1|p|B
+sabrina|Sabrina Ionescu|wNY|20|90|1|p|B
+jjones|Jonquel Jones|wNY|35|88|4|n|
+cloud|Natasha Cloud|wNY|9|81|3|l|
+clark|Caitlin Clark|wIND|22|91|0|p|B
+boston|Aliyah Boston|wIND|7|87|4|n|
+kmitchell|Kelsey Mitchell|wIND|0|86|4|p|
+reese|Angel Reese|wCHI|5|85|4|g|
+cardoso|Kamilla Cardoso|wCHI|10|80|3|p|
+paige|Paige Bueckers|wDAL|5|89|0|p|Y
+arike|Arike Ogunbowale|wDAL|24|85|4|p|
+plum|Kelsey Plum|wLA|10|85|1|p|Y
+hamby|Dearica Hamby|wLA|5|84|4|n|
+rickea|Rickea Jackson|wLA|2|81|4|p|
+athomas|Alyssa Thomas|wPHX|25|90|4|n|
+copper|Kahleah Copper|wPHX|2|85|4|g|
+sabally|Satou Sabally|wPHX|0|85|4|n|
+nneka|Nneka Ogwumike|wSEA|3|86|4|n|
+skylar|Skylar Diggins|wSEA|4|84|4|p|
+agray|Allisha Gray|wATL|15|86|4|l|
+rhyne|Rhyne Howard|wATL|10|85|4|g|
+griner|Brittney Griner|wATL|42|80|4|l|
+mabrey|Marina Mabrey|wCON|3|81|1|p|B
+thayes|Tiffany Hayes|wGSV|15|79|4|n|
+kmartin|Kate Martin|wGSV|20|76|1|p|B
+saustin|Shakira Austin|wWAS|0|80|4|l|`;
+const P_LEG=`mj|Michael Jordan|CHI|23|99|5|d||egg:last
+kareem|Kareem Abdul-Jabbar|LAL|33|98|4|d||s:1984 · THE SKYHOOK BREAKS THE SCORING RECORD
+lebron16|2016 LeBron James|CLE|23|98|4|z|bw|egg:block
+magic|Magic Johnson|LAL|32|97|4|s||egg:sky
+bird|Larry Bird|BOS|33|97|0|s|Yb|c:1987 EAST FINALS · BIRD STEALS THE INBOUND
+wilt|Wilt Chamberlain|PHI|13|97|5|s|w|d:1962 · 100 POINTS IN ONE NIGHT
+kobe|Kobe Bryant|LAL|24|97|4|d||egg:81
+shaq|Shaquille O'Neal|LAL|34|97|5|d|b|egg:lob
+steph16|2016 Stephen Curry|GSW|30|97|2|s||egg:bang
+duncan|Tim Duncan|SAS|21|96|5|z||c:2003 FINALS · A NEAR QUADRUPLE-DOUBLE TO CLINCH
+hakeem|Hakeem Olajuwon|HOU|34|96|5|s|b|s:1995 · THE DREAM SHAKE, BACK-TO-BACK TITLES
+russell|Bill Russell|BOS|6|96|5|d|b|c:1969 · RING NUMBER ELEVEN
+kd17|2017 Kevin Durant|GSW|35|96|4|s|b|egg:dagger
+kawhi19|2019 Kawhi Leonard|TOR|2|95|4|c|b|egg:bounce
+wade|Dwyane Wade|MIA|3|95|4|z|b|d:2006 FINALS · THE COMEBACK FROM DOWN 0-2
+dirk|Dirk Nowitzki|DAL|41|95|0|s|Yb|s:2011 FINALS · THE ONE-LEGGED FADEAWAY WINS A RING
+west|Jerry West|LAL|44|94|0|s|B|s:1970 FINALS · THE 60-FOOT BUZZER-BEATER
+oscar|Oscar Robertson|MIL|1|94|5|s||c:1962 · A TRIPLE-DOUBLE FOR A WHOLE SEASON
+kg|Kevin Garnett|BOS|5|94|4|d|b|c:2008 · ANYTHING IS POSSIBLE
+barkley|Charles Barkley|PHX|34|94|5|d||d:1993 · AN MVP SEASON IN PHOENIX
+drob|David Robinson|SAS|50|94|5|s||s:1994 · 71 POINTS ON THE LAST DAY OF THE SEASON
+harden19|2019 James Harden|HOU|13|94|4|s|b|s:2019 · 36 POINTS A NIGHT
+ai|Allen Iverson|PHI|3|93|4|c|w
+malone|Karl Malone|UTA|32|93|5|s|
+moses|Moses Malone|PHI|2|93|5|s|b
+drj|Julius Erving|PHI|6|93|4|a|b
+pippen|Scottie Pippen|CHI|33|93|4|s|
+isiah|Isiah Thomas|DET|11|93|4|s|
+baylor|Elgin Baylor|LAL|22|93|5|s|
+russ17|2017 Russell Westbrook|OKC|0|93|4|s|
+cp3|2008 Chris Paul|NOP|3|92|4|s|
+ewing|Patrick Ewing|NYK|33|92|5|s|
+tmac|Tracy McGrady|ORL|1|92|4|z|
+rose11|2011 Derrick Rose|CHI|1|92|4|z|
+nash|Steve Nash|PHX|13|92|0|s|B
+mikan|George Mikan|LAL|99|92|0|s|B
+gervin|George Gervin|SAS|44|91|4|a|
+mchale|Kevin McHale|BOS|32|91|0|s|B
+havlicek|John Havlicek|BOS|17|91|0|s|B
+kidd|Jason Kidd|NJN|5|91|3|z|
+pierce|Paul Pierce|BOS|34|91|3|z|b
+stockton|John Stockton|UTA|12|91|0|s|B
+drexler|Clyde Drexler|POR|22|91|4|s|
+payton|Gary Payton|SEA|20|91|4|z|
+dwight09|2009 Dwight Howard|ORL|12|91|5|s|
+nique|Dominique Wilkins|ATL|21|91|5|f|
+dame19|2019 Damian Lillard|POR|0|91|4|s|b
+kyrie16|2016 Kyrie Irving|CLE|2|91|3|s|b
+melo|Carmelo Anthony|NYK|7|90|3|c|bw
+cousy|Bob Cousy|BOS|14|90|0|s|B
+pistol|Pete Maravich|NOJ|7|90|0|g|B
+klay16|2016 Klay Thompson|GSW|11|90|3|s|
+vince|Vince Carter|TOR|15|89|4|s|
+ray|Ray Allen|MIA|34|89|4|z|
+reggie|Reggie Miller|IND|31|89|4|d|
+penny|Penny Hardaway|ORL|1|89|4|s|
+ghill|Grant Hill|DET|33|89|4|s|
+worthy|James Worthy|LAL|42|89|4|s|
+mourning|Alonzo Mourning|MIA|33|89|5|f|b
+yao|Yao Ming|HOU|11|88|1|s|
+pau|Pau Gasol|LAL|16|88|0|s|bB
+tparker|Tony Parker|SAS|9|88|1|s|
+billups|Chauncey Billups|DET|1|88|4|d|b
+kemp|Shawn Kemp|SEA|40|88|4|s|
+manu|Manu Ginóbili|SAS|20|87|0|s|B
+rodman|Dennis Rodman|CHI|91|87|4|s|V
+bosh|Chris Bosh|MIA|1|87|4|s|
+mutombo|Dikembe Mutombo|DEN|55|87|5|d|
+walton|Bill Walton|POR|32|87|0|a|Rb
+mullin|Chris Mullin|GSW|17|87|0|f|B
+parish|Robert Parish|BOS|0|87|5|s|b
+dj|Dennis Johnson|BOS|3|86|4|a|b
+bwallace|Ben Wallace|DET|3|86|5|a|w
+taurasi|Diana Taurasi|wPHX|3|95|1|p|B|s:2017 · THE WNBA'S ALL-TIME LEADING SCORER
+leslie|Lisa Leslie|wLA|9|95|4|g||d:2002 · THE FIRST DUNK IN WNBA HISTORY
+cooper|Cynthia Cooper|wHOU|14|94|4|s||c:1997 · THE FIRST WNBA MVP
+swoopes|Sheryl Swoopes|wHOU|22|94|4|s||c:1997-2000 · FOUR STRAIGHT TITLES
+moore|Maya Moore|wMIN|23|94|3|p||c:2017 · A FOURTH TITLE IN SEVEN YEARS
+sbird|Sue Bird|wSEA|10|93|1|p|B
+catchings|Tamika Catchings|wIND|24|93|4|p|
+cparker|Candace Parker|wLA|3|93|1|p|B
+ljackson|Lauren Jackson|wSEA|15|93|0|p|Y
+fowles|Sylvia Fowles|wMIN|34|92|5|n|
+tthompson|Tina Thompson|wHOU|7|91|4|l|
+augustus|Seimone Augustus|wMIN|33|90|4|n|`;
+const HAIRC={s:"short",z:"buzz",a:"afro",l:"locs",d:"bald",f:"flattop",c:"cornrows",t:"twists",n:"bun",p:"pony",g:"long"},HCOL={Y:"#e8c45a",B:"#6b3e1f",R:"#b5522a",G:"#cfcfcf",V:"#3ccb7f"};
+const ovrR=o=>o>=94?3:o>=88?2:o>=82?1:0;
+for(const[t,[n,j,tr]]of Object.entries(TEAMS))JERSEYS.push({id:"tm-"+t,sig:1,name:n,price:0,jersey:j,trim:tr,shorts:j});
+[[P_NBA,0],[P_WNBA,0],[P_LEG,1]].forEach(([src,leg])=>src.split("\n").forEach(l=>{const[slug,name,tm,num,ovr,sk,h,fl="",mom=""]=l.split("|"),o=+ovr;
+  const look={skin:LK_SKIN[+sk],hair:HAIRC[h],hc:"#120c08",band:fl.includes("w")?"#ffffff":fl.includes("k")?"#111111":null,beard:fl.includes("b")};
+  for(const c in HCOL)if(fl.includes(c))look.hc=HCOL[c];
+  PACK_ITEMS.push({id:"look:"+slug,kind:"look",name,tm,num:+num,ovr:o,r:ovrR(o),jid:"tm-"+tm,look,wnba:tm[0]==="w",leg:!!leg,
+    egg:mom.startsWith("egg:")?mom.slice(4):null,mom:mom&&!mom.startsWith("egg:")?{pose:mom[0],cap:mom.slice(2)}:null})}));
+const tmCode=t=>t.replace(/^w/,"");
+
 function itemLook(it){const l={...ME};if(it.kind==="hair")l.hair=it.v;else if(it.kind==="dye"){l.hc=it.v;if(["bald","buzz"].includes(l.hair))l.hair="afro"}else if(it.kind==="shoe")l.shoe=it.v;else{const j=JERSEYS.find(x=>x.id===it.jid);delete l.pat;delete l.alt;
   Object.assign(l,it.look,{band:it.look.band||null,num:it.num,jersey:j.jersey,trim:j.trim,shorts:j.shorts},j.pat?{pat:j.pat,alt:j.alt}:{})}return l}
 function packWear(it){if(it.kind==="hair")LK.look.hair=it.v;else if(it.kind==="dye")LK.look.hc=it.v;else if(it.kind==="shoe")LK.look.shoe=it.v;
@@ -1498,18 +1811,21 @@ function packWear(it){if(it.kind==="hair")LK.look.hair=it.v;else if(it.kind==="d
 const PACKSVG=`<svg viewBox="0 0 30 40" width="150" height="200" shape-rendering="crispEdges">${R(1,0,28,40,"#000")+R(2,1,26,38,"#8f74ff")+R(2,1,26,4,"#b6a4ff")+R(2,35,26,4,"#5b3fbf")+R(4,8,22,22,"#5b3fbf")+R(5,9,20,20,"#ffd23f")+R(7,11,16,16,"#e8702a")+R(14,11,2,16,"#3a1c0c")+R(7,18,16,2,"#3a1c0c")+R(9,12,3,3,"#ffa15a")+R(2,1,1,38,"#c9bcff")+R(5,32,20,1,"#ffd23f")}</svg>`;
 let packBusy=false;
 const PACKS={style:{name:"STYLE PACK",cost:100,back:40,odds:[.55,.28,.13,.04],kinds:["hair","dye","shoe"],art:()=>PACKSVG},
-  baller:{name:"BALLER PACK",cost:250,back:100,odds:[0,.6,.3,.1],kinds:["look"],art:()=>PACKSVG2}};
+  baller:{name:"BALLER PACK",cost:250,back:0,dupTxt:"DOUBLE · FREE STYLE PACK NEXT",odds:[.45,.32,.17,.06],kinds:["look"],art:()=>PACKSVG2}};
 const PACKSVG2=`<svg viewBox="0 0 30 40" width="150" height="200" shape-rendering="crispEdges">${R(1,0,28,40,"#000")+R(2,1,26,38,"#1b1d22")+R(2,1,26,4,"#ffd23f")+R(2,35,26,4,"#ffd23f")+R(4,8,22,22,"#ffd23f")+R(5,9,20,20,"#1b1d22")+R(11,11,8,4,"#e8702a")+R(10,15,10,8,"#e8702a")+R(12,23,2,4,"#e8702a")+R(16,23,2,4,"#e8702a")+R(13,16,4,4,"#ffd23f")+R(2,1,1,38,"#ffe58a")+R(5,32,20,1,"#e8702a")}</svg>`;
 function packUI(){if(packBusy)return;const P=PACKS;
   $("#packBuy2").innerHTML=`OPEN BALLER PACK · ${COIN} ${P.baller.cost}`;$("#packBuy2").setAttribute("aria-label",`Open a baller pack for ${P.baller.cost} coins`);
   $("#packBuy").innerHTML=`OPEN STYLE PACK · ${COIN} ${P.style.cost}`;$("#packBuy").setAttribute("aria-label",`Open a style pack for ${P.style.cost} coins`);
   if(!$("#packArt").innerHTML)$("#packArt").innerHTML=PACKSVG2;
   const got=k=>PACK_ITEMS.filter(x=>P[k].kinds.includes(x.kind)),own=k=>got(k).filter(x=>LK.unlocked.includes(x.id)).length;
-  $("#packOdds").innerHTML=`Players ${own("baller")}/${got("baller").length} · rare 60% · epic 30% · legendary 10%<br>Style ${own("style")}/${got("style").length} · common 55% · rare 28% · epic 13% · legendary 4%`}
-function packRoll(k){const P=PACKS[k];let x=Math.random(),r=0;for(;r<3&&x>P.odds[r];r++)x-=P.odds[r];const pool=PACK_ITEMS.filter(i=>i.r===r&&P.kinds.includes(i.kind));return pool[Math.floor(Math.random()*pool.length)]}
+  const bst=isBoost()?`<b style="color:var(--gold)">JJ37243 BOOST</b> · epic 50% · legendary 50%`:"";
+  $("#packOdds").innerHTML=`Players ${own("baller")}/${got("baller").length} · ${bst||"common 45% · rare 32% · epic 17% · legendary 6%"}<br>Style ${own("style")}/${got("style").length} · ${bst||"common 55% · rare 28% · epic 13% · legendary 4%"}`}
+function packRoll(k){const P=PACKS[k],od=isBoost()?[0,0,.5,.5]:P.odds;let x=Math.random(),r=0;for(;r<3&&x>od[r];r++)x-=od[r];const pool=PACK_ITEMS.filter(i=>i.r===r&&P.kinds.includes(i.kind));return pool[Math.floor(Math.random()*pool.length)]}
 async function packOpen(k,free){if(packBusy)return;const P=PACKS[k],m=$("#lkMsg");if(!free&&LK.coins<P.cost){m.textContent=`Need ${P.cost-LK.coins} more coins for a ${P.name.toLowerCase()}. Play a Daily Dunk or a Knockout game.`;return}
   packBusy=true;if(!free)LK.coins-=P.cost;const it=packRoll(k),dup=LK.unlocked.includes(it.id);if(dup)LK.coins+=P.back;else{LK.unlocked=[...LK.unlocked,it.id];if(it.jid&&!LK.owned.includes(it.jid))LK.owned=[...LK.owned,it.jid]}
-  lkSave();lkCoins();await packShow(it,dup,P);packBusy=false;lkDraw();m.textContent=`${RARITY[it.r].n}: ${it.name}${dup?` (double, ${P.back} coins back)`:" unlocked"}.`;if(!free)$(k==="baller"?"#packBuy2":"#packBuy").focus();return{it,dup}}
+  lkSave();lkCoins();await packShow(it,dup,P);packBusy=false;lkDraw();m.textContent=`${RARITY[it.r].n}: ${it.name}${dup?(P.back?` (double, ${P.back} coins back)`:" (double)"):" unlocked"}.`;
+  let bonus=null;if(dup&&k==="baller"){bonus=await packOpen("style",true);if(bonus)m.textContent=`${it.name} was a double, so you got a free Style Pack: ${bonus.it.name}${bonus.dup?` (double, ${PACKS.style.back} coins back)`:" unlocked"}.`}
+  if(!free)$(k==="baller"?"#packBuy2":"#packBuy").focus();return{it,dup,bonus}}
 let PF={skip:false};
 const pw=ms=>new Promise(r=>{if(PF.skip||reduce)return r();const t=setTimeout(r,ms);PF.wake=()=>{clearTimeout(t);r()}});
 function pfAnim(el,kf,ms,ease="linear"){if(PF.skip||reduce)ms=1;return el.animate(kf,{duration:ms,easing:ease,fill:"forwards"}).finished.catch(()=>{})}
@@ -1520,38 +1836,79 @@ async function packShow(it,dup,P=PACKS.style){
   ov.style.setProperty("--rc",rr.c);ov.className="";st.innerHTML="";ov.hidden=false;$("#pfxSkip").hidden=false;$("#pfxSkip").focus();
   const add=(cls,html="")=>{const d=document.createElement("div");d.className=cls;d.innerHTML=html;st.appendChild(d);return d};
   // 1. the pack drops in and shakes; rare+ glows in its color
-  const pk=add("pfx-pack",P.art());await pfAnim(pk,[{transform:"translateY(60vh)"},{transform:"none"}],380,"steps(6)");
-  if(it.r>=1)pk.classList.add("glow");pk.classList.add("shake");await pw(650);
+  const pk=add("pfx-pack",P.art());sfx.drop();await pfAnim(pk,[{transform:"translateY(60vh)"},{transform:"none"}],380,"steps(6)");
+  if(it.r>=1)pk.classList.add("glow");pk.classList.add("shake");sfx.rumble(.6);await pw(650);
   // 2. it tears open
-  add("pfx-flash");pfSparks(it.r?rr.c:"#f2f0ea",it.r>=1?26:10);await pfAnim(pk,[{transform:"none",opacity:1},{transform:"scale(1.5)",opacity:0}],260,"steps(3)");pk.remove();
+  add("pfx-flash");sfx.tear();pfSparks(it.r?rr.c:"#f2f0ea",it.r>=1?26:10);await pfAnim(pk,[{transform:"none",opacity:1},{transform:"scale(1.5)",opacity:0}],260,"steps(3)");pk.remove();
   if(it.r>=1){ // entrance for rare and better
-    ov.classList.add("dark");await pw(250);ov.classList.add("beams");await pw(it.r>=2?700:450);
-    const bd=add("pfx-badge",rr.n);pfAnim(bd,[{transform:"scale(3)",opacity:0},{transform:"scale(1)",opacity:1}],320,"steps(4)");if(it.r>=3&&!reduce)ov.animate([{transform:"translate(-6px,3px)"},{transform:"none"}],{duration:200,easing:"steps(3)"});
+    ov.classList.add("dark");await pw(250);ov.classList.add("beams");sfx.riser(it.r);await pw(it.r>=2?700:450);
+    const bd=add("pfx-badge",rr.n);sfx.badge(it.r);pfAnim(bd,[{transform:"scale(3)",opacity:0},{transform:"scale(1)",opacity:1}],320,"steps(4)");if(it.r>=3&&!reduce)ov.animate([{transform:"translate(-6px,3px)"},{transform:"none"}],{duration:200,easing:"steps(3)"});
     await pw(big?850:650);
     const cl=add("pfx-clue",KINDNAME[it.kind]);await pw(big?650:450);
     if(it.kind==="look"){const j=JERSEYS.find(x=>x.id===it.jid);cl.innerHTML=`${KINDNAME[it.kind]}<br><span style="font-size:42px;color:${rr.c}">#${it.num}</span>`;await pw(750);
       cl.insertAdjacentHTML("beforeend",`<br><span class="pfx-sw" style="background:${j.jersey};border-color:${j.trim}"></span>`);await pw(700)}
     bd.remove();cl.remove();
-    if(big){ // walkout: a silhouette walks out of the tunnel, then lights up
+    if(big&&it.kind==="look"&&it.r>=3&&!PF.skip&&!reduce)await pfMoment(it,add); // legendary: zoom into their historic moment
+    else if(big){ // walkout: a silhouette walks out of the tunnel, then lights up
       const tn=add("pfx-tunnel"),wk=add("pfx-walker");const look=itemLook(it);let k=0;
-      const iv=setInterval(()=>wk.innerHTML=svgP({...look,pose:k++%2?"run1":"run2",face:"neutral"},140,280),130);wk.innerHTML=svgP({...look,pose:"run1"},140,280);
+      const iv=setInterval(()=>{wk.innerHTML=svgP({...look,pose:k++%2?"run1":"run2",face:"neutral"},140,280);if(!PF.skip)sfx.step()},130);wk.innerHTML=svgP({...look,pose:"run1"},140,280);
       await pfAnim(wk,[{transform:"translateX(-50%) scale(.22)",filter:"brightness(0)"},{transform:"translateX(-50%) scale(1.05)",filter:"brightness(0)"}],1300,"ease-in");clearInterval(iv);
-      wk.innerHTML=svgP({...look,pose:"cheer",face:"happy"},140,280);add("pfx-flash");pfSparks(rr.c,it.r>=3?40:24);
+      wk.innerHTML=svgP({...look,pose:"cheer",face:"happy"},140,280);add("pfx-flash");sfx.boom();sfx.crowd(1.6,.12);pfSparks(rr.c,it.r>=3?40:24);
       await pfAnim(wk,[{transform:"translateX(-50%) scale(1.05)",filter:"brightness(0)"},{transform:"translateX(-50%) scale(1.05)",filter:"brightness(1)"}],260,"steps(3)");await pw(700);
       await pfAnim(wk,[{opacity:1},{opacity:0}],200,"steps(2)");tn.remove();wk.remove()}
   }
   // 3. the card
   $("#pfxSkip").hidden=true;
-  const card=add("pfx-card",`<span class="pfx-r" style="color:${rr.c}">${rr.n} · ${KINDNAME[it.kind]}</span>${svgP({...itemLook(it),pose:"cheer",face:"happy"},96,192)}<b style="color:${rr.c}">${esc(it.name)}</b>
-    <span style="color:${dup?"var(--muted)":"var(--cyan)"}">${dup?`DOUBLE · +${P.back} COINS BACK`:"NEW UNLOCK!"}</span>
+  const card=add("pfx-card",`<span class="pfx-r" style="color:${rr.c}">${rr.n} · ${KINDNAME[it.kind]}</span>${svgP({...itemLook(it),pose:"cheer",face:"happy"},96,192)}<b style="color:${rr.c}">${esc(it.name)}</b>${it.ovr?`<span class="pfx-ovr"><i style="background:${rr.c}">${it.ovr}</i> OVR · ${esc(TEAMS[it.tm][0].toUpperCase())}${it.leg?" · LEGEND":""}</span>`:""}
+    <span style="color:${dup?"var(--muted)":"var(--cyan)"}">${dup?(P.dupTxt||`DOUBLE · +${P.back} COINS BACK`):"NEW UNLOCK!"}</span>
     <div class="prow2"><button class="btn cyan" id="pfxWear" type="button" style="width:auto;padding:12px 16px">WEAR IT</button><button class="btn dark" id="pfxDone" type="button" style="width:auto;padding:12px 16px">CONTINUE</button></div>`);
   card.style.borderColor=rr.c;PF.skip=false;
   const done=new Promise(r=>{$("#pfxWear").onclick=()=>{packWear(it);$("#pfxWear").textContent="WEARING ✓";$("#pfxDone").focus()};$("#pfxDone").onclick=r;ov.onkeydown=e=>{if(e.key==="Escape")r();
     if(e.key==="Tab"){const f=[$("#pfxWear"),$("#pfxDone")],x=f.indexOf(document.activeElement);e.preventDefault();f[(x+1)%2].focus()}}});
-  $("#pfxWear").focus();await pfAnim(card,[{transform:"scale(.2) rotateY(90deg)"},{transform:"none"}],380,"steps(5)");if(it.r>=3&&!reduce){pfSparks("#ffd23f",50);confetti(80)}
+  $("#pfxWear").focus();await pfAnim(card,[{transform:"scale(.2) rotateY(90deg)"},{transform:"none"}],380,"steps(5)");if(it.r>=3)sfx.fanfare();else if(it.r>=1)sfx.badge(it.r);else sfx.coin();if(it.r>=3&&!reduce){pfSparks("#ffd23f",50);confetti(80)}
   await done;ov.hidden=true;st.innerHTML="";if(from&&from.focus)from.focus({preventScroll:true})}
 $("#pfxSkip").onclick=()=>{PF.skip=true;PF.wake&&PF.wake()};
-$("#packBuy").onclick=()=>packOpen("style");$("#packBuy2").onclick=()=>packOpen("baller");
+// legendary pulls: the camera zooms into the player's historic moment (their easter egg if they have one), then the lights come up
+const MHOOP=`<svg viewBox="0 0 24 24" shape-rendering="crispEdges">${R(2,0,20,12,"#000")+R(3,1,18,10,"#f2f0ea")+R(8,4,8,6,"#000")+R(9,5,6,4,"#f2f0ea")+R(5,12,14,2,"#000")+R(6,12,12,1,"#e8702a")+R(7,14,1,6,"#fff")+R(10,14,1,7,"#fff")+R(13,14,1,7,"#fff")+R(16,14,1,6,"#fff")+R(7,16,10,1,"#fff")+R(8,19,8,1,"#fff")}</svg>`;
+async function pfMoment(it,add){
+  if(it.egg){const e=EGGS.find(x=>x.id===it.egg);if(e){sfx.whoosh();await eggPlay(e,false,{moment:true});add("pfx-flash");sfx.boom();await pw(300);return}}
+  const m=it.mom||{pose:"s",cap:"A LEGENDARY CAREER"},yr=parseInt(m.cap)||2000,look=itemLook(it);
+  const tag=add("pfx-mtag","★ LEGENDARY MOMENT ★");
+  const box=add("pfx-mom"+(yr<2000?" old":""),`<div class="pm-bg"></div><div class="pm-hoop">${MHOOP}</div><div class="pm-p"></div><div class="pm-b">${BALL}</div>`);
+  const cap=add("pfx-mcap",""),pl=box.querySelector(".pm-p"),bl=box.querySelector(".pm-b"),hp=box.querySelector(".pm-hoop");
+  const pose=p=>pl.innerHTML=svgP({...look,pose:p,face:"neutral"},70,140);pose(m.pose==="c"?"idle":"crouch");
+  sfx.whoosh();await pfAnim(box,[{transform:"scale(.05)",opacity:0},{transform:"scale(1)",opacity:1}],900,"steps(9)");
+  for(let i=1;i<=m.cap.length;i++){cap.textContent=m.cap.slice(0,i);if(i%3===0&&!PF.skip)sfx.tick();await pw(26)}
+  box.animate([{transform:"scale(1)"},{transform:"scale(1.1)"}],{duration:PF.skip?1:3400,fill:"forwards"});
+  const rim=[hp.offsetLeft+hp.offsetWidth*.5,hp.offsetTop+hp.offsetHeight*.52],px=pl.offsetLeft,py=pl.offsetTop;
+  const arc=(a,b,h,n=14)=>Array.from({length:n+1},(_,i)=>{const t=i/n;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-h*4*t*(1-t)]});
+  const ball=(pts,ms,e="linear")=>pfAnim(bl,pts.map(([x,y])=>({transform:`translate(${x-12}px,${y-12}px)`,opacity:1})),ms,e);
+  const net=()=>hp.animate([{transform:"scaleY(1)"},{transform:"scaleY(1.12)"},{transform:"scaleY(1)"}],{duration:300,easing:"steps(3)"});
+  if(m.pose==="s"){await pw(350);pose("shoot");await ball(arc([px+60,py+4],rim,90),900);sfx.swish();net();await ball([rim,[rim[0],py+128]],320);sfx.bounce()}
+  else if(m.pose==="d"){const tx=rim[0]-px-48;let k=0;const iv=setInterval(()=>{pose(k++%2?"run1":"run2");if(!PF.skip)sfx.step()},120);
+    await pfAnim(pl,[{transform:"none"},{transform:`translateX(${tx*.7}px)`}],620);clearInterval(iv);pose("dunk");
+    await pfAnim(pl,[{transform:`translateX(${tx*.7}px)`},{transform:`translate(${tx}px,${rim[1]-py-12}px)`}],300,"ease-out");
+    await ball([[rim[0],rim[1]-14],[rim[0],rim[1]+34]],180);sfx.boom();net();pose("hang");ball([[rim[0],rim[1]+34],[rim[0]+8,py+128]],300)}
+  else{pose("cheer");pfSparks("#ffd23f",30)}
+  sfx.crowd(2.2,.16);
+  for(let i=0;i<12&&!PF.skip;i++){const fl=document.createElement("i");fl.className="pm-fl";fl.style.left=(4+Math.random()*90)+"%";fl.style.top=(4+Math.random()*48)+"%";box.appendChild(fl);
+    fl.animate([{opacity:0},{opacity:1},{opacity:0}],{duration:240,delay:i*110,easing:"steps(3)"}).finished.then(()=>fl.remove());setTimeout(()=>{if(!PF.skip)sfx.flash()},i*110)}
+  await pw(1500);
+  add("pfx-flash");sfx.boom();pl.classList.add("lit");cap.innerHTML=`<b>${esc(it.name)}</b>${esc(m.cap)}`;await pw(1500);
+  await Promise.all([box,tag,cap].map(x=>pfAnim(x,[{opacity:1},{opacity:0}],220,"steps(2)")));[box,tag,cap].forEach(x=>x.remove())}
+$("#packBuy").onclick=()=>packOpen("style");
+let plrF="all";
+function plrUI(){const all=PACK_ITEMS.filter(x=>x.kind==="look"),own=all.filter(x=>LK.unlocked.includes(x.id)),q=$("#plrQ").value.trim().toLowerCase();
+  $("#plrCount").innerHTML=`Collected <b style="color:var(--gold)">${own.length}/${all.length}</b> players<br>`+RARITY.map((R,i)=>`<span style="color:${R.c}">${R.n} ${own.filter(x=>x.r===i).length}/${all.filter(x=>x.r===i).length}</span>`).join(" · ");
+  $("#plrFilt").innerHTML=[["all","ALL"],["nba","NBA"],["wnba","WNBA"],["leg","LEGENDS"]].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${plrF===k}">${n}</button>`).join("");
+  $("#plrFilt").querySelectorAll("button").forEach(b=>b.onclick=()=>{plrF=b.dataset.f;plrUI();$(`#plrFilt [data-f="${plrF}"]`).focus()});
+  const list=own.filter(x=>plrF==="all"||(plrF==="nba"&&!x.wnba&&!x.leg)||(plrF==="wnba"&&x.wnba)||(plrF==="leg"&&x.leg))
+    .filter(x=>!q||(x.name+" "+tmCode(x.tm)+" "+TEAMS[x.tm][0]).toLowerCase().includes(q)).sort((a,b)=>b.ovr-a.ovr||a.name.localeCompare(b.name));
+  const on=x=>LK.jersey===x.jid&&LK.num===x.num&&LK.look.hair===x.look.hair&&LK.look.skin===x.look.skin;
+  $("#plrList").innerHTML=list.length?list.map(x=>`<button type="button" data-id="${x.id}" class="${on(x)?"eq":""}" style="border-color:${RARITY[x.r].c}" aria-label="${esc(x.name)}, ${x.ovr} overall, ${RARITY[x.r].n.toLowerCase()}${on(x)?", wearing":", tap to wear"}">${svgP({...itemLook(x),pose:"idle"},42,84)}<span>${esc(x.name)}</span><span style="color:${RARITY[x.r].c}">${x.ovr} OVR · ${tmCode(x.tm)}</span>${on(x)?`<span style="color:var(--gold)">WEARING</span>`:""}</button>`).join("")
+    :`<p class="small" style="grid-column:1/-1;margin:0">${own.length?"No players match.":"No players yet. Open a Baller Pack to pull your first one."}</p>`;
+  $("#plrList").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=PACK_ITEMS.find(i=>i.id===b.dataset.id);packWear(x);$("#lkMsg").textContent=`Wearing the ${x.name} look.`;$(`#plrList [data-id="${x.id}"]`)?.focus()})}
+$("#plrQ").oninput=plrUI;$("#packBuy2").onclick=()=>packOpen("baller");
 // ---------- easter eggs: famous buzzer-beaters and plays, pixel re-enactments
 const EGGS=[
  {id:"last",who:"Michael Jordan",name:"THE LAST SHOT",year:1998,cap:"1998 FINALS · GAME 6 · BULLS DOWN ONE",sb:[["CHI",85],["UTA",86]],mk:[[0,87]],run:eLast},
@@ -1605,7 +1962,7 @@ let EB={per:"",t:null,teams:[],hit:-1};
 function ebDraw(){const t=EB.t;$("#eggClock").innerHTML=EB.per||t!==null?`<div class="egc${t!==null&&t<=0?" zero":""}">${EB.per?`<span>${EB.per}</span>`:""}${t!==null?`<b>${gcFmt(t)}</b>`:""}</div>`:"";
   $("#eggScore").innerHTML=EB.teams.length?`<div class="egc">${EB.teams.map(([n,v],i)=>`<em class="${i===EB.hit?"hit":""}">${n}<i>${v}</i></em>`).join("")}</div>`:""}
 function eScore(i,v){EB.teams[i][1]=v;EB.hit=i;ebDraw();setTimeout(()=>{if(EB.hit===i){EB.hit=-1;ebDraw()}},1200)}
-const eMade=()=>{const f=EG.onMake;EG.onMake=null;f&&f()};
+const eMade=()=>{sfx.swish();sfx.crowd(1.6,.12);const f=EG.onMake;EG.onMake=null;f&&f()};
 let eClockT=0;function eClock(per,from,to=0,spd=1){clearInterval(eClockT);EB.per=per;const t0=performance.now(),draw=v=>{EB.t=v;ebDraw()};draw(from);
   eClockT=setInterval(()=>{const v=Math.max(to,from-(performance.now()-t0)/1000*spd);draw(v);if(v<=to)clearInterval(eClockT)},50)}
 const eCap=t=>$("#eggCap").textContent=t;
@@ -1709,16 +2066,16 @@ async function eKobe(){const K=eActor(L_("#fdb927","#552583",8,"#8d5524","short"
   await Promise.all([K.to(400,300,600),D.to(470,300,600)]);K.pose("idle");await ew(350);K.pose("shoot");
   EG.onMake=()=>add(1);await eShot(world(K.el,60,3),110,760);
   K.pose("cheer","happy");eCap("81 points. Only Wilt has scored more in one game.");await ew(500);eBanner("81",340);await ew(1700)}
-async function eggPlay(e,isNew){if(!e)return;const box=$("#egg");EG.abort=true;await new Promise(r=>setTimeout(r,0));
+async function eggPlay(e,isNew,opt={}){if(!e)return;const box=$("#egg");EG.abort=true;await new Promise(r=>setTimeout(r,0));
   EG={tok:EG.tok+1,abort:false,onMake:e.mk?()=>e.mk.forEach(([i,v])=>eScore(i,v)):null};const tok=EG.tok;eHold=null;clearInterval(eClockT);
   EB={per:"",t:null,teams:(e.sb||[]).map(x=>[...x]),hit:-1};
   EGSTAGE().querySelectorAll(".eact,.eggban").forEach(x=>x.remove());$("#eggBall").innerHTML=BALL;$("#eggBall").style.transform="translate(-50px,-50px)";
   $("#eggHoop").innerHTML=HOOP().replace('id="net"','id="eNet"').replace('id="rim"','id="eRim"').replace('id="lights"','');eggBgDraw();
-  $("#eggK").textContent=isNew?"EASTER EGG UNLOCKED · "+e.name:"EASTER EGG · "+e.name;eCap(e.cap);ebDraw();
-  const from=document.activeElement;box.hidden=false;eggFit();const btn=$("#eggBtn");btn.textContent="SKIP ▶";btn.focus();
+  $("#eggK").textContent=opt.moment?"★ LEGENDARY MOMENT ★":isNew?"EASTER EGG UNLOCKED · "+e.name:"EASTER EGG · "+e.name;box.classList.toggle("moment",!!opt.moment);eCap(e.cap);ebDraw();
+  const from=document.activeElement;box.hidden=false;eggFit();if(opt.moment&&!reduce)$("#eggBox").animate([{transform:"scale(.05)",opacity:0},{transform:"scale(1)",opacity:1}],{duration:900,easing:"steps(9)"});const btn=$("#eggBtn");btn.textContent="SKIP ▶";btn.focus();
   const ended=new Promise(r=>eggDone=r);
   btn.onclick=()=>{EG.abort=true;eggDone()};box.onkeydown=ev=>{if(ev.key==="Escape"){EG.abort=true;eggDone()}if(ev.key==="Tab"){ev.preventDefault();btn.focus()}};
-  e.run().then(()=>{if(tok===EG.tok&&!box.hidden){btn.textContent=isNew?"NICE! CONTINUE ▶":"CONTINUE ▶";btn.focus()}},()=>{});
+  e.run().then(()=>{if(tok===EG.tok&&!box.hidden){btn.textContent=opt.moment?"REVEAL ▶":isNew?"NICE! CONTINUE ▶":"CONTINUE ▶";btn.focus();if(opt.moment)setTimeout(()=>{if(tok===EG.tok&&!box.hidden)eggDone()},1400)}},()=>{});
   await ended;EG.abort=true;clearInterval(eClockT);box.hidden=true;eHold=null;if(from&&from.focus)from.focus({preventScroll:true})}
 async function eggMaybe(name){const e=EGGS.find(x=>x.who===name&&!LK.eggs.includes(x.id));if(!e)return;
   LK.eggs=[...LK.eggs,e.id];lkEarn(50);lkSave();await eggPlay(e,true)}
@@ -1777,21 +2134,22 @@ async function spinGo(){if(spinning||!spinReady())return;spinning=true;const go=
   let x=Math.random()*SPIN.reduce((a,s)=>a+s.w,0),i=0;for(;i<SPIN.length-1&&x>=SPIN[i].w;i++)x-=SPIN[i].w;const s=SPIN[i],a=360/SPIN.length;
   if(!s.again)LK.spin=dayNo;lkSave();
   const base=spinRot%360,target=spinRot-base+360*6+(360-i*a)%360+(Math.random()-.5)*a*.7;
-  $("#spinBox").classList.add("lit");
+  $("#spinBox").classList.add("lit");const wEl=$("#spinWheel");let lastSeg=null,raf=0;
+  const tickL=()=>{const mx=getComputedStyle(wEl).transform;if(mx&&mx!=="none"){const[a,b]=mx.slice(7).split(",").map(parseFloat),sg=Math.floor(((Math.atan2(b,a)*180/Math.PI+382.5)%360)/45);if(lastSeg!==null&&sg!==lastSeg)sfx.tick();lastSeg=sg}raf=requestAnimationFrame(tickL)};raf=requestAnimationFrame(tickL);
   await $("#spinWheel").animate([{transform:`rotate(${spinRot}deg)`},{transform:`rotate(${target}deg)`}],{duration:reduce?1:4600,easing:"cubic-bezier(.1,.65,.12,1)",fill:"forwards"}).finished.catch(()=>{});
-  spinRot=target;$("#spinWheel").style.transform=`rotate(${spinRot}deg)`;$("#spinBox").classList.remove("lit");
+  cancelAnimationFrame(raf);spinRot=target;$("#spinWheel").style.transform=`rotate(${spinRot}deg)`;$("#spinBox").classList.remove("lit");
   const msg=$("#spinMsg");
-  if(s.c){lkEarn(s.c);confetti(s.c>=100?160:60);msg.innerHTML=`<b>+${s.c} COINS</b>${s.c>=250?"JACKPOT. Go treat yourself to a Baller Pack.":"Added to your locker."}`}
-  else if(s.again){msg.innerHTML=`<b>SPIN AGAIN</b>The wheel says run it back.`}
+  if(s.c){lkEarn(s.c);s.c>=250?sfx.fanfare():sfx.coin();confetti(s.c>=100?160:60);msg.innerHTML=`<b>+${s.c} COINS</b>${s.c>=250?"JACKPOT. Go treat yourself to a Baller Pack.":"Added to your locker."}`}
+  else if(s.again){sfx.badge(1);msg.innerHTML=`<b>SPIN AGAIN</b>The wheel says run it back.`}
   else{msg.innerHTML=`<b>FREE ${PACKS[s.p].name}</b>Opening it now...`;await new Promise(r=>setTimeout(r,reduce?1:900));
-    const res=await packOpen(s.p,true);if(res)msg.innerHTML=`<b>FREE ${PACKS[s.p].name}</b>${res.it.name}${res.dup?` (double, ${PACKS[s.p].back} coins back)`:" unlocked. Wear it in the Locker Room."}`}
+    const res=await packOpen(s.p,true);if(res)msg.innerHTML=`<b>FREE ${PACKS[s.p].name}</b>${res.it.name}${res.dup?(s.p==="baller"?`, a double, so you also got a free Style Pack (${res.bonus?res.bonus.it.name:"opened"})`:` (double, ${PACKS[s.p].back} coins back)`):" unlocked. Wear it in the Locker Room."}`}
   spinning=false;$("#spinClose").disabled=false;spinUI();(spinReady()?go:$("#spinClose")).focus()}
 $("#spinBtn").onclick=spinOpen;$("#spinGo").onclick=spinGo;$("#spinClose").onclick=spinClose;
 $("#spin").addEventListener("keydown",e=>{if(e.key==="Escape")spinClose()});
 adminUp();spinUI();setInterval(spinUI,30000);$("#lkClose").onclick=lkClose;
 $("#locker").addEventListener("keydown",e=>{if(e.key==="Escape")lkClose()});
 addEventListener("resize",()=>{if(!$("#locker").hidden){lkSprite();lkBg()}});
-$("#lkName").oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9 .'-]/g,"").slice(0,10);e.target.value=v;LK.name=v.trim()||"YOU";if(adminUp())$("#lkMsg").textContent="ADMIN MODE: 9999 coins, every easter egg and unlimited daily spins.";lkSave();$("#lkNm").textContent=LK.name+" · #"+LK.num};
+$("#lkName").oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9 .'-]/g,"").slice(0,10);e.target.value=v;LK.name=v.trim()||"YOU";if(adminUp())$("#lkMsg").textContent="ADMIN MODE: 9999 coins, every easter egg and unlimited daily spins."+(isBoost()?" Packs are epic or better.":"");packUI();lkSave();$("#lkNm").textContent=LK.name+" · #"+LK.num};
 $("#lkNum").oninput=e=>{const n=parseInt(e.target.value,10);if(!isNaN(n)&&n>=0&&n<=99)lkSetNum(n)};
 $("#lkMinus").onclick=()=>lkSetNum(LK.num-1);$("#lkPlus").onclick=()=>lkSetNum(LK.num+1);
 lkCoins();
