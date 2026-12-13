@@ -141,7 +141,7 @@ input::placeholder{color:#6b7591}
 #lkBg{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
 #locker>header,#locker>.lkwrap{position:relative;z-index:1}
 .lkcoins{display:inline-flex;align-items:center;gap:6px}
-.lkwrap{display:grid;grid-template-columns:1fr minmax(380px,460px);gap:24px;padding:18px 24px 32px;min-height:calc(100vh - 76px)}
+.lkwrap{display:grid;grid-template-columns:150px 1fr minmax(380px,440px);gap:24px;padding:18px 24px 32px;min-height:calc(100vh - 76px)}
 .lkstage{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh}
 #lkSp{animation:lkbreath 1.2s steps(1) infinite;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
 @keyframes lkbreath{50%{transform:translateY(4px)}}
@@ -150,7 +150,12 @@ input::placeholder{color:#6b7591}
 #lkNm{margin:14px 0 0;font:12px var(--px);letter-spacing:3px;padding:7px 12px;border:3px solid var(--gold);color:var(--gold);background:rgba(11,13,20,.92);box-shadow:3px 3px 0 #000}
 .lkpanel{align-self:start;max-height:calc(100vh - 110px);overflow:auto}
 .lkwel{font:15px/1.6 var(--px);letter-spacing:2px;color:var(--gold);margin:6px 0 8px;text-shadow:3px 3px 0 #000}
-.lktabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 16px}
+.lkrail{display:flex;flex-direction:column;gap:10px;align-self:start;position:sticky;top:12px}
+.lkrail button{font:10px var(--px);letter-spacing:2px;min-height:54px;text-align:left;padding:0 12px;display:flex;align-items:center;gap:10px;
+  background:rgba(20,24,38,.95);color:var(--ink);border:3px solid var(--line);box-shadow:4px 4px 0 #000;cursor:pointer}
+.lkrail button i{font-style:normal;width:16px;height:16px;flex:none;display:block}
+.lkrail button[aria-selected="true"]{background:var(--gold);color:#1a1405;border-color:#000;transform:translateX(6px)}
+.lkrail .new{margin-left:auto;background:#ff4d4f;color:#fff;font-size:7px;padding:3px 4px;border:2px solid #000}
 .lktabs button{font:9px var(--px);letter-spacing:1px;min-height:46px;background:var(--panel2);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 #000;cursor:pointer;padding:0 4px}
 .lktabs button[aria-selected="true"]{background:var(--gold);color:#1a1405;border-color:#000}
 .lktabs button:focus-visible,.lkopt button:focus-visible,.lknum button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
@@ -170,7 +175,33 @@ input::placeholder{color:#6b7591}
 .lkshop button.poor{opacity:.55}
 .lkshop .pr{display:inline-flex;align-items:center;gap:4px;color:var(--gold)}
 .lkmsg{min-height:20px;margin:10px 0 0;font:18px var(--vt);color:var(--cyan)}
-@media(max-width:860px){.lkwrap{grid-template-columns:1fr;padding:12px 12px 28px;gap:12px}.lkstage{padding:10px 0 0}.lkpanel{max-height:none}}
+.lkopt button.lock{opacity:.45;cursor:not-allowed;background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(0,0,0,.35) 4px 7px)}
+.pack{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
+#packArt{width:150px;height:200px;position:relative}
+#packArt.shake{animation:pshake .6s steps(8)}@keyframes pshake{0%,100%{transform:none}20%{transform:translate(-4px,0) rotate(-3deg)}40%{transform:translate(4px,-2px) rotate(3deg)}60%{transform:translate(-5px,1px) rotate(-4deg)}80%{transform:translate(5px,-3px) rotate(4deg) scale(1.05)}}
+#packArt.burst{animation:pburst .25s steps(3) forwards}@keyframes pburst{to{transform:scale(1.4);opacity:0;filter:brightness(3)}}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 18px;background:#0d1018;border:4px solid;box-shadow:5px 5px 0 #000;animation:pflip .35s steps(5)}
+@keyframes pflip{from{transform:scaleX(0)}to{transform:none}}
+.pcard b{font:11px var(--px);letter-spacing:2px}.pcard span{font:8px var(--px);letter-spacing:2px}
+.prow2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.egglist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.egglist li{display:flex;align-items:center;gap:10px;padding:10px;background:#0d1018;border:3px solid var(--line)}
+.egglist li.got{border-color:var(--gold)}
+.egglist li div{flex:1;font:18px/1.2 var(--vt)}.egglist li b{display:block;font:9px var(--px);letter-spacing:2px;color:var(--gold);margin-bottom:4px}
+.egglist li.no b{color:var(--muted)}
+.egglist button{font:9px var(--px);min-height:40px;padding:0 10px;background:var(--cyan);color:#0b1a1b;border:3px solid #000;cursor:pointer}
+#egg{position:fixed;inset:0;z-index:45;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
+#egg[hidden]{display:none}
+.eggk{margin:0;font:11px var(--px);letter-spacing:3px;color:var(--gold);text-shadow:3px 3px 0 #000}
+#eggBox{position:relative;overflow:hidden;border:4px solid var(--line);box-shadow:6px 6px 0 #000}
+#eggStage{position:absolute;left:0;top:0;width:800px;height:450px;transform-origin:0 0;overflow:hidden}
+#eggStage canvas{position:absolute;inset:0;width:800px;height:450px;image-rendering:pixelated}
+#eggBall{position:absolute;left:0;top:0;width:24px;height:24px;z-index:900}
+.eggban{position:absolute;left:0;right:0;top:110px;padding:8px 0;background:rgba(7,8,12,.78);text-align:center;font:26px var(--px);color:var(--gold);text-shadow:5px 5px 0 #000;letter-spacing:4px;z-index:950;animation:eban .5s steps(4)}
+@keyframes eban{from{transform:scale(2.2);opacity:0}}
+#eggCap{margin:0;font:22px var(--vt);color:var(--ink);text-align:center;min-height:26px;max-width:800px}
+#eggBtn{min-width:200px}
+@media(max-width:860px){.lkwrap{grid-template-columns:1fr;padding:12px 12px 28px;gap:12px}.lkrail{position:static;display:grid;grid-template-columns:repeat(3,1fr);order:2}.lkrail button{font-size:8px;letter-spacing:1px;min-height:46px;padding:0 8px;justify-content:center}.lkrail button[aria-selected="true"]{transform:none}.lkrail button i{display:none}.lkstage{order:1}.lkpanel{order:3}.lkstage{padding:10px 0 0}.lkpanel{max-height:none}}
 #lkDoors{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;overflow:hidden}
 #lkDoors i{position:absolute;top:0;bottom:0;width:50.5%;background:#2f4f80;border:6px solid #1b2d4d;
   background-image:repeating-linear-gradient(180deg,transparent 0 10px,#1b2d4d 10px 16px);background-size:60% 120px;background-repeat:no-repeat;background-position:50% 40px;box-shadow:inset 0 0 0 6px #3d64a0}
@@ -201,17 +232,20 @@ input::placeholder{color:#6b7591}
   <canvas id="lkBg" aria-hidden="true"></canvas>
   <header class="hud"><button class="brand" id="lkClose" type="button" aria-label="Back to home">◀ BACK</button><span class="chip lkcoins" aria-label="Coins"></span></header>
   <div class="lkwrap">
+    <nav class="lkrail" role="tablist" aria-label="Locker room" aria-orientation="vertical">
+      <button type="button" role="tab" id="lkt-name" data-t="name" aria-controls="lkp-name"><i style="background:#4fe3e8"></i>NAME</button>
+      <button type="button" role="tab" id="lkt-num" data-t="num" aria-controls="lkp-num"><i style="background:#ffd23f"></i>NUMBER</button>
+      <button type="button" role="tab" id="lkt-look" data-t="look" aria-controls="lkp-look"><i style="background:#e0ac69"></i>LOOK</button>
+      <button type="button" role="tab" id="lkt-shop" data-t="shop" aria-controls="lkp-shop"><i style="background:#3ccb7f"></i>JERSEYS</button>
+      <button type="button" role="tab" id="lkt-pack" data-t="pack" aria-controls="lkp-pack"><i style="background:#8f74ff"></i>PACKS</button>
+      <button type="button" role="tab" id="lkt-egg" data-t="egg" aria-controls="lkp-egg"><i style="background:#f2f0ea;border-radius:50% 50% 45% 45%"></i>EGGS</button>
+    </nav>
     <div class="lkstage"><div id="lkSp"></div><p id="lkNm"></p></div>
     <aside class="pnl lkpanel">
       <p class="tag">LOCKER ROOM</p>
       <h1 class="lkwel" id="lkT">WELCOME TO THE LOCKER ROOM</h1>
       <p class="small" style="margin:0 0 14px">Make your baller yours. Everything saves as you go.</p>
-      <div class="lktabs" role="tablist" aria-label="Customize">
-        <button type="button" role="tab" id="lkt-name" data-t="name" aria-controls="lkp-name">NAME</button>
-        <button type="button" role="tab" id="lkt-num" data-t="num" aria-controls="lkp-num">NUMBER</button>
-        <button type="button" role="tab" id="lkt-look" data-t="look" aria-controls="lkp-look">LOOK</button>
-        <button type="button" role="tab" id="lkt-shop" data-t="shop" aria-controls="lkp-shop">JERSEYS</button>
-      </div>
+
       <div class="lktab" id="lkp-name" role="tabpanel" aria-labelledby="lkt-name">
         <label class="lkrow"><span>YOUR NAME</span><input id="lkName" maxlength="10" autocomplete="off" spellcheck="false"></label>
         <p class="small" style="margin:0">Up to 10 letters or numbers. It goes on your name tag in Knockout.</p>
@@ -232,9 +266,25 @@ input::placeholder{color:#6b7591}
         <p class="small" style="margin:0">Earn coins by playing: Daily Dunk points pay out once per round, and Knockout pays by where you finish.</p>
         <div class="lkshop" id="lkShop"></div>
       </div>
+      <div class="lktab" id="lkp-pack" role="tabpanel" aria-labelledby="lkt-pack" hidden>
+        <p class="small" style="margin:0">Style packs unlock new hairstyles and hair dyes. Doubles pay back 40 coins.</p>
+        <div class="pack"><div id="packArt"></div><div id="packOut" aria-live="polite"></div>
+          <div class="prow2"><button class="btn gold" id="packBuy" type="button" style="width:auto;padding:14px 18px"></button></div>
+          <p class="small" id="packOdds" style="margin:0;text-align:center"></p></div>
+      </div>
+      <div class="lktab" id="lkp-egg" role="tabpanel" aria-labelledby="lkt-egg" hidden>
+        <p class="small" style="margin:0">Some answers hide a famous moment. Name the right player in either mode to unlock the highlight, then replay it here.</p>
+        <ul class="egglist" id="eggList"></ul>
+      </div>
       <p class="lkmsg" id="lkMsg" aria-live="polite"></p>
     </aside>
   </div>
+</section>
+<section id="egg" role="dialog" aria-modal="true" aria-labelledby="eggK" hidden>
+  <p class="eggk" id="eggK">EASTER EGG</p>
+  <div id="eggBox"><div id="eggStage"><canvas id="eggBg" width="200" height="113"></canvas><div id="eggClock" style="position:absolute;left:24px;top:16px;transform:scale(.75);transform-origin:0 0;z-index:960"></div><svg id="eggHoop" viewBox="0 0 30 45" width="120" height="180" style="position:absolute;left:340px;top:10px" aria-hidden="true"></svg><div id="eggBall" aria-hidden="true"></div></div></div>
+  <p id="eggCap" aria-live="polite"></p>
+  <button class="btn gold" id="eggBtn" type="button">SKIP ▶</button>
 </section>
 <div id="lkDoors" aria-hidden="true"><i></i><i></i></div>
 <div id="scene">
@@ -485,6 +535,16 @@ function person(o){
   else if(hair==="buzz")s+=R(3,2,8,1,hc);
   else if(hair==="locs")s+=R(3,1,8,2,hc)+R(2,2,1,8,hc)+R(11,2,1,8,hc)+R(3,3,1,3,hc)+R(10,3,1,3,hc);
   else if(hair==="bald")s+=R(5,2,2,1,lt);
+  else if(hair==="flattop")s+=R(3,0,8,3,hc)+R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(3,0,8,1,shade(hc,.25));
+  else if(hair==="cornrows")s+=R(3,1,8,1,hc)+R(3,2,1,1,hc)+R(5,2,1,1,hc)+R(7,2,1,1,hc)+R(9,2,1,1,hc)+R(3,3,1,3,hc)+R(10,3,1,3,hc);
+  else if(hair==="twists")s+=R(3,1,8,2,hc)+R(3,0,1,1,hc)+R(5,0,1,1,hc)+R(7,0,1,1,hc)+R(9,0,1,1,hc)+R(2,2,1,4,hc)+R(11,2,1,4,hc);
+  else if(hair==="bun")s+=R(5,0,4,2,hc)+R(3,2,8,1,hc)+R(3,3,1,1,hc)+R(10,3,1,1,hc);
+  else if(hair==="mohawk")s+=R(6,0,2,3,hc)+R(5,1,4,1,hc);
+  else if(hair==="frohawk")s+=R(5,0,4,3,hc)+R(4,1,6,2,hc)+R(3,2,1,2,shade(hc,.6))+R(10,2,1,2,shade(hc,.6));
+  else if(hair==="spikes")s+=R(3,2,8,1,hc)+R(3,1,2,1,hc)+R(6,1,2,1,hc)+R(9,1,2,1,hc)+R(4,0,1,1,hc)+R(7,0,1,1,hc)+R(10,0,1,1,hc);
+  else if(hair==="durag")s+=R(3,1,8,3,hc)+R(2,2,1,3,hc)+R(11,2,1,3,hc)+R(4,1,3,1,shade(hc,.35))+R(12,4,1,5,hc)+R(11,8,1,2,hc);
+  else if(hair==="puffs")s+=R(1,0,4,3,hc)+R(9,0,4,3,hc)+R(3,2,8,1,hc)+R(2,0,2,1,shade(hc,.3))+R(10,0,2,1,shade(hc,.3));
+  else if(hair==="crown")s+=R(3,2,8,1,hc)+R(3,3,1,2,hc)+R(10,3,1,2,hc)+R(4,1,6,1,"#ffd23f")+R(4,0,1,1,"#ffd23f")+R(6,0,2,1,"#ffd23f")+R(9,0,1,1,"#ffd23f")+R(6,1,2,1,"#d9442b");
   if(band)s+=R(3,3,8,1,band);
   if(face==="mad")s+=R(4,3,1,1,brow)+R(5,4,1,1,brow)+R(9,3,1,1,brow)+R(8,4,1,1,brow);
   else if(face==="shock")s+=R(4,3,2,1,brow)+R(8,3,2,1,brow);
@@ -551,7 +611,7 @@ const JERSEYS=[
  {id:"pin",name:"Pinstripe",price:400,jersey:"#1b1d22",trim:"#f2f0ea",shorts:"#1b1d22",pat:"pin",alt:"#3a3e47"},
  {id:"split",name:"Two-Tone",price:450,jersey:"#d9442b",trim:"#ffffff",shorts:"#23306b",pat:"split",alt:"#23306b"},
  {id:"gold",name:"Gold Rush",price:600,jersey:"#ffd23f",trim:"#1a1405",shorts:"#1a1405"}];
-const LK=Object.assign({name:"YOU",coins:150,num:1,look:{skin:"#8d5524",hc:"#120c08",hair:"short",band:"#ffffff",beard:false},jersey:"street",owned:["street"],paid:[]},store.get("dunk-locker",{}));
+const LK=Object.assign({name:"YOU",coins:150,num:1,look:{skin:"#8d5524",hc:"#120c08",hair:"short",band:"#ffffff",beard:false},jersey:"street",owned:["street"],paid:[],unlocked:[],eggs:[]},store.get("dunk-locker",{}));
 const lkSave=()=>store.set("dunk-locker",LK);
 function lkApply(){const j=JERSEYS.find(x=>x.id===LK.jersey)||JERSEYS[0];for(const k of ["pat","alt"])delete ME[k];
   Object.assign(ME,LK.look,{band:LK.look.band||null,num:LK.num,jersey:j.jersey,trim:j.trim,shorts:j.shorts},j.pat?{pat:j.pat,alt:j.alt}:{})}
@@ -1061,7 +1121,7 @@ function revealLabel(){
   const box=rv.firstElementChild;box.classList.remove("pop");void box.offsetWidth;box.classList.add("pop");
 }
 function showReveal(){
-  const r=S.res[S.idx],last=S.idx===N-1;$("#panel").hidden=true;if($("#rev").hidden)revealLabel();
+  const r=S.res[S.idx],last=S.idx===N-1;if(r&&!r.miss)setTimeout(()=>eggMaybe(r.name),500);$("#panel").hidden=true;if($("#rev").hidden)revealLabel();
   const nm=$("#name");
   if(r.miss){nm.hidden=true;$("#rbar").innerHTML="";$("#rlab").innerHTML="";
     $("#rtxt").innerHTML=`Most players said <b>${esc(topAnswer(S.idx))}</b>.`;
@@ -1231,6 +1291,7 @@ async function koTurn(tok){
     $("#koStatus").textContent=`${who}: ${res.name.toUpperCase()} ✓`;
     $("#koUsed").insertAdjacentHTML("beforeend",`<span style="background:${t.hex}">${esc(res.name)}</span>`);
     await koShot(p,true);koPop(p,t.name,t.hex);if(p.me)ARENA.hype(.3+t.id*.12,1400);
+    if(p.me){await eggMaybe(res.name);if(tok!==KO.tok)return}
   }else{
     const why={used:"ALREADY SAID",wrong:"NOT A VALID ANSWER",time:"SHOT CLOCK VIOLATION",pass:"PASSED"}[res.kind];
     koSay(p,res.name?res.name+"?":res.kind==="time"?"...":"PASS","bad");
@@ -1288,19 +1349,21 @@ const LK_SKIN=["#ffdbac","#f1c27d","#e0ac69","#c68642","#8d5524","#5a3825"],LK_H
 let lkTabNow="name",lkFlexT=0;
 function lkSprite(pose="idle",face="neutral"){const big=innerWidth>860;$("#lkSp").innerHTML=svgP({...ME,pose,face},big?196:140,big?392:280)}
 function lkFlex(){lkSprite("cheer","happy");clearTimeout(lkFlexT);lkFlexT=setTimeout(()=>lkSprite(),reduce?0:650)}
-function lkRadio(box,vals,cur,label,paint,set){box.innerHTML=vals.map((v,i)=>`<button type="button" role="radio" aria-checked="${v===cur}" aria-label="${label(v,i)}" data-i="${i}" style="${paint(v)}">${paint(v)?"":label(v,i).toUpperCase()}</button>`).join("");
-  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(vals[+b.dataset.i]);lkSave();lkApply();lkDraw();lkFlex();box.querySelector(`[data-i="${b.dataset.i}"]`).focus()})}
-function lkTab(t){lkTabNow=t;document.querySelectorAll(".lktabs button").forEach(b=>{const on=b.dataset.t===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+function lkRadio(box,vals,cur,label,paint,set,locked=()=>false){box.innerHTML=vals.map((v,i)=>{const lk=locked(v);return `<button type="button" role="radio" class="${lk?"lock":""}" aria-disabled="${lk}" aria-checked="${v===cur}" aria-label="${label(v,i)}${lk?", locked":""}" data-i="${i}" style="${paint(v)}">${paint(v)?(lk?"🔒":""):(lk?"🔒 ":"")+(paint(v)?"":label(v,i).toUpperCase())}</button>`}).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=vals[+b.dataset.i];if(locked(v)){$("#lkMsg").textContent="Locked. Open a style pack in PACKS to unlock it.";return}
+    set(v);lkSave();lkApply();lkDraw();lkFlex();box.querySelector(`[data-i="${b.dataset.i}"]`).focus()})}
+function lkTab(t){lkTabNow=t;document.querySelectorAll(".lkrail button").forEach(b=>{const on=b.dataset.t===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
   document.querySelectorAll(".lktab").forEach(p=>p.hidden=p.id!=="lkp-"+t);$("#lkMsg").textContent=""}
-document.querySelectorAll(".lktabs button").forEach(b=>{b.onclick=()=>lkTab(b.dataset.t);
-  b.onkeydown=e=>{const all=[...document.querySelectorAll(".lktabs button")],k=all.indexOf(b);let n=-1;if(e.key==="ArrowRight")n=(k+1)%4;else if(e.key==="ArrowLeft")n=(k+3)%4;if(n>=0){e.preventDefault();lkTab(all[n].dataset.t);all[n].focus()}}});
+document.querySelectorAll(".lkrail button").forEach(b=>{b.onclick=()=>lkTab(b.dataset.t);
+  b.onkeydown=e=>{const all=[...document.querySelectorAll(".lkrail button")],k=all.indexOf(b),m=all.length;let n=-1;if(e.key==="ArrowDown"||e.key==="ArrowRight")n=(k+1)%m;else if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=(k+m-1)%m;if(n>=0){e.preventDefault();lkTab(all[n].dataset.t);all[n].focus()}}});
 function lkSetNum(n){LK.num=(n+100)%100;lkSave();lkApply();lkDraw();lkFlex()}
 function lkDraw(){
   lkSprite();$("#lkNm").textContent=LK.name+" · #"+LK.num;lkCoins();$("#lkNumOut").textContent="#"+LK.num;if(document.activeElement!==$("#lkNum"))$("#lkNum").value=LK.num;
   lkRadio($("#lkQuick"),LK_QUICK,LK.num,v=>String(v),()=>"",v=>LK.num=v);
   lkRadio($("#lkSkin"),LK_SKIN,LK.look.skin,(v,i)=>"Skin tone "+(i+1),v=>`background:${v}`,v=>LK.look.skin=v);
-  lkRadio($("#lkHair"),LK_HAIR,LK.look.hair,v=>v,()=>"",v=>LK.look.hair=v);
-  lkRadio($("#lkHc"),LK_HC,LK.look.hc,(v,i)=>"Hair color "+(i+1),v=>`background:${v}`,v=>LK.look.hc=v);
+  lkRadio($("#lkHair"),[...LK_HAIR,...PACK_ITEMS.filter(x=>x.kind==="hair").map(x=>x.v)],LK.look.hair,v=>HAIRNAME[v]||v,()=>"",v=>LK.look.hair=v,v=>!LK_HAIR.includes(v)&&!LK.unlocked.includes("hair:"+v));
+  lkRadio($("#lkHc"),[...LK_HC,...PACK_ITEMS.filter(x=>x.kind==="dye").map(x=>x.v)],LK.look.hc,(v,i)=>{const d=PACK_ITEMS.find(x=>x.v===v);return d?d.name:"Hair color "+(i+1)},v=>`background:${v}`,v=>LK.look.hc=v,v=>!LK_HC.includes(v)&&!LK.unlocked.includes("dye:"+v));
+  packUI();eggUI();
   lkRadio($("#lkBand"),LK_BAND,LK.look.band||null,(v,i)=>v?"Headband color "+i:"none",v=>v?`background:${v}`:"",v=>LK.look.band=v);
   lkRadio($("#lkBeard"),[false,true],!!LK.look.beard,v=>v?"beard":"none",()=>"",v=>LK.look.beard=v);
   $("#lkShop").innerHTML=JERSEYS.map(j=>{const own=LK.owned.includes(j.id),eq=LK.jersey===j.id;
@@ -1310,6 +1373,129 @@ function lkDraw(){
       LK.coins-=j.price;LK.owned=[...LK.owned,j.id];m.textContent=`Bought ${j.name}. Looking fresh.`;if(!reduce)confetti(30)}else m.textContent=`Wearing ${j.name}.`;
     LK.jersey=j.id;lkSave();lkApply();lkDraw();lkFlex();$(`#lkShop [data-id="${j.id}"]`).focus()});
 }
+// ---------- style packs: unlock hairstyles and dyes
+const RARITY=[{n:"COMMON",c:"#8fa3b8",p:.55},{n:"RARE",c:"#4fb3e8",p:.28},{n:"EPIC",c:"#8f74ff",p:.13},{n:"LEGENDARY",c:"#ffd23f",p:.04}],PACK_COST=100;
+const PACK_ITEMS=[
+ {id:"hair:flattop",kind:"hair",v:"flattop",name:"High-Top Fade",r:0},{id:"hair:cornrows",kind:"hair",v:"cornrows",name:"Cornrows",r:0},
+ {id:"hair:twists",kind:"hair",v:"twists",name:"Twists",r:0},{id:"hair:bun",kind:"hair",v:"bun",name:"Top Bun",r:0},
+ {id:"hair:mohawk",kind:"hair",v:"mohawk",name:"Mohawk",r:1},{id:"hair:frohawk",kind:"hair",v:"frohawk",name:"Frohawk",r:1},
+ {id:"hair:spikes",kind:"hair",v:"spikes",name:"Spikes",r:1},{id:"dye:#f4f1e4",kind:"dye",v:"#f4f1e4",name:"Platinum Dye",r:1},{id:"dye:#ff6fb5",kind:"dye",v:"#ff6fb5",name:"Pink Dye",r:1},
+ {id:"hair:durag",kind:"hair",v:"durag",name:"Durag",r:2},{id:"hair:puffs",kind:"hair",v:"puffs",name:"Puffs",r:2},
+ {id:"dye:#3fa9ff",kind:"dye",v:"#3fa9ff",name:"Electric Blue Dye",r:2},{id:"dye:#8be04e",kind:"dye",v:"#8be04e",name:"Lime Dye",r:2},
+ {id:"hair:crown",kind:"hair",v:"crown",name:"The Crown",r:3},{id:"dye:#ffcf3a",kind:"dye",v:"#ffcf3a",name:"Gold Dye",r:3}];
+const HAIRNAME={short:"short",buzz:"buzz",afro:"afro",locs:"locs",bald:"bald",flattop:"high-top",cornrows:"cornrows",twists:"twists",bun:"top bun",mohawk:"mohawk",frohawk:"frohawk",spikes:"spikes",durag:"durag",puffs:"puffs",crown:"crown"};
+const PACKSVG=`<svg viewBox="0 0 30 40" width="150" height="200" shape-rendering="crispEdges">${R(1,0,28,40,"#000")+R(2,1,26,38,"#8f74ff")+R(2,1,26,4,"#b6a4ff")+R(2,35,26,4,"#5b3fbf")+R(4,8,22,22,"#5b3fbf")+R(5,9,20,20,"#ffd23f")+R(7,11,16,16,"#e8702a")+R(14,11,2,16,"#3a1c0c")+R(7,18,16,2,"#3a1c0c")+R(9,12,3,3,"#ffa15a")+R(2,1,1,38,"#c9bcff")+R(5,32,20,1,"#ffd23f")}</svg>`;
+let packBusy=false;
+function packUI(){if(packBusy)return;$("#packBuy").innerHTML=`OPEN STYLE PACK · ${COIN} ${PACK_COST}`;$("#packBuy").setAttribute("aria-label",`Open a style pack for ${PACK_COST} coins`);
+  if(!$("#packArt").innerHTML)$("#packArt").innerHTML=PACKSVG;
+  $("#packOdds").textContent=`${LK.unlocked.length} of ${PACK_ITEMS.length} collected · ${RARITY.map(r=>r.n.toLowerCase()+" "+Math.round(r.p*100)+"%").join(" · ")}`}
+function packRoll(){let x=Math.random(),r=0;for(;r<3&&x>RARITY[r].p;r++)x-=RARITY[r].p;const pool=PACK_ITEMS.filter(i=>i.r===r);return pool[Math.floor(Math.random()*pool.length)]}
+async function packOpen(){if(packBusy)return;const m=$("#lkMsg");if(LK.coins<PACK_COST){m.textContent=`Need ${PACK_COST-LK.coins} more coins. Play a Daily Dunk or a Knockout game.`;return}
+  packBusy=true;LK.coins-=PACK_COST;const it=packRoll(),dup=LK.unlocked.includes(it.id);if(dup)LK.coins+=40;else LK.unlocked=[...LK.unlocked,it.id];lkSave();lkCoins();
+  const art=$("#packArt"),out=$("#packOut");out.innerHTML="";art.hidden=false;art.innerHTML=PACKSVG;art.className="";void art.offsetWidth;
+  if(!reduce){art.className="shake";await new Promise(r=>setTimeout(r,600));art.className="burst";await new Promise(r=>setTimeout(r,250))}
+  art.hidden=true;const rr=RARITY[it.r],look={...ME,pose:"cheer",face:"happy"};if(it.kind==="hair")look.hair=it.v;else look.hc=it.v;
+  out.innerHTML=`<div class="pcard" style="border-color:${rr.c}"><span style="color:${rr.c}">${rr.n}</span>${svgP(look,70,140)}<b style="color:${rr.c}">${esc(it.name)}</b><span style="color:${dup?"var(--muted)":"var(--cyan)"}">${dup?"DOUBLE · +40 COINS BACK":"NEW UNLOCK!"}</span></div>
+    <div class="prow2" style="margin-top:10px"><button class="btn cyan" id="packWear" type="button" style="width:auto;padding:12px 16px">WEAR IT</button><button class="btn dark" id="packAgain" type="button" style="width:auto;padding:12px 16px">BACK TO PACK</button></div>`;
+  if(it.r>=2&&!reduce)confetti(it.r===3?90:40);m.textContent=`${rr.n}: ${it.name}${dup?" (double, 40 coins back)":" unlocked"}.`;
+  packBusy=false;lkDraw();$("#packBuy").parentElement.hidden=true;
+  $("#packWear").onclick=()=>{if(it.kind==="hair")LK.look.hair=it.v;else LK.look.hc=it.v;lkSave();lkApply();lkDraw();lkFlex();m.textContent=`Wearing ${it.name}.`};
+  $("#packAgain").onclick=()=>{out.innerHTML="";art.hidden=false;art.className="";$("#packBuy").parentElement.hidden=false;$("#packBuy").focus()};$("#packWear").focus()}
+$("#packBuy").onclick=packOpen;
+// ---------- easter eggs: famous buzzer-beaters and plays, pixel re-enactments
+const EGGS=[
+ {id:"last",who:"Michael Jordan",name:"THE LAST SHOT",year:1998,cap:"1998 FINALS · GAME 6 · DOWN ONE · 5.2 SECONDS LEFT",run:eLast},
+ {id:"bounce",who:"Kawhi Leonard",name:"THE BOUNCE",year:2019,cap:"2019 EAST SEMIS · GAME 7 · TIED · AT THE BUZZER",run:eBounce},
+ {id:"wave",who:"Damian Lillard",name:"THE WAVE",year:2019,cap:"2019 PLAYOFFS · ROUND 1 · GAME 5 · 37 FEET · AT THE BUZZER",run:eWave},
+ {id:"bang",who:"Stephen Curry",name:"BANG! BANG!",year:2016,cap:"2016 · OVERTIME · TIED · 38 FEET · 0.6 SECONDS LEFT",run:eBang},
+ {id:"block",who:"LeBron James",name:"THE BLOCK",year:2016,cap:"2016 FINALS · GAME 7 · TIED 89–89 · UNDER 2 MINUTES LEFT",run:eBlock}];
+function eggUI(){$("#eggList").innerHTML=EGGS.map(e=>{const got=LK.eggs.includes(e.id);
+  return `<li class="${got?"got":"no"}"><div><b>${got?e.name:"??? · "+e.year}</b>${got?esc(e.who)+" · "+e.year:"Name the right player to unlock this highlight."}</div>${got?`<button type="button" data-e="${e.id}">REPLAY ▶</button>`:""}</li>`}).join("");
+  $("#eggList").querySelectorAll("button").forEach(b=>b.onclick=()=>eggPlay(EGGS.find(e=>e.id===b.dataset.e),false));
+  const rb=$("#lkt-egg");rb.querySelector(".new")?.remove();rb.insertAdjacentHTML("beforeend",`<span class="new" style="background:var(--panel2);color:var(--gold)">${LK.eggs.length}/${EGGS.length}</span>`)}
+let EG={tok:0},eggDone=null;
+const eggFit=()=>{const k=Math.min((innerWidth-24)/800,(innerHeight-150)/450,1.4),b=$("#eggBox");b.style.width=800*k+"px";b.style.height=450*k+"px";$("#eggStage").style.transform=`scale(${k})`};
+addEventListener("resize",()=>{if(!$("#egg").hidden)eggFit()});
+function eggBgDraw(){const c=$("#eggBg").getContext("2d"),px=(col,x,y,w=1,h=1)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};let sd=3;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  px("#0e111a",0,0,200,40);for(let y=2;y<34;y+=5)for(let x=(y%2)*2;x<200;x+=4)if(rnd()<.9){px(["#f1c27d","#8d5524","#c68642","#5a3825"][(rnd()*4)|0],x,y,2,2);px(["#d9442b","#4fb3e8","#ffd23f","#f2f0ea","#7c5cff"][(rnd()*5)|0],x,y+2,2,2)}
+  px("#3a4256",0,36,200,1);for(let x=0,i=0;x<200;x+=16,i++)px(["#d9442b","#ffd23f","#4fb3e8","#3ccb7f"][i%4],x,37,15,3);
+  for(let y=40;y<113;y++)px(y%2?"#bf8346":"#c8894b",0,y,200,1);for(let y=40;y<113;y++)for(let x=(y*7)%23;x<200;x+=23)px("#a46f3a",x,y,1,1);
+  px("rgba(232,112,42,.35)",82,40,36,30);px("#f2f0ea",0,40,200,1);px("#f2f0ea",82,40,1,30);px("#f2f0ea",117,40,1,30);px("#f2f0ea",82,69,36,1);
+  for(let a=0;a<=Math.PI;a+=.02)px("#f2f0ea",Math.round(100+Math.cos(a)*18),Math.round(70+Math.sin(a)*6));
+  for(let a=0;a<=Math.PI;a+=.006)px("#f2f0ea",Math.round(100+Math.cos(a)*70),Math.round(44+Math.sin(a)*48))}
+const EGSTAGE=()=>$("#eggStage");
+function eChk(){if(EG.abort)throw "egg-abort"}
+const eSafe=p=>{p.catch(()=>{});return p};
+const ew=ms=>eSafe(new Promise(r=>setTimeout(r,reduce?Math.min(ms,60):ms)).then(eChk));
+function ean(el,kf,ms,ease="linear"){if(reduce)ms=Math.min(ms,60);const a=el.animate(kf,{duration:ms,easing:ease,fill:"forwards"});return eSafe(a.finished.then(()=>{try{a.commitStyles()}catch(e){}a.cancel();eChk()},()=>eChk()))}
+function eActor(look,x,y,s=1,flip=false){const el=document.createElement("div");el.className="sp eact";EGSTAGE().appendChild(el);
+  const a={el,x,y,s,flip,pose(p,f="mad"){el.innerHTML=svgP({...look,pose:p,face:f},70,140,a.flip)},put(x,y){a.x=x;a.y=y;el.style.zIndex=Math.round(y);el.style.transform=T({x,y,s:a.s})},
+    to(x,y,ms,ease="linear",rot=0){const f=T({x:a.x,y:a.y,s:a.s}),t=T({x,y,s:a.s},rot);a.x=x;a.y=y;el.style.zIndex=Math.round(y);return ean(el,[{transform:f},{transform:t}],ms,ease)},
+    run(x,y,ms,ease){let k=0;const iv=setInterval(()=>a.pose(k++%2?"run1":"run2"),110);return eSafe(a.to(x,y,ms,ease).finally(()=>clearInterval(iv)))}};
+  a.pose("idle");a.put(x,y);return a}
+let eHold=null;
+(function f(t){requestAnimationFrame(f);if($("#egg").hidden||!eHold)return;const w=world(eHold.el,60,92+Math.abs(Math.sin(t/150))*38);$("#eggBall").style.transform=`translate(${w.x-12}px,${w.y-12}px)`})(0);
+const eBallPos=()=>{const m=new DOMMatrix(getComputedStyle($("#eggBall")).transform);return{x:m.e+12,y:m.f+12}};
+const RIM={x:400,y:78};
+async function eShot(from,h,ms,make=true){eHold=null;const b=$("#eggBall");await ean(b,arcKF(from,{x:RIM.x,y:RIM.y-10},h),ms);
+  if(make){$("#eNet").animate([{transform:"scaleY(1)"},{transform:"scaleY(1.4)"},{transform:"scaleY(.85)"},{transform:"scaleY(1)"}],{duration:420,easing:"steps(4)"});
+    await ean(b,[ballAt(RIM.x,RIM.y-10),ballAt(RIM.x,RIM.y+30),ballAt(RIM.x+4,RIM.y+150)],520)}}
+function eBanner(t,top){const d=document.createElement("div");d.className="eggban";d.textContent=t;if(top)d.style.top=top+"px";EGSTAGE().appendChild(d)}
+let eClockT=0;function eClock(from,to=0,spd=1){clearInterval(eClockT);const t0=performance.now(),draw=v=>$("#eggClock").innerHTML=clockSVG(v,v<=0);draw(from);
+  eClockT=setInterval(()=>{const v=Math.max(to,from-(performance.now()-t0)/1000*spd);draw(v);if(v<=to)clearInterval(eClockT)},50)}
+const eCap=t=>$("#eggCap").textContent=t;
+// jersey looks: colors only, no logos
+const L_=(jersey,trim,num,skin,hair,extra={})=>({jersey,trim,shorts:jersey,num,skin,hair,hc:"#120c08",...extra});
+async function eLast(){const J=eActor(L_("#ce1141","#111111",23,"#5a3825","bald"),500,330,1.15),D=eActor(L_("#4b2e83","#5fb4e5",3,"#f1c27d","short",{hc:"#3b2416"}),455,305,1.1);
+  D.pose("guard","mad");eHold=J;$("#eggClock").innerHTML=clockSVG(5.2);
+  await Promise.all([J.to(540,334,520),D.to(500,308,520)]);await ew(150);
+  J.pose("cross");D.to(560,312,260);await J.to(450,326,300,"ease-out");
+  D.pose("head","shock");await D.to(570,330,260,"ease-in",-80);
+  J.pose("crouch");await ew(140);J.pose("shoot");J.to(450,300,220,"ease-out");await ew(150);
+  const p=world(J.el,60,3);const sh=eShot(p,150,950);await ew(260);await J.to(450,326,240,"ease-in");J.pose("shoot");await sh;
+  eBanner("THE LAST SHOT");eCap("He holds the follow-through. Title number six.");await ew(1800)}
+async function eBounce(){const K=eActor(L_("#1a1a1a","#ce1141",2,"#8d5524","short",{beard:true}),560,300,1.1),D=eActor(L_("#006bb6","#ffffff",21,"#5a3825","buzz"),600,280,1.25);
+  D.pose("guard");eHold=K;eClock(4.2);
+  await Promise.all([K.to(660,286,900),D.to(640,276,900)]);K.pose("crouch");await ew(120);
+  K.pose("shoot");D.pose("block","mad");K.to(700,270,260,"ease-out");D.to(655,250,260,"ease-out");await ew(160);
+  const p=world(K.el,60,3);eHold=null;const b=$("#eggBall");const fly=ean(b,arcKF(p,{x:RIM.x+8,y:RIM.y-12},260),1250);
+  await ew(300);D.to(655,276,240);await K.to(706,292,260,"ease-in");K.pose("crouch","shock");await fly;
+  eClock(0);let y=RIM.y-12;for(const [dx,hh] of [[-8,46],[10,30],[-6,18],[4,9]]){const nx=RIM.x+dx,from=eBallPos();await ean(b,arcKF(from,{x:nx,y},hh,14),260)}
+  await ean(b,[ballAt(RIM.x+4,y),ballAt(RIM.x,RIM.y+30),ballAt(RIM.x+4,RIM.y+150)],600);
+  $("#eNet").animate([{transform:"scaleY(1)"},{transform:"scaleY(1.4)"},{transform:"scaleY(1)"}],{duration:380,easing:"steps(3)"});
+  K.pose("cheer","happy");eBanner("THE BOUNCE");eCap("Four bounces on the rim. Then it drops.");await ew(1900)}
+async function eWave(){const P=eActor(L_("#1d1d1d","#e03a3e",0,"#8d5524","short",{beard:true}),430,440,1.3),D=eActor(L_("#007ac1","#ef3b24",13,"#5a3825","short"),490,400,1.2);
+  D.pose("guard");eHold=P;eClock(5.0);
+  for(const x of [460,410,450]){await P.to(x,440,520);D.to(x+55,400,420)}
+  P.pose("crouch");await ew(140);P.pose("shoot");P.to(450,414,220,"ease-out");D.pose("block");D.to(490,384,220,"ease-out");await ew(150);
+  const p=world(P.el,60,3);const sh=eShot(p,320,1350);await P.to(450,440,250,"ease-in");await ew(300);eClock(0);await sh;
+  P.flip=true;for(let i=0;i<5;i++){P.pose(i%2?"idle":"layup","grin");await ew(220)}P.pose("layup","grin");
+  eBanner("THE WAVE");eCap("Series over. He waves goodbye.");await ew(1800)}
+async function eBang(){const C=eActor(L_("#1d428a","#ffc72c",30,"#e0ac69","short",{hc:"#2a1a10"}),120,440,1.3),D=eActor(L_("#f2f0ea","#007ac1",25,"#8d5524","short"),420,345,1.15);
+  D.pose("guard");eHold=C;eClock(5.0);await C.to(370,440,1700,"linear");
+  C.pose("crouch");await ew(110);C.pose("shoot");C.to(370,414,220,"ease-out");await ew(140);
+  const p=world(C.el,60,3);const sh=eShot(p,330,1250);await C.to(370,440,240,"ease-in");eClock(0.6,0.6);await sh;eClock(0);
+  eBanner("BANG! BANG!");eCap("Way past half court. Ballgame.");for(let i=0;i<6;i++){C.pose(i%2?"cheer":"idle","grin");await C.to(370+(i%2?7:-7),440,110)}await ew(1500)}
+async function eBlock(){const O=eActor(L_("#f2f0ea","#1d428a",9,"#8d5524","short",{beard:true}),280,440,1.25),Lb=eActor(L_("#860038","#fdbb30",23,"#8d5524","short",{beard:true,band:"#ffffff"}),660,460,1.3);
+  eHold=O;$("#eggClock").innerHTML=clockSVG(14);eCap("2016 FINALS · GAME 7 · TIED 89–89 · UNDER 2 MINUTES LEFT");
+  const chase=Lb.run(450,262,1500,"ease-in");await O.run(390,262,1250,"linear");
+  O.pose("layup","mad");eHold=null;const b=$("#eggBall"),bp=eBallPos();ean(b,[ballAt(bp.x,bp.y),ballAt(395,110)],320);O.to(390,236,300,"ease-out");
+  await chase;Lb.pose("block","mad");await Lb.to(430,230,180,"ease-out");
+  await ean(b,[ballAt(395,110),ballAt(392,40)],120);if(!reduce)EGSTAGE().animate([{transform:EGSTAGE().style.transform+" translate(-4px,2px)"},{transform:EGSTAGE().style.transform}],{duration:180,easing:"steps(3)"});
+  await ew(260);await ean(b,arcKF({x:392,y:40},{x:560,y:300},60),650);
+  Lb.to(430,262,220,"ease-in");O.to(390,262,220,"ease-in");O.pose("head","shock");Lb.pose("cheer","mad");eBanner("THE BLOCK",340);eCap("Chased down from behind. Pinned on the glass.");await ew(1900)}
+async function eggPlay(e,isNew){if(!e)return;const box=$("#egg");EG.abort=true;await new Promise(r=>setTimeout(r,0));
+  EG={tok:EG.tok+1,abort:false};const tok=EG.tok;eHold=null;clearInterval(eClockT);
+  EGSTAGE().querySelectorAll(".eact,.eggban").forEach(x=>x.remove());$("#eggBall").innerHTML=BALL;$("#eggBall").style.transform="translate(-50px,-50px)";
+  $("#eggHoop").innerHTML=HOOP().replace('id="net"','id="eNet"').replace('id="rim"','id="eRim"').replace('id="lights"','');eggBgDraw();
+  $("#eggK").textContent=isNew?"EASTER EGG UNLOCKED · "+e.name:"EASTER EGG · "+e.name;eCap(e.cap);$("#eggClock").innerHTML="";
+  const from=document.activeElement;box.hidden=false;eggFit();const btn=$("#eggBtn");btn.textContent="SKIP ▶";btn.focus();
+  const ended=new Promise(r=>eggDone=r);
+  btn.onclick=()=>{EG.abort=true;eggDone()};box.onkeydown=ev=>{if(ev.key==="Escape"){EG.abort=true;eggDone()}if(ev.key==="Tab"){ev.preventDefault();btn.focus()}};
+  e.run().then(()=>{if(tok===EG.tok&&!box.hidden){btn.textContent=isNew?"NICE! CONTINUE ▶":"CONTINUE ▶";btn.focus()}},()=>{});
+  await ended;EG.abort=true;clearInterval(eClockT);box.hidden=true;eHold=null;if(from&&from.focus)from.focus({preventScroll:true})}
+async function eggMaybe(name){const e=EGGS.find(x=>x.who===name&&!LK.eggs.includes(x.id));if(!e)return;
+  LK.eggs=[...LK.eggs,e.id];lkEarn(50);lkSave();await eggPlay(e,true)}
 // pixel locker-room backdrop: a wall of lockers, a bench, tile floor and a spotlight on your baller
 function lkBg(){const cv=$("#lkBg"),U=4,W=Math.ceil(innerWidth/U),H=Math.ceil(innerHeight/U);cv.width=W;cv.height=H;const c=cv.getContext("2d");
   const px=(col,x,y,w=1,h=1)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)};let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
