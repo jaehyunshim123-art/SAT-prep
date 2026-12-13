@@ -190,6 +190,29 @@ input::placeholder{color:#6b7591}
 .egglist li div{flex:1;font:18px/1.2 var(--vt)}.egglist li b{display:block;font:9px var(--px);letter-spacing:2px;color:var(--gold);margin-bottom:4px}
 .egglist li.no b{color:var(--muted)}
 .egglist button{font:9px var(--px);min-height:40px;padding:0 10px;background:var(--cyan);color:#0b1a1b;border:3px solid #000;cursor:pointer}
+#pfx{position:fixed;inset:0;z-index:46;background:radial-gradient(circle at 50% 55%,#1d2336,#06070b 72%);overflow:hidden;display:flex;align-items:center;justify-content:center;--rc:#8fa3b8}
+#pfx[hidden]{display:none}
+#pfx.dark{background:radial-gradient(circle at 50% 60%,#11131c,#020203 70%)}
+.pfx-beam{position:absolute;bottom:-30vh;left:8vw;width:22vw;min-width:120px;height:150vh;background:linear-gradient(to top,var(--rc),transparent 75%);opacity:0;transform-origin:50% 100%;transform:rotate(30deg);mix-blend-mode:screen;pointer-events:none}
+.pfx-beam.r{left:auto;right:8vw;transform:rotate(-30deg)}
+#pfx.beams .pfx-beam{animation:beam 1.6s steps(8) infinite alternate}#pfx.beams .pfx-beam.r{animation-name:beamr}
+@keyframes beam{from{opacity:.15;transform:rotate(38deg)}to{opacity:.55;transform:rotate(14deg)}}@keyframes beamr{from{opacity:.15;transform:rotate(-38deg)}to{opacity:.55;transform:rotate(-14deg)}}
+#pfxStage{position:relative;width:min(560px,96vw);height:min(600px,88vh);display:flex;align-items:center;justify-content:center}
+#pfxStage>*{position:absolute}
+.pfx-pack svg{width:min(220px,50vw);height:auto;display:block}
+.pfx-pack.glow svg{filter:drop-shadow(0 0 18px var(--rc)) drop-shadow(0 0 4px #fff)}
+.pfx-pack.shake{animation:pshake .65s steps(8) infinite}
+.pfx-flash{inset:-50vh -50vw;background:#fff;pointer-events:none;animation:pflash .3s steps(3) forwards}@keyframes pflash{from{opacity:.9}to{opacity:0}}
+.pfx-spark{position:absolute;left:50%;top:50%;width:8px;height:8px;display:block}
+.pfx-badge{font:clamp(26px,7vw,52px) var(--px);letter-spacing:6px;color:var(--rc);text-shadow:5px 5px 0 #000,0 0 24px var(--rc)}
+.pfx-clue{font:14px/1.8 var(--px);letter-spacing:4px;color:#f2f0ea;text-align:center;text-shadow:3px 3px 0 #000;top:62%}
+.pfx-sw{display:inline-block;width:80px;height:34px;border:6px solid;box-shadow:4px 4px 0 #000;margin-top:10px}
+.pfx-tunnel{left:50%;bottom:8%;width:min(420px,90vw);height:72%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--rc) 55%,#fff) 0 8%,#14161f 30%,#05060a 70%);border:6px solid #000;border-bottom:0;border-radius:50% 50% 0 0/30% 30% 0 0}
+.pfx-walker{left:50%;bottom:8%;transform-origin:50% 100%;transform:translateX(-50%) scale(.22)}
+.pfx-walker svg{display:block;image-rendering:pixelated}
+.pfx-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 26px;min-width:min(320px,88vw);background:#0d1018;border:5px solid;box-shadow:0 0 0 4px #000,0 0 40px var(--rc),8px 8px 0 #000;text-align:center}
+.pfx-card b{font:16px/1.5 var(--px);letter-spacing:2px}.pfx-card>span{font:10px/1.6 var(--px);letter-spacing:2px}
+#pfxSkip{position:absolute;right:16px;bottom:16px}
 #egg{position:fixed;inset:0;z-index:45;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
 #egg[hidden]{display:none}
 .eggk{margin:0;font:11px var(--px);letter-spacing:3px;color:var(--gold);text-shadow:3px 3px 0 #000}
@@ -199,6 +222,10 @@ input::placeholder{color:#6b7591}
 #eggBall{position:absolute;left:0;top:0;width:24px;height:24px;z-index:900}
 .eggban{position:absolute;left:0;right:0;top:110px;padding:8px 0;background:rgba(7,8,12,.78);text-align:center;font:26px var(--px);color:var(--gold);text-shadow:5px 5px 0 #000;letter-spacing:4px;z-index:950;animation:eban .5s steps(4)}
 @keyframes eban{from{transform:scale(2.2);opacity:0}}
+.egc{display:flex;align-items:stretch;border:4px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.6);background:#0b0b0f;font-family:var(--px)}
+.egc span{padding:8px 8px;font-size:11px;color:#ffd23f;background:#1b2133;border-right:3px solid #000;display:flex;align-items:center}
+.egc b{padding:8px 12px;font-size:20px;color:#ff3b30;text-shadow:0 0 6px rgba(255,59,48,.7);min-width:96px;text-align:right}
+.egc.zero b{color:#fff;background:#b3261e;text-shadow:none}
 #eggCap{margin:0;font:22px var(--vt);color:var(--ink);text-align:center;min-height:26px;max-width:800px}
 #eggBtn{min-width:200px}
 @media(max-width:860px){.lkwrap{grid-template-columns:1fr;padding:12px 12px 28px;gap:12px}.lkrail{position:static;display:grid;grid-template-columns:repeat(3,1fr);order:2}.lkrail button{font-size:8px;letter-spacing:1px;min-height:46px;padding:0 8px;justify-content:center}.lkrail button[aria-selected="true"]{transform:none}.lkrail button i{display:none}.lkstage{order:1}.lkpanel{order:3}.lkstage{padding:10px 0 0}.lkpanel{max-height:none}}
@@ -282,10 +309,11 @@ input::placeholder{color:#6b7591}
 </section>
 <section id="egg" role="dialog" aria-modal="true" aria-labelledby="eggK" hidden>
   <p class="eggk" id="eggK">EASTER EGG</p>
-  <div id="eggBox"><div id="eggStage"><canvas id="eggBg" width="200" height="113"></canvas><div id="eggClock" style="position:absolute;left:24px;top:16px;transform:scale(.75);transform-origin:0 0;z-index:960"></div><svg id="eggHoop" viewBox="0 0 30 45" width="120" height="180" style="position:absolute;left:340px;top:10px" aria-hidden="true"></svg><div id="eggBall" aria-hidden="true"></div></div></div>
+  <div id="eggBox"><div id="eggStage"><canvas id="eggBg" width="200" height="113"></canvas><div id="eggClock" style="position:absolute;left:20px;top:14px;z-index:960"></div><svg id="eggHoop" viewBox="0 0 30 45" width="120" height="180" style="position:absolute;left:340px;top:10px" aria-hidden="true"></svg><div id="eggBall" aria-hidden="true"></div></div></div>
   <p id="eggCap" aria-live="polite"></p>
   <button class="btn gold" id="eggBtn" type="button">SKIP ▶</button>
 </section>
+<section id="pfx" role="dialog" aria-modal="true" aria-label="Pack opening" hidden><div class="pfx-beam"></div><div class="pfx-beam r"></div><div id="pfxStage"></div><button class="chip" id="pfxSkip" type="button">SKIP ▶</button></section>
 <div id="lkDoors" aria-hidden="true"><i></i><i></i></div>
 <div id="scene">
   <canvas id="arena" aria-hidden="true"></canvas><div id="shade"></div>
@@ -610,7 +638,19 @@ const JERSEYS=[
  {id:"royal",name:"Royal Court",price:320,jersey:"#5b3fbf",trim:"#ffd23f",shorts:"#2d1f63"},
  {id:"pin",name:"Pinstripe",price:400,jersey:"#1b1d22",trim:"#f2f0ea",shorts:"#1b1d22",pat:"pin",alt:"#3a3e47"},
  {id:"split",name:"Two-Tone",price:450,jersey:"#d9442b",trim:"#ffffff",shorts:"#23306b",pat:"split",alt:"#23306b"},
- {id:"gold",name:"Gold Rush",price:600,jersey:"#ffd23f",trim:"#1a1405",shorts:"#1a1405"}];
+ {id:"gold",name:"Gold Rush",price:600,jersey:"#ffd23f",trim:"#1a1405",shorts:"#1a1405"},
+ // signature jerseys come with lookalike pulls from packs
+ {id:"sig-steph",sig:1,name:"Steph Look",price:0,jersey:"#1d428a",trim:"#ffc72c",shorts:"#1d428a"},
+ {id:"sig-lebron",sig:1,name:"LeBron Look",price:0,jersey:"#fdb927",trim:"#552583",shorts:"#fdb927"},
+ {id:"sig-mj",sig:1,name:"MJ Look",price:0,jersey:"#ce1141",trim:"#111111",shorts:"#ce1141"},
+ {id:"sig-kobe",sig:1,name:"Kobe Look",price:0,jersey:"#fdb927",trim:"#552583",shorts:"#fdb927"},
+ {id:"sig-kd",sig:1,name:"KD Look",price:0,jersey:"#1d1160",trim:"#e56020",shorts:"#1d1160"},
+ {id:"sig-giannis",sig:1,name:"Giannis Look",price:0,jersey:"#00471b",trim:"#eee1c6",shorts:"#00471b"},
+ {id:"sig-luka",sig:1,name:"Luka Look",price:0,jersey:"#552583",trim:"#fdb927",shorts:"#552583"},
+ {id:"sig-wemby",sig:1,name:"Wemby Look",price:0,jersey:"#c4ced4",trim:"#111111",shorts:"#c4ced4"},
+ {id:"sig-shaq",sig:1,name:"Shaq Look",price:0,jersey:"#552583",trim:"#fdb927",shorts:"#552583"},
+ {id:"sig-ai",sig:1,name:"A.I. Look",price:0,jersey:"#006bb6",trim:"#ed174c",shorts:"#006bb6",pat:"side",alt:"#ed174c"},
+ {id:"sig-jokic",sig:1,name:"Jokić Look",price:0,jersey:"#0e2240",trim:"#fec524",shorts:"#0e2240"}];
 const LK=Object.assign({name:"YOU",coins:150,num:1,look:{skin:"#8d5524",hc:"#120c08",hair:"short",band:"#ffffff",beard:false},jersey:"street",owned:["street"],paid:[],unlocked:[],eggs:[]},store.get("dunk-locker",{}));
 const lkSave=()=>store.set("dunk-locker",LK);
 function lkApply(){const j=JERSEYS.find(x=>x.id===LK.jersey)||JERSEYS[0];for(const k of ["pat","alt"])delete ME[k];
@@ -1366,7 +1406,7 @@ function lkDraw(){
   packUI();eggUI();
   lkRadio($("#lkBand"),LK_BAND,LK.look.band||null,(v,i)=>v?"Headband color "+i:"none",v=>v?`background:${v}`:"",v=>LK.look.band=v);
   lkRadio($("#lkBeard"),[false,true],!!LK.look.beard,v=>v?"beard":"none",()=>"",v=>LK.look.beard=v);
-  $("#lkShop").innerHTML=JERSEYS.map(j=>{const own=LK.owned.includes(j.id),eq=LK.jersey===j.id;
+  $("#lkShop").innerHTML=JERSEYS.filter(j=>!j.sig||LK.owned.includes(j.id)).map(j=>{const own=LK.owned.includes(j.id),eq=LK.jersey===j.id;
     return `<button type="button" data-id="${j.id}" class="${eq?"eq":""} ${!own&&LK.coins<j.price?"poor":""}" aria-label="${j.name}, ${eq?"wearing":own?"owned, tap to wear":j.price+" coins"}">${svgP({...ME,jersey:j.jersey,trim:j.trim,shorts:j.shorts,pat:j.pat||null,alt:j.alt||null,pose:"idle"},42,84)}<span>${j.name}</span>${eq?`<span style="color:var(--gold)">WEARING</span>`:own?`<span style="color:var(--cyan)">OWNED · WEAR</span>`:`<span class="pr">${COIN} ${j.price}</span>`}</button>`}).join("");
   $("#lkShop").querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=JERSEYS.find(x=>x.id===b.dataset.id),m=$("#lkMsg");
     if(!LK.owned.includes(j.id)){if(LK.coins<j.price){m.textContent=`Need ${j.price-LK.coins} more coins for ${j.name}.`;return}
@@ -1382,8 +1422,25 @@ const PACK_ITEMS=[
  {id:"hair:spikes",kind:"hair",v:"spikes",name:"Spikes",r:1},{id:"dye:#f4f1e4",kind:"dye",v:"#f4f1e4",name:"Platinum Dye",r:1},{id:"dye:#ff6fb5",kind:"dye",v:"#ff6fb5",name:"Pink Dye",r:1},
  {id:"hair:durag",kind:"hair",v:"durag",name:"Durag",r:2},{id:"hair:puffs",kind:"hair",v:"puffs",name:"Puffs",r:2},
  {id:"dye:#3fa9ff",kind:"dye",v:"#3fa9ff",name:"Electric Blue Dye",r:2},{id:"dye:#8be04e",kind:"dye",v:"#8be04e",name:"Lime Dye",r:2},
- {id:"hair:crown",kind:"hair",v:"crown",name:"The Crown",r:3},{id:"dye:#ffcf3a",kind:"dye",v:"#ffcf3a",name:"Gold Dye",r:3}];
+ {id:"hair:crown",kind:"hair",v:"crown",name:"The Crown",r:3},{id:"dye:#ffcf3a",kind:"dye",v:"#ffcf3a",name:"Gold Dye",r:3},
+ // player lookalikes: a full preset (look + number + signature jersey)
+ {id:"look:steph",kind:"look",name:"Steph Curry Look",r:3,num:30,jid:"sig-steph",look:{skin:"#e0ac69",hair:"short",hc:"#2a1a10",band:null,beard:false}},
+ {id:"look:lebron",kind:"look",name:"LeBron James Look",r:3,num:23,jid:"sig-lebron",look:{skin:"#8d5524",hair:"buzz",hc:"#120c08",band:"#ffffff",beard:true}},
+ {id:"look:mj",kind:"look",name:"Michael Jordan Look",r:3,num:23,jid:"sig-mj",look:{skin:"#5a3825",hair:"bald",hc:"#120c08",band:null,beard:false}},
+ {id:"look:kobe",kind:"look",name:"Kobe Bryant Look",r:3,num:24,jid:"sig-kobe",look:{skin:"#8d5524",hair:"bald",hc:"#120c08",band:null,beard:false}},
+ {id:"look:kd",kind:"look",name:"Kevin Durant Look",r:2,num:35,jid:"sig-kd",look:{skin:"#8d5524",hair:"short",hc:"#120c08",band:null,beard:true}},
+ {id:"look:giannis",kind:"look",name:"Giannis Look",r:2,num:34,jid:"sig-giannis",look:{skin:"#8d5524",hair:"short",hc:"#120c08",band:null,beard:true}},
+ {id:"look:luka",kind:"look",name:"Luka Dončić Look",r:2,num:77,jid:"sig-luka",look:{skin:"#f1c27d",hair:"short",hc:"#7a4a25",band:null,beard:true}},
+ {id:"look:wemby",kind:"look",name:"Wembanyama Look",r:2,num:1,jid:"sig-wemby",look:{skin:"#5a3825",hair:"twists",hc:"#120c08",band:null,beard:false}},
+ {id:"look:shaq",kind:"look",name:"Shaq Look",r:2,num:34,jid:"sig-shaq",look:{skin:"#5a3825",hair:"bald",hc:"#120c08",band:null,beard:true}},
+ {id:"look:ai",kind:"look",name:"Allen Iverson Look",r:2,num:3,jid:"sig-ai",look:{skin:"#8d5524",hair:"cornrows",hc:"#120c08",band:"#ffffff",beard:false}},
+ {id:"look:jokic",kind:"look",name:"Nikola Jokić Look",r:2,num:15,jid:"sig-jokic",look:{skin:"#ffdbac",hair:"short",hc:"#4a3020",band:null,beard:false}}];
 const HAIRNAME={short:"short",buzz:"buzz",afro:"afro",locs:"locs",bald:"bald",flattop:"high-top",cornrows:"cornrows",twists:"twists",bun:"top bun",mohawk:"mohawk",frohawk:"frohawk",spikes:"spikes",durag:"durag",puffs:"puffs",crown:"crown"};
+const KINDNAME={hair:"HAIRSTYLE",dye:"HAIR DYE",look:"PLAYER LOOK"};
+function itemLook(it){const l={...ME};if(it.kind==="hair")l.hair=it.v;else if(it.kind==="dye"){l.hc=it.v;if(["bald","buzz"].includes(l.hair))l.hair="afro"}else{const j=JERSEYS.find(x=>x.id===it.jid);delete l.pat;delete l.alt;
+  Object.assign(l,it.look,{band:it.look.band||null,num:it.num,jersey:j.jersey,trim:j.trim,shorts:j.shorts},j.pat?{pat:j.pat,alt:j.alt}:{})}return l}
+function packWear(it){if(it.kind==="hair")LK.look.hair=it.v;else if(it.kind==="dye")LK.look.hc=it.v;
+  else{LK.look={...it.look};LK.num=it.num;if(!LK.owned.includes(it.jid))LK.owned=[...LK.owned,it.jid];LK.jersey=it.jid}lkSave();lkApply();lkDraw();lkFlex()}
 const PACKSVG=`<svg viewBox="0 0 30 40" width="150" height="200" shape-rendering="crispEdges">${R(1,0,28,40,"#000")+R(2,1,26,38,"#8f74ff")+R(2,1,26,4,"#b6a4ff")+R(2,35,26,4,"#5b3fbf")+R(4,8,22,22,"#5b3fbf")+R(5,9,20,20,"#ffd23f")+R(7,11,16,16,"#e8702a")+R(14,11,2,16,"#3a1c0c")+R(7,18,16,2,"#3a1c0c")+R(9,12,3,3,"#ffa15a")+R(2,1,1,38,"#c9bcff")+R(5,32,20,1,"#ffd23f")}</svg>`;
 let packBusy=false;
 function packUI(){if(packBusy)return;$("#packBuy").innerHTML=`OPEN STYLE PACK · ${COIN} ${PACK_COST}`;$("#packBuy").setAttribute("aria-label",`Open a style pack for ${PACK_COST} coins`);
@@ -1391,16 +1448,49 @@ function packUI(){if(packBusy)return;$("#packBuy").innerHTML=`OPEN STYLE PACK ·
   $("#packOdds").textContent=`${LK.unlocked.length} of ${PACK_ITEMS.length} collected · ${RARITY.map(r=>r.n.toLowerCase()+" "+Math.round(r.p*100)+"%").join(" · ")}`}
 function packRoll(){let x=Math.random(),r=0;for(;r<3&&x>RARITY[r].p;r++)x-=RARITY[r].p;const pool=PACK_ITEMS.filter(i=>i.r===r);return pool[Math.floor(Math.random()*pool.length)]}
 async function packOpen(){if(packBusy)return;const m=$("#lkMsg");if(LK.coins<PACK_COST){m.textContent=`Need ${PACK_COST-LK.coins} more coins. Play a Daily Dunk or a Knockout game.`;return}
-  packBusy=true;LK.coins-=PACK_COST;const it=packRoll(),dup=LK.unlocked.includes(it.id);if(dup)LK.coins+=40;else LK.unlocked=[...LK.unlocked,it.id];lkSave();lkCoins();
-  const art=$("#packArt"),out=$("#packOut");out.innerHTML="";art.hidden=false;art.innerHTML=PACKSVG;art.className="";void art.offsetWidth;
-  if(!reduce){art.className="shake";await new Promise(r=>setTimeout(r,600));art.className="burst";await new Promise(r=>setTimeout(r,250))}
-  art.hidden=true;const rr=RARITY[it.r],look={...ME,pose:"cheer",face:"happy"};if(it.kind==="hair")look.hair=it.v;else look.hc=it.v;
-  out.innerHTML=`<div class="pcard" style="border-color:${rr.c}"><span style="color:${rr.c}">${rr.n}</span>${svgP(look,70,140)}<b style="color:${rr.c}">${esc(it.name)}</b><span style="color:${dup?"var(--muted)":"var(--cyan)"}">${dup?"DOUBLE · +40 COINS BACK":"NEW UNLOCK!"}</span></div>
-    <div class="prow2" style="margin-top:10px"><button class="btn cyan" id="packWear" type="button" style="width:auto;padding:12px 16px">WEAR IT</button><button class="btn dark" id="packAgain" type="button" style="width:auto;padding:12px 16px">BACK TO PACK</button></div>`;
-  if(it.r>=2&&!reduce)confetti(it.r===3?90:40);m.textContent=`${rr.n}: ${it.name}${dup?" (double, 40 coins back)":" unlocked"}.`;
-  packBusy=false;lkDraw();$("#packBuy").parentElement.hidden=true;
-  $("#packWear").onclick=()=>{if(it.kind==="hair")LK.look.hair=it.v;else LK.look.hc=it.v;lkSave();lkApply();lkDraw();lkFlex();m.textContent=`Wearing ${it.name}.`};
-  $("#packAgain").onclick=()=>{out.innerHTML="";art.hidden=false;art.className="";$("#packBuy").parentElement.hidden=false;$("#packBuy").focus()};$("#packWear").focus()}
+  packBusy=true;LK.coins-=PACK_COST;const it=packRoll(),dup=LK.unlocked.includes(it.id);if(dup)LK.coins+=40;else{LK.unlocked=[...LK.unlocked,it.id];if(it.jid&&!LK.owned.includes(it.jid))LK.owned=[...LK.owned,it.jid]}
+  lkSave();lkCoins();await packShow(it,dup);packBusy=false;lkDraw();m.textContent=`${RARITY[it.r].n}: ${it.name}${dup?" (double, 40 coins back)":" unlocked"}.`;$("#packBuy").focus()}
+let PF={skip:false};
+const pw=ms=>new Promise(r=>{if(PF.skip||reduce)return r();const t=setTimeout(r,ms);PF.wake=()=>{clearTimeout(t);r()}});
+function pfAnim(el,kf,ms,ease="linear"){if(PF.skip||reduce)ms=1;return el.animate(kf,{duration:ms,easing:ease,fill:"forwards"}).finished.catch(()=>{})}
+function pfSparks(c,n){const st=$("#pfxStage");for(let i=0;i<n;i++){const d=document.createElement("i");d.className="pfx-spark";d.style.background=i%3?c:"#fff";st.appendChild(d);
+  const a=Math.random()*6.28,r=120+Math.random()*220;pfAnim(d,[{transform:"translate(-50%,-50%)",opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r}px))`,opacity:0}],700+Math.random()*500,"ease-out").then(()=>d.remove())}}
+async function packShow(it,dup){
+  const ov=$("#pfx"),st=$("#pfxStage"),rr=RARITY[it.r],big=it.r>=2,from=document.activeElement;PF={skip:false};
+  ov.style.setProperty("--rc",rr.c);ov.className="";st.innerHTML="";ov.hidden=false;$("#pfxSkip").hidden=false;$("#pfxSkip").focus();
+  const add=(cls,html="")=>{const d=document.createElement("div");d.className=cls;d.innerHTML=html;st.appendChild(d);return d};
+  // 1. the pack drops in and shakes; rare+ glows in its color
+  const pk=add("pfx-pack",PACKSVG);await pfAnim(pk,[{transform:"translateY(60vh)"},{transform:"none"}],380,"steps(6)");
+  if(it.r>=1)pk.classList.add("glow");pk.classList.add("shake");await pw(650);
+  // 2. it tears open
+  add("pfx-flash");pfSparks(it.r?rr.c:"#f2f0ea",it.r>=1?26:10);await pfAnim(pk,[{transform:"none",opacity:1},{transform:"scale(1.5)",opacity:0}],260,"steps(3)");pk.remove();
+  if(it.r>=1){ // entrance for rare and better
+    ov.classList.add("dark");await pw(250);ov.classList.add("beams");await pw(it.r>=2?700:450);
+    const bd=add("pfx-badge",rr.n);pfAnim(bd,[{transform:"scale(3)",opacity:0},{transform:"scale(1)",opacity:1}],320,"steps(4)");if(it.r>=3&&!reduce)ov.animate([{transform:"translate(-6px,3px)"},{transform:"none"}],{duration:200,easing:"steps(3)"});
+    await pw(big?850:650);
+    const cl=add("pfx-clue",KINDNAME[it.kind]);await pw(big?650:450);
+    if(it.kind==="look"){const j=JERSEYS.find(x=>x.id===it.jid);cl.innerHTML=`${KINDNAME[it.kind]}<br><span style="font-size:42px;color:${rr.c}">#${it.num}</span>`;await pw(750);
+      cl.insertAdjacentHTML("beforeend",`<br><span class="pfx-sw" style="background:${j.jersey};border-color:${j.trim}"></span>`);await pw(700)}
+    bd.remove();cl.remove();
+    if(big){ // walkout: a silhouette walks out of the tunnel, then lights up
+      const tn=add("pfx-tunnel"),wk=add("pfx-walker");const look=itemLook(it);let k=0;
+      const iv=setInterval(()=>wk.innerHTML=svgP({...look,pose:k++%2?"run1":"run2",face:"neutral"},140,280),130);wk.innerHTML=svgP({...look,pose:"run1"},140,280);
+      await pfAnim(wk,[{transform:"translateX(-50%) scale(.22)",filter:"brightness(0)"},{transform:"translateX(-50%) scale(1.05)",filter:"brightness(0)"}],1300,"ease-in");clearInterval(iv);
+      wk.innerHTML=svgP({...look,pose:"cheer",face:"happy"},140,280);add("pfx-flash");pfSparks(rr.c,it.r>=3?40:24);
+      await pfAnim(wk,[{transform:"translateX(-50%) scale(1.05)",filter:"brightness(0)"},{transform:"translateX(-50%) scale(1.05)",filter:"brightness(1)"}],260,"steps(3)");await pw(700);
+      await pfAnim(wk,[{opacity:1},{opacity:0}],200,"steps(2)");tn.remove();wk.remove()}
+  }
+  // 3. the card
+  $("#pfxSkip").hidden=true;
+  const card=add("pfx-card",`<span class="pfx-r" style="color:${rr.c}">${rr.n} · ${KINDNAME[it.kind]}</span>${svgP({...itemLook(it),pose:"cheer",face:"happy"},96,192)}<b style="color:${rr.c}">${esc(it.name)}</b>
+    <span style="color:${dup?"var(--muted)":"var(--cyan)"}">${dup?"DOUBLE · +40 COINS BACK":"NEW UNLOCK!"}</span>
+    <div class="prow2"><button class="btn cyan" id="pfxWear" type="button" style="width:auto;padding:12px 16px">WEAR IT</button><button class="btn dark" id="pfxDone" type="button" style="width:auto;padding:12px 16px">CONTINUE</button></div>`);
+  card.style.borderColor=rr.c;PF.skip=false;
+  const done=new Promise(r=>{$("#pfxWear").onclick=()=>{packWear(it);$("#pfxWear").textContent="WEARING ✓";$("#pfxDone").focus()};$("#pfxDone").onclick=r;ov.onkeydown=e=>{if(e.key==="Escape")r();
+    if(e.key==="Tab"){const f=[$("#pfxWear"),$("#pfxDone")],x=f.indexOf(document.activeElement);e.preventDefault();f[(x+1)%2].focus()}}});
+  $("#pfxWear").focus();await pfAnim(card,[{transform:"scale(.2) rotateY(90deg)"},{transform:"none"}],380,"steps(5)");if(it.r>=3&&!reduce){pfSparks("#ffd23f",50);confetti(80)}
+  await done;ov.hidden=true;st.innerHTML="";if(from&&from.focus)from.focus({preventScroll:true})}
+$("#pfxSkip").onclick=()=>{PF.skip=true;PF.wake&&PF.wake()};
 $("#packBuy").onclick=packOpen;
 // ---------- easter eggs: famous buzzer-beaters and plays, pixel re-enactments
 const EGGS=[
@@ -1437,53 +1527,56 @@ let eHold=null;
 (function f(t){requestAnimationFrame(f);if($("#egg").hidden||!eHold)return;const w=world(eHold.el,60,92+Math.abs(Math.sin(t/150))*38);$("#eggBall").style.transform=`translate(${w.x-12}px,${w.y-12}px)`})(0);
 const eBallPos=()=>{const m=new DOMMatrix(getComputedStyle($("#eggBall")).transform);return{x:m.e+12,y:m.f+12}};
 const RIM={x:400,y:78};
-async function eShot(from,h,ms,make=true){eHold=null;const b=$("#eggBall");await ean(b,arcKF(from,{x:RIM.x,y:RIM.y-10},h),ms);
+function eShot(...a){return eSafe(eShot_(...a))}
+async function eShot_(from,h,ms,make=true){eHold=null;const b=$("#eggBall");await ean(b,arcKF(from,{x:RIM.x,y:RIM.y-10},h),ms);
   if(make){$("#eNet").animate([{transform:"scaleY(1)"},{transform:"scaleY(1.4)"},{transform:"scaleY(.85)"},{transform:"scaleY(1)"}],{duration:420,easing:"steps(4)"});
     await ean(b,[ballAt(RIM.x,RIM.y-10),ballAt(RIM.x,RIM.y+30),ballAt(RIM.x+4,RIM.y+150)],520)}}
 function eBanner(t,top){const d=document.createElement("div");d.className="eggban";d.textContent=t;if(top)d.style.top=top+"px";EGSTAGE().appendChild(d)}
-let eClockT=0;function eClock(from,to=0,spd=1){clearInterval(eClockT);const t0=performance.now(),draw=v=>$("#eggClock").innerHTML=clockSVG(v,v<=0);draw(from);
+const gcFmt=v=>v>=60?Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0"):(Math.max(0,Math.floor(v*10)/10)).toFixed(1);
+let eClockT=0;function eClock(per,from,to=0,spd=1){clearInterval(eClockT);const t0=performance.now(),draw=v=>$("#eggClock").innerHTML=`<div class="egc${v<=0?" zero":""}"><span>${per}</span><b>${gcFmt(v)}</b></div>`;draw(from);
   eClockT=setInterval(()=>{const v=Math.max(to,from-(performance.now()-t0)/1000*spd);draw(v);if(v<=to)clearInterval(eClockT)},50)}
 const eCap=t=>$("#eggCap").textContent=t;
 // jersey looks: colors only, no logos
 const L_=(jersey,trim,num,skin,hair,extra={})=>({jersey,trim,shorts:jersey,num,skin,hair,hc:"#120c08",...extra});
 async function eLast(){const J=eActor(L_("#ce1141","#111111",23,"#5a3825","bald"),500,330,1.15),D=eActor(L_("#4b2e83","#5fb4e5",3,"#f1c27d","short",{hc:"#3b2416"}),455,305,1.1);
-  D.pose("guard","mad");eHold=J;$("#eggClock").innerHTML=clockSVG(5.2);
+  D.pose("guard","mad");eHold=J;eClock("4TH",7.7);
   await Promise.all([J.to(540,334,520),D.to(500,308,520)]);await ew(150);
   J.pose("cross");D.to(560,312,260);await J.to(450,326,300,"ease-out");
   D.pose("head","shock");await D.to(570,330,260,"ease-in",-80);
   J.pose("crouch");await ew(140);J.pose("shoot");J.to(450,300,220,"ease-out");await ew(150);
-  const p=world(J.el,60,3);const sh=eShot(p,150,950);await ew(260);await J.to(450,326,240,"ease-in");J.pose("shoot");await sh;
+  const p=world(J.el,60,3);const sh=eShot(p,150,950);await ew(260);await J.to(450,326,240,"ease-in");J.pose("shoot");await sh;eClock("4TH",5.2,5.2);
   eBanner("THE LAST SHOT");eCap("He holds the follow-through. Title number six.");await ew(1800)}
 async function eBounce(){const K=eActor(L_("#1a1a1a","#ce1141",2,"#8d5524","short",{beard:true}),560,300,1.1),D=eActor(L_("#006bb6","#ffffff",21,"#5a3825","buzz"),600,280,1.25);
-  D.pose("guard");eHold=K;eClock(4.2);
+  D.pose("guard");eHold=K;eClock("4TH",2.6);
   await Promise.all([K.to(660,286,900),D.to(640,276,900)]);K.pose("crouch");await ew(120);
   K.pose("shoot");D.pose("block","mad");K.to(700,270,260,"ease-out");D.to(655,250,260,"ease-out");await ew(160);
   const p=world(K.el,60,3);eHold=null;const b=$("#eggBall");const fly=ean(b,arcKF(p,{x:RIM.x+8,y:RIM.y-12},260),1250);
   await ew(300);D.to(655,276,240);await K.to(706,292,260,"ease-in");K.pose("crouch","shock");await fly;
-  eClock(0);let y=RIM.y-12;for(const [dx,hh] of [[-8,46],[10,30],[-6,18],[4,9]]){const nx=RIM.x+dx,from=eBallPos();await ean(b,arcKF(from,{x:nx,y},hh,14),260)}
+  eClock("4TH",0,0);let y=RIM.y-12;for(const [dx,hh] of [[-8,46],[10,30],[-6,18],[4,9]]){const nx=RIM.x+dx,from=eBallPos();await ean(b,arcKF(from,{x:nx,y},hh,14),260)}
   await ean(b,[ballAt(RIM.x+4,y),ballAt(RIM.x,RIM.y+30),ballAt(RIM.x+4,RIM.y+150)],600);
   $("#eNet").animate([{transform:"scaleY(1)"},{transform:"scaleY(1.4)"},{transform:"scaleY(1)"}],{duration:380,easing:"steps(3)"});
   K.pose("cheer","happy");eBanner("THE BOUNCE");eCap("Four bounces on the rim. Then it drops.");await ew(1900)}
 async function eWave(){const P=eActor(L_("#1d1d1d","#e03a3e",0,"#8d5524","short",{beard:true}),430,440,1.3),D=eActor(L_("#007ac1","#ef3b24",13,"#5a3825","short"),490,400,1.2);
-  D.pose("guard");eHold=P;eClock(5.0);
+  D.pose("guard");eHold=P;eClock("4TH",3.0);
   for(const x of [460,410,450]){await P.to(x,440,520);D.to(x+55,400,420)}
   P.pose("crouch");await ew(140);P.pose("shoot");P.to(450,414,220,"ease-out");D.pose("block");D.to(490,384,220,"ease-out");await ew(150);
-  const p=world(P.el,60,3);const sh=eShot(p,320,1350);await P.to(450,440,250,"ease-in");await ew(300);eClock(0);await sh;
+  const p=world(P.el,60,3);const sh=eShot(p,320,1350);await P.to(450,440,250,"ease-in");await sh;eClock("4TH",0,0);
   P.flip=true;for(let i=0;i<5;i++){P.pose(i%2?"idle":"layup","grin");await ew(220)}P.pose("layup","grin");
   eBanner("THE WAVE");eCap("Series over. He waves goodbye.");await ew(1800)}
 async function eBang(){const C=eActor(L_("#1d428a","#ffc72c",30,"#e0ac69","short",{hc:"#2a1a10"}),120,440,1.3),D=eActor(L_("#f2f0ea","#007ac1",25,"#8d5524","short"),420,345,1.15);
-  D.pose("guard");eHold=C;eClock(5.0);await C.to(370,440,1700,"linear");
+  D.pose("guard");eHold=C;eClock("OT",2.6);await C.to(370,440,1700,"linear");
   C.pose("crouch");await ew(110);C.pose("shoot");C.to(370,414,220,"ease-out");await ew(140);
-  const p=world(C.el,60,3);const sh=eShot(p,330,1250);await C.to(370,440,240,"ease-in");eClock(0.6,0.6);await sh;eClock(0);
+  const p=world(C.el,60,3);const sh=eShot(p,330,1250);eClock("OT",0.6);await C.to(370,440,240,"ease-in");await sh;eClock("OT",0,0);
   eBanner("BANG! BANG!");eCap("Way past half court. Ballgame.");for(let i=0;i<6;i++){C.pose(i%2?"cheer":"idle","grin");await C.to(370+(i%2?7:-7),440,110)}await ew(1500)}
 async function eBlock(){const O=eActor(L_("#f2f0ea","#1d428a",9,"#8d5524","short",{beard:true}),280,440,1.25),Lb=eActor(L_("#860038","#fdbb30",23,"#8d5524","short",{beard:true,band:"#ffffff"}),660,460,1.3);
-  eHold=O;$("#eggClock").innerHTML=clockSVG(14);eCap("2016 FINALS · GAME 7 · TIED 89–89 · UNDER 2 MINUTES LEFT");
+  eHold=O;eClock("4TH",113);eCap("2016 FINALS · GAME 7 · TIED 89–89 · UNDER 2 MINUTES LEFT");
   const chase=Lb.run(450,262,1500,"ease-in");await O.run(390,262,1250,"linear");
   O.pose("layup","mad");eHold=null;const b=$("#eggBall"),bp=eBallPos();ean(b,[ballAt(bp.x,bp.y),ballAt(395,110)],320);O.to(390,236,300,"ease-out");
   await chase;Lb.pose("block","mad");await Lb.to(430,230,180,"ease-out");
   await ean(b,[ballAt(395,110),ballAt(392,40)],120);if(!reduce)EGSTAGE().animate([{transform:EGSTAGE().style.transform+" translate(-4px,2px)"},{transform:EGSTAGE().style.transform}],{duration:180,easing:"steps(3)"});
   await ew(260);await ean(b,arcKF({x:392,y:40},{x:560,y:300},60),650);
-  Lb.to(430,262,220,"ease-in");O.to(390,262,220,"ease-in");O.pose("head","shock");Lb.pose("cheer","mad");eBanner("THE BLOCK",340);eCap("Chased down from behind. Pinned on the glass.");await ew(1900)}
+  O.pose("head","shock");await Promise.all([Lb.to(430,262,220,"ease-in"),O.to(390,262,220,"ease-in")]);Lb.pose("cheer","mad");eCap("Chased down from behind. Pinned on the glass.");
+  await ew(700);eBanner("THE BLOCK",340);await ew(1700)}
 async function eggPlay(e,isNew){if(!e)return;const box=$("#egg");EG.abort=true;await new Promise(r=>setTimeout(r,0));
   EG={tok:EG.tok+1,abort:false};const tok=EG.tok;eHold=null;clearInterval(eClockT);
   EGSTAGE().querySelectorAll(".eact,.eggban").forEach(x=>x.remove());$("#eggBall").innerHTML=BALL;$("#eggBall").style.transform="translate(-50px,-50px)";
