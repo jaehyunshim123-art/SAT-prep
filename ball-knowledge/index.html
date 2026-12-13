@@ -136,32 +136,51 @@ input::placeholder{color:#6b7591}
 .kotag.on{border-color:var(--gold);color:var(--gold)}
 .kotag.out{border-color:var(--bad);color:var(--bad)}
 .sp.kout .kob{filter:grayscale(1);opacity:.4}
-#locker{position:fixed;inset:0;z-index:30;background:rgba(5,6,10,.78);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+#locker{position:fixed;inset:0;z-index:30;overflow:auto;background:#151a26}
 #locker[hidden]{display:none}
-.lkbox{width:min(880px,100%);position:relative}
-.lkhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}.lkhead h2{flex:1;font:14px var(--px);letter-spacing:3px;margin:0;color:var(--gold)}
+#lkBg{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+#locker>header,#locker>.lkwrap{position:relative;z-index:1}
 .lkcoins{display:inline-flex;align-items:center;gap:6px}
-.lkgrid{display:grid;grid-template-columns:200px 1fr;gap:20px}
-@media(max-width:640px){.lkgrid{grid-template-columns:1fr}}
-.lkprev{background:#0d1018;border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px 8px 12px;min-height:300px}
-.lkprev svg{image-rendering:pixelated}
-.lkprev p{margin:10px 0 0;font:10px var(--px);letter-spacing:2px;padding:5px 8px;border:3px solid var(--gold);color:var(--gold);background:rgba(11,13,20,.92)}
-.lkrow{margin:0 0 12px}.lkrow>span{display:block;font:9px var(--px);letter-spacing:2px;color:var(--muted);margin-bottom:6px}
-.lkrow input{font:22px var(--vt);background:#0d1018;color:var(--ink);border:3px solid var(--line);padding:4px 8px;width:220px;max-width:100%;text-transform:uppercase}
+.lkwrap{display:grid;grid-template-columns:1fr minmax(380px,460px);gap:24px;padding:18px 24px 32px;min-height:calc(100vh - 76px)}
+.lkstage{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh}
+#lkSp{animation:lkbreath 1.2s steps(1) infinite;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
+@keyframes lkbreath{50%{transform:translateY(4px)}}
+.reduce #lkSp{animation:none}
+#lkSp svg{image-rendering:pixelated;display:block}
+#lkNm{margin:14px 0 0;font:12px var(--px);letter-spacing:3px;padding:7px 12px;border:3px solid var(--gold);color:var(--gold);background:rgba(11,13,20,.92);box-shadow:3px 3px 0 #000}
+.lkpanel{align-self:start;max-height:calc(100vh - 110px);overflow:auto}
+.lkwel{font:15px/1.6 var(--px);letter-spacing:2px;color:var(--gold);margin:6px 0 8px;text-shadow:3px 3px 0 #000}
+.lktabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 16px}
+.lktabs button{font:9px var(--px);letter-spacing:1px;min-height:46px;background:var(--panel2);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 #000;cursor:pointer;padding:0 4px}
+.lktabs button[aria-selected="true"]{background:var(--gold);color:#1a1405;border-color:#000}
+.lktabs button:focus-visible,.lkopt button:focus-visible,.lknum button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.lkrow{display:block;margin:0 0 14px}.lkrow>span{display:block;font:9px var(--px);letter-spacing:2px;color:var(--muted);margin-bottom:6px}
+.lkrow input{font:24px var(--vt);background:#0d1018;color:var(--ink);border:3px solid var(--line);padding:4px 10px;width:240px;max-width:100%;text-transform:uppercase}
 .lkrow input:focus{outline:none;border-color:var(--cyan)}
+.lknum{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.lknum button{width:56px;height:56px;font:20px var(--px);background:var(--panel2);color:var(--ink);border:3px solid #000;box-shadow:3px 3px 0 #000;cursor:pointer}
+.lknum output{font:40px var(--px);color:var(--gold);min-width:130px;text-align:center;text-shadow:4px 4px 0 #000}
 .lkopt{display:flex;flex-wrap:wrap;gap:6px}
-.lkopt button{min-width:40px;min-height:40px;border:3px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer;font:9px var(--px);letter-spacing:1px;background:var(--panel2);color:var(--ink);padding:0 8px}
+.lkopt button{min-width:42px;min-height:42px;border:3px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer;font:9px var(--px);letter-spacing:1px;background:var(--panel2);color:var(--ink);padding:0 8px}
 .lkopt button[aria-checked="true"]{outline:3px solid var(--gold);outline-offset:1px}
-.lkshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:8px}
+.lkshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;margin-top:10px}
 .lkshop button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;background:#0d1018;border:3px solid var(--line);color:var(--ink);cursor:pointer;font:8px/1.5 var(--px);letter-spacing:1px;text-align:center}
 .lkshop button:hover{border-color:var(--cyan)}
 .lkshop button.eq{border-color:var(--gold)}
 .lkshop button.poor{opacity:.55}
 .lkshop .pr{display:inline-flex;align-items:center;gap:4px;color:var(--gold)}
-.lkmsg{min-height:20px;margin:8px 0 0;font:18px var(--vt);color:var(--cyan)}
-.kolives{display:flex;align-items:center;gap:8px;margin:-4px 0 0;font:10px var(--px);letter-spacing:2px;text-shadow:2px 2px 0 #000}
-.kolives span{margin-right:4px}
-.kolives button{font:12px var(--px);min-width:44px;min-height:40px;background:var(--panel);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 #000;cursor:pointer}
+.lkmsg{min-height:20px;margin:10px 0 0;font:18px var(--vt);color:var(--cyan)}
+@media(max-width:860px){.lkwrap{grid-template-columns:1fr;padding:12px 12px 28px;gap:12px}.lkstage{padding:10px 0 0}.lkpanel{max-height:none}}
+#lkDoors{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;overflow:hidden}
+#lkDoors i{position:absolute;top:0;bottom:0;width:50.5%;background:#2f4f80;border:6px solid #1b2d4d;
+  background-image:repeating-linear-gradient(180deg,transparent 0 10px,#1b2d4d 10px 16px);background-size:60% 120px;background-repeat:no-repeat;background-position:50% 40px;box-shadow:inset 0 0 0 6px #3d64a0}
+#lkDoors i::after{content:"";position:absolute;top:46%;width:10px;height:56px;background:#c9ced6;border:3px solid #111}
+#lkDoors i:first-child{left:0}#lkDoors i:first-child::after{right:20px}
+#lkDoors i:last-child{right:0}#lkDoors i:last-child::after{left:20px}
+.btn.lk{background:#8f74ff;color:#0f0a24}
+.kosetup .kolives{margin:6px 0 16px}
+.kolives{display:flex;align-items:center;gap:10px;font:10px var(--px);letter-spacing:2px}
+.kolives button{font:14px var(--px);min-width:56px;min-height:52px;background:var(--panel);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 #000;cursor:pointer}
 .kolives button[aria-checked="true"]{background:#ff4d4f;border-color:#000;color:#fff}
 .kostatus{margin:0 0 10px;font:10px/1.6 var(--px);letter-spacing:1px;color:var(--cyan)}
 .kousd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kousd:empty{display:none}
@@ -178,27 +197,46 @@ input::placeholder{color:#6b7591}
 </style>
 </head>
 <body>
-<section id="locker" role="dialog" aria-modal="true" aria-labelledby="lkT" hidden>
-  <div class="pnl lkbox">
-    <div class="lkhead"><h2 id="lkT">LOCKER ROOM</h2><span class="chip lkcoins"></span><button class="chip" id="lkClose" type="button" aria-label="Close locker room">DONE ✕</button></div>
-    <div class="lkgrid">
-      <div class="lkprev"><div id="lkSp"></div><p id="lkNm"></p></div>
-      <div>
-        <label class="lkrow"><span>NAME</span><input id="lkName" maxlength="10" autocomplete="off" spellcheck="false"></label>
-        <label class="lkrow"><span>JERSEY NUMBER (0–99)</span><input id="lkNum" type="number" min="0" max="99" inputmode="numeric" style="width:100px"></label>
+<section id="locker" aria-labelledby="lkT" hidden>
+  <canvas id="lkBg" aria-hidden="true"></canvas>
+  <header class="hud"><button class="brand" id="lkClose" type="button" aria-label="Back to home">◀ BACK</button><span class="chip lkcoins" aria-label="Coins"></span></header>
+  <div class="lkwrap">
+    <div class="lkstage"><div id="lkSp"></div><p id="lkNm"></p></div>
+    <aside class="pnl lkpanel">
+      <p class="tag">LOCKER ROOM</p>
+      <h1 class="lkwel" id="lkT">WELCOME TO THE LOCKER ROOM</h1>
+      <p class="small" style="margin:0 0 14px">Make your baller yours. Everything saves as you go.</p>
+      <div class="lktabs" role="tablist" aria-label="Customize">
+        <button type="button" role="tab" id="lkt-name" data-t="name" aria-controls="lkp-name">NAME</button>
+        <button type="button" role="tab" id="lkt-num" data-t="num" aria-controls="lkp-num">NUMBER</button>
+        <button type="button" role="tab" id="lkt-look" data-t="look" aria-controls="lkp-look">LOOK</button>
+        <button type="button" role="tab" id="lkt-shop" data-t="shop" aria-controls="lkp-shop">JERSEYS</button>
+      </div>
+      <div class="lktab" id="lkp-name" role="tabpanel" aria-labelledby="lkt-name">
+        <label class="lkrow"><span>YOUR NAME</span><input id="lkName" maxlength="10" autocomplete="off" spellcheck="false"></label>
+        <p class="small" style="margin:0">Up to 10 letters or numbers. It goes on your name tag in Knockout.</p>
+      </div>
+      <div class="lktab" id="lkp-num" role="tabpanel" aria-labelledby="lkt-num" hidden>
+        <div class="lknum"><button type="button" id="lkMinus" aria-label="Lower number">−</button><output id="lkNumOut" aria-live="polite"></output><button type="button" id="lkPlus" aria-label="Raise number">+</button></div>
+        <label class="lkrow"><span>OR TYPE ONE (0–99)</span><input id="lkNum" type="number" min="0" max="99" inputmode="numeric" style="width:120px"></label>
+        <div class="lkrow"><span id="lkQ">QUICK PICKS</span><div class="lkopt" id="lkQuick" role="radiogroup" aria-labelledby="lkQ"></div></div>
+      </div>
+      <div class="lktab" id="lkp-look" role="tabpanel" aria-labelledby="lkt-look" hidden>
         <div class="lkrow"><span id="lkS">SKIN TONE</span><div class="lkopt" id="lkSkin" role="radiogroup" aria-labelledby="lkS"></div></div>
         <div class="lkrow"><span id="lkH">HAIR</span><div class="lkopt" id="lkHair" role="radiogroup" aria-labelledby="lkH"></div></div>
         <div class="lkrow"><span id="lkHC">HAIR COLOR</span><div class="lkopt" id="lkHc" role="radiogroup" aria-labelledby="lkHC"></div></div>
         <div class="lkrow"><span id="lkB">HEADBAND</span><div class="lkopt" id="lkBand" role="radiogroup" aria-labelledby="lkB"></div></div>
         <div class="lkrow"><span id="lkF">FACIAL HAIR</span><div class="lkopt" id="lkBeard" role="radiogroup" aria-labelledby="lkF"></div></div>
       </div>
-    </div>
-    <h3 class="h2" style="margin-top:18px">JERSEY SHOP</h3>
-    <p class="small" style="margin:6px 0 0">Earn coins by playing: Daily Dunk points pay out once per round, and Knockout pays by where you finish.</p>
-    <div class="lkshop" id="lkShop"></div>
-    <p class="lkmsg" id="lkMsg" aria-live="polite"></p>
+      <div class="lktab" id="lkp-shop" role="tabpanel" aria-labelledby="lkt-shop" hidden>
+        <p class="small" style="margin:0">Earn coins by playing: Daily Dunk points pay out once per round, and Knockout pays by where you finish.</p>
+        <div class="lkshop" id="lkShop"></div>
+      </div>
+      <p class="lkmsg" id="lkMsg" aria-live="polite"></p>
+    </aside>
   </div>
 </section>
+<div id="lkDoors" aria-hidden="true"><i></i><i></i></div>
 <div id="scene">
   <canvas id="arena" aria-hidden="true"></canvas><div id="shade"></div>
 
@@ -208,7 +246,6 @@ input::placeholder{color:#6b7591}
       <span class="chip">DUNK&nbsp;<b id="hDay">#1</b></span>
       <span style="flex:1"></span>
       <span class="chip lkcoins" aria-label="Coins"></span>
-      <button class="chip" id="lkBtn" type="button">LOCKER ROOM</button>
       <button class="chip" id="fxBtn" type="button"></button>
     </nav>
     <h1 class="logo">BALL KNOWLEDGE</h1>
@@ -217,8 +254,8 @@ input::placeholder{color:#6b7591}
       <div class="col">
         <button class="btn gold big" id="playBtn" type="button">PLAY THE DAILY DUNK ▶</button>
         <button class="btn cyan" id="koBtn" type="button">KNOCKOUT · BETA ▶</button>
-        <div class="kolives" role="radiogroup" aria-label="Knockout lives per player"><span>LIVES</span><button type="button" role="radio" data-l="1">1</button><button type="button" role="radio" data-l="2">2</button><button type="button" role="radio" data-l="3">3</button><button type="button" role="radio" data-l="5">5</button></div>
-        <p class="small" id="koCap" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000"></p>
+        <p class="small" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000">Knockout: you vs 3 AI ballers. Last one standing wins.</p>
+        <button class="btn lk" id="lkBtn" type="button">LOCKER ROOM ▶</button>
         <section class="pnl how">
           <h2 class="h2">HOW IT WORKS</h2>
           <p>7 prompts. Name one NBA player for each before the 24-second shot clock hits zero.</p>
@@ -290,6 +327,14 @@ input::placeholder{color:#6b7591}
       <div id="koPlayers" aria-hidden="true"></div>
       <div id="koBall" aria-hidden="true"></div>
       <section class="pnl" id="koPanel">
+        <div class="kosetup" id="koSetup">
+          <p class="tag">KNOCKOUT · BETA</p>
+          <h1 class="q">How many lives?</h1>
+          <p class="qs">Everybody starts with the same number. Every miss costs one. Last baller standing wins.</p>
+          <div class="kolives" role="radiogroup" aria-label="Lives per player"><button type="button" role="radio" data-l="1">1</button><button type="button" role="radio" data-l="2">2</button><button type="button" role="radio" data-l="3">3</button><button type="button" role="radio" data-l="5">5</button></div>
+          <button class="btn gold" id="koGo" type="button">TIP OFF ▶</button>
+        </div>
+        <div id="koGame" hidden>
         <p class="tag" id="koTag"></p>
         <h1 class="q" id="koQ"></h1>
         <p class="qs" id="koQs"></p>
@@ -302,6 +347,7 @@ input::placeholder{color:#6b7591}
         <ul class="sugg" id="koSg" role="listbox" aria-label="Suggestions"></ul>
         <div class="prow"><p class="msg" id="koMsg"></p><button class="pass" id="koPass" type="button" disabled>I'M OUT · PASS</button></div>
         <div class="kousd" id="koUsed"></div>
+        </div>
       </section>
       <section class="pnl" id="koEnd" hidden></section>
     </div>
@@ -1083,8 +1129,8 @@ const KO_AI=[{name:"SPLASH",skill:.9,look:{skin:"#f1c27d",hc:"#6b3e1f",hair:"sho
   {name:"HANDLES",skill:.68,look:{skin:"#c68642",hc:"#120c08",hair:"afro",jersey:"#3ccb7f",trim:"#fff",shorts:"#14402a"}}];
 let koLives=+localStorage.getItem("dunk-kolives")||3;
 function koLivesUI(){document.querySelectorAll(".kolives button").forEach(b=>b.setAttribute("aria-checked",+b.dataset.l===koLives?"true":"false"));
-  $("#koCap").textContent=`You vs 3 AI ballers, ${koLives} ${koLives===1?"life":"lives"} each. Take turns naming answers. Every miss costs a life.`}
-document.querySelectorAll(".kolives button").forEach(b=>b.onclick=()=>{koLives=+b.dataset.l;localStorage.setItem("dunk-kolives",koLives);koLivesUI()});koLivesUI();
+  (KO.players||[]).forEach(p=>{if(!p.el)return;p.lives=koLives;p.el.style.setProperty("--hw",koLives>3?"15px":"21px");koHearts(p)})}
+document.querySelectorAll(".kolives button").forEach(b=>b.onclick=()=>{koLives=+b.dataset.l;localStorage.setItem("dunk-kolives",koLives);koLivesUI()});
 const KOCLOCK=12,koSt=$("#koStage"),koBallEl=$("#koBall");
 let KO={tok:0,players:[]},koClockT=0,koResolve=null,koSel=null,koList=[],koHi=-1;
 $("#koHoop").innerHTML=HOOP().replace(/#e9eef4/g,"#aab2bb").replace(/#b9c2cc/g,"#7f8891").replace('fill="#f2f0ea" d=','fill="#c3c9d1" d=').replace('id="net"','id="koNet"').replace('id="rim"','id="koRim"').replace('id="lights"','');
@@ -1122,14 +1168,24 @@ function koSetPrompt(p){KO.prompt=p;KO.used=[];$("#koQ").textContent=p.q;$("#koQ
   $("#koTag").textContent=`KNOCKOUT · BETA · PROMPT ${KO.prompts.length}`;const pn=$("#koPanel");pn.classList.remove("kopulse");void pn.offsetWidth;pn.classList.add("kopulse")}
 function koStart(){
   koStop();const tok=KO.tok;$("#home").hidden=true;$("#game").hidden=true;$("#ko").hidden=false;$("#scene").classList.remove("home");$("#koEnd").hidden=true;$("#koPanel").hidden=false;
-  KO={tok,players:[{name:LK.name,me:true,look:ME},...KO_AI.map(a=>({...a}))],turn:0,prompts:[],order:[],meAnswers:[],meOut:false,done:false};
+  $("#koSetup").hidden=false;$("#koGame").hidden=true;koBallEl.style.opacity=0;
+  KO={tok,players:[{name:LK.name,me:true,look:ME},...KO_AI.map(a=>({...a}))],turn:0,prompts:[],order:[],meAnswers:[],meOut:false,done:false,holder:null};
   $("#koPlayers").innerHTML="";
-  KO.players.forEach(p=>{p.alive=true;p.lives=koLives;const el=document.createElement("div");el.className="sp";el.style.setProperty("--hw",koLives>3?"15px":"21px");el.innerHTML=`<div class="kosay"></div><div class="kohearts"></div><div class="kob"></div><div class="kotag"></div>`;
+  KO.players.forEach(p=>{p.alive=true;p.lives=koLives;const el=document.createElement("div");el.className="sp";el.innerHTML=`<div class="kosay"></div><div class="kohearts"></div><div class="kob"></div><div class="kotag"></div>`;
     $("#koPlayers").appendChild(el);p.el=el});
-  koLayout();KO.players.forEach(p=>{koPose(p,"idle");koHearts(p);koTag(p,p.name,p.me?"on":"")});
-  koDrawClock(KOCLOCK);$("#koLeft").textContent=4;koSetPrompt(koPickPrompt());KO.holder=KO.players[0];koInput(false);
-  koTurn(tok);
+  koLayout();KO.players.forEach(p=>{koPose(p,"idle","neutral");koTag(p,p.name,p.me?"on":"")});koLivesUI();
+  koDrawClock(KOCLOCK);$("#koLeft").textContent=4;koWalkIn(tok);
+  const pick=document.querySelector(`.kolives button[aria-checked="true"]`);if(pick&&!matchMedia("(pointer:coarse)").matches)pick.focus({preventScroll:true});
 }
+async function koWalkIn(tok){if(reduce)return;const W=koSt.clientWidth;KO.flying=true;
+  const runs=KO.players.map((p,i)=>{const from={...p.pos,x:i<2?-90:W+90};p.el.style.transform=T(from);
+    return kan(p.el,[{transform:T(from)},{transform:T(p.pos)}],1000+i*140,"ease-out")});
+  let f=0;const iv=setInterval(()=>KO.players.forEach(p=>koPose(p,f++%2?"run1":"run2","neutral")),130);
+  await Promise.all(runs);clearInterval(iv);KO.flying=false;if(tok!==KO.tok)return;KO.players.forEach(p=>koPose(p,"idle","neutral"))}
+function koBegin(){const tok=KO.tok;if(KO.started)return;KO.started=true;
+  KO.players.forEach(p=>{p.lives=koLives;koHearts(p);koPose(p,"idle")});$("#koSetup").hidden=true;$("#koGame").hidden=false;
+  koSetPrompt(koPickPrompt());KO.holder=KO.players[0];koInput(false);koTurn(tok)}
+$("#koGo").onclick=koBegin;
 function koInput(on){const i=$("#koIn");i.disabled=!on;$("#koPass").disabled=!on;i.value="";koSel=null;koList=[];koDraw();$("#koSub").setAttribute("aria-disabled","true");
   i.placeholder=on?`Type a ${nounOf(KO.prompt)}…`:"Wait for your turn…";if(on&&!matchMedia("(pointer:coarse)").matches)i.focus()}
 function koDraw(){const sg=$("#koSg");sg.innerHTML=koList.map((n,i)=>`<li role="option" id="k${i}" data-i="${i}" aria-selected="${i===koHi}"><span>${esc(n)}</span></li>`).join("");
@@ -1228,33 +1284,69 @@ $("#koBtn").onclick=koStart;
 $("#koHome").onclick=()=>{S.view="home";show()};
 
 // ================= locker room UI =================
-const LK_SKIN=["#ffdbac","#f1c27d","#e0ac69","#c68642","#8d5524","#5a3825"],LK_HAIR=["short","buzz","afro","locs","bald"],LK_HC=["#120c08","#3b2416","#6b3e1f","#c9a24a","#d9442b","#e9e9e9"],LK_BAND=[null,"#ffffff","#d9442b","#4fb3e8","#ffd23f","#111111"];
-let lkFrom=null;
+const LK_SKIN=["#ffdbac","#f1c27d","#e0ac69","#c68642","#8d5524","#5a3825"],LK_HAIR=["short","buzz","afro","locs","bald"],LK_HC=["#120c08","#3b2416","#6b3e1f","#c9a24a","#d9442b","#e9e9e9"],LK_BAND=[null,"#ffffff","#d9442b","#4fb3e8","#ffd23f","#111111"],LK_QUICK=[0,1,2,3,7,11,13,23,24,30,33,34,77,99];
+let lkTabNow="name",lkFlexT=0;
+function lkSprite(pose="idle",face="neutral"){const big=innerWidth>860;$("#lkSp").innerHTML=svgP({...ME,pose,face},big?196:140,big?392:280)}
+function lkFlex(){lkSprite("cheer","happy");clearTimeout(lkFlexT);lkFlexT=setTimeout(()=>lkSprite(),reduce?0:650)}
 function lkRadio(box,vals,cur,label,paint,set){box.innerHTML=vals.map((v,i)=>`<button type="button" role="radio" aria-checked="${v===cur}" aria-label="${label(v,i)}" data-i="${i}" style="${paint(v)}">${paint(v)?"":label(v,i).toUpperCase()}</button>`).join("");
-  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(vals[+b.dataset.i]);lkSave();lkApply();lkDraw()})}
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(vals[+b.dataset.i]);lkSave();lkApply();lkDraw();lkFlex();box.querySelector(`[data-i="${b.dataset.i}"]`).focus()})}
+function lkTab(t){lkTabNow=t;document.querySelectorAll(".lktabs button").forEach(b=>{const on=b.dataset.t===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+  document.querySelectorAll(".lktab").forEach(p=>p.hidden=p.id!=="lkp-"+t);$("#lkMsg").textContent=""}
+document.querySelectorAll(".lktabs button").forEach(b=>{b.onclick=()=>lkTab(b.dataset.t);
+  b.onkeydown=e=>{const all=[...document.querySelectorAll(".lktabs button")],k=all.indexOf(b);let n=-1;if(e.key==="ArrowRight")n=(k+1)%4;else if(e.key==="ArrowLeft")n=(k+3)%4;if(n>=0){e.preventDefault();lkTab(all[n].dataset.t);all[n].focus()}}});
+function lkSetNum(n){LK.num=(n+100)%100;lkSave();lkApply();lkDraw();lkFlex()}
 function lkDraw(){
-  $("#lkSp").innerHTML=svgP({...ME,pose:"cheer",face:"happy"},100,200);$("#lkNm").textContent=LK.name;lkCoins();
+  lkSprite();$("#lkNm").textContent=LK.name+" · #"+LK.num;lkCoins();$("#lkNumOut").textContent="#"+LK.num;if(document.activeElement!==$("#lkNum"))$("#lkNum").value=LK.num;
+  lkRadio($("#lkQuick"),LK_QUICK,LK.num,v=>String(v),()=>"",v=>LK.num=v);
   lkRadio($("#lkSkin"),LK_SKIN,LK.look.skin,(v,i)=>"Skin tone "+(i+1),v=>`background:${v}`,v=>LK.look.skin=v);
   lkRadio($("#lkHair"),LK_HAIR,LK.look.hair,v=>v,()=>"",v=>LK.look.hair=v);
   lkRadio($("#lkHc"),LK_HC,LK.look.hc,(v,i)=>"Hair color "+(i+1),v=>`background:${v}`,v=>LK.look.hc=v);
   lkRadio($("#lkBand"),LK_BAND,LK.look.band||null,(v,i)=>v?"Headband color "+i:"none",v=>v?`background:${v}`:"",v=>LK.look.band=v);
   lkRadio($("#lkBeard"),[false,true],!!LK.look.beard,v=>v?"beard":"none",()=>"",v=>LK.look.beard=v);
   $("#lkShop").innerHTML=JERSEYS.map(j=>{const own=LK.owned.includes(j.id),eq=LK.jersey===j.id;
-    return `<button type="button" data-id="${j.id}" class="${eq?"eq":""} ${!own&&LK.coins<j.price?"poor":""}" aria-label="${j.name}, ${eq?"equipped":own?"owned, tap to wear":j.price+" coins"}">${svgP({...ME,jersey:j.jersey,trim:j.trim,shorts:j.shorts,pat:j.pat||null,alt:j.alt||null,pose:"idle"},42,84)}<span>${j.name}</span>${eq?`<span style="color:var(--gold)">WEARING</span>`:own?`<span style="color:var(--cyan)">OWNED · WEAR</span>`:`<span class="pr">${COIN} ${j.price}</span>`}</button>`}).join("");
+    return `<button type="button" data-id="${j.id}" class="${eq?"eq":""} ${!own&&LK.coins<j.price?"poor":""}" aria-label="${j.name}, ${eq?"wearing":own?"owned, tap to wear":j.price+" coins"}">${svgP({...ME,jersey:j.jersey,trim:j.trim,shorts:j.shorts,pat:j.pat||null,alt:j.alt||null,pose:"idle"},42,84)}<span>${j.name}</span>${eq?`<span style="color:var(--gold)">WEARING</span>`:own?`<span style="color:var(--cyan)">OWNED · WEAR</span>`:`<span class="pr">${COIN} ${j.price}</span>`}</button>`}).join("");
   $("#lkShop").querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=JERSEYS.find(x=>x.id===b.dataset.id),m=$("#lkMsg");
     if(!LK.owned.includes(j.id)){if(LK.coins<j.price){m.textContent=`Need ${j.price-LK.coins} more coins for ${j.name}.`;return}
       LK.coins-=j.price;LK.owned=[...LK.owned,j.id];m.textContent=`Bought ${j.name}. Looking fresh.`;if(!reduce)confetti(30)}else m.textContent=`Wearing ${j.name}.`;
-    LK.jersey=j.id;lkSave();lkApply();lkDraw();$(`#lkShop [data-id="${j.id}"]`).focus()});
+    LK.jersey=j.id;lkSave();lkApply();lkDraw();lkFlex();$(`#lkShop [data-id="${j.id}"]`).focus()});
 }
-function lkOpen(){lkFrom=document.activeElement;$("#lkName").value=LK.name==="YOU"?"":LK.name;$("#lkName").placeholder="YOU";$("#lkNum").value=LK.num;$("#lkMsg").textContent="";lkDraw();$("#locker").hidden=false;$("#lkClose").focus()}
-function lkClose(){$("#locker").hidden=true;home();if(lkFrom)lkFrom.focus()}
+// pixel locker-room backdrop: a wall of lockers, a bench, tile floor and a spotlight on your baller
+function lkBg(){const cv=$("#lkBg"),U=4,W=Math.ceil(innerWidth/U),H=Math.ceil(innerHeight/U);cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  const px=(col,x,y,w=1,h=1)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)};let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const fy=Math.round(H*(innerWidth>860?.74:.5));px("#1b2131",0,0,W,H);for(let y=0;y<fy;y+=6)px("#1f2638",0,y,W,3);
+  px("#11151f",0,6,W,2);px("#3a4256",0,8,W,1);
+  for(let x=2,n=1;x<W;x+=19,n++){const top=12,bot=fy-12,col=n%2?"#2f4f80":"#34588f",dk="#1b2d4d";
+    px(dk,x-1,top-1,18,bot-top+2);px(col,x,top,16,bot-top);px("#3d64a0",x,top,16,1);px("#3d64a0",x,top,1,bot-top);
+    for(let v=0;v<4;v++)px(dk,x+4,top+4+v*2,8,1);
+    for(let v=0;v<4;v++)px(dk,x+4,bot-12+v*2,8,1);
+    px("#d8dde6",x+5,top+14,6,3);px("#9aa3b3",x+6,top+15,4,1);
+    px("#c9ced6",x+12,Math.round((top+bot)/2)-3,2,7);px("#111",x+12,Math.round((top+bot)/2)+3,2,1);
+    if(rnd()<.18){px("#d9442b",x+3,top+22,10,3)}}
+  px("#11151f",0,fy-12,W,2);
+  for(let y=fy;y<H;y+=6)for(let x=((y-fy)/6)%2?0:6;x<W;x+=12)px("#2b3142",x,y,6,6);
+  for(let y=fy;y<H;y+=6)for(let x=((y-fy)/6)%2?6:0;x<W;x+=12)px("#252a39",x,y,6,6);
+  px("#8a5a32",0,fy-6,W,3);px("#a8723f",0,fy-6,W,1);for(let x=10;x<W;x+=40){px("#3a2a1e",x,fy-3,2,6);px("#3a2a1e",x+24,fy-3,2,6)}
+  for(let x=30;x<W;x+=70){px("#e9e2cc",x,fy-9,8,3);px("#cfc6aa",x,fy-7,8,1)}
+  const r=$("#lkSp").getBoundingClientRect(),cx=(r.left+r.width/2)/U,cy=(r.top+r.height*.6)/U,g=c.createRadialGradient(cx,cy,4,cx,cy,70);
+  g.addColorStop(0,"rgba(255,236,190,.28)");g.addColorStop(1,"rgba(255,236,190,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.ellipse(cx,(r.bottom)/U,14,3,0,0,Math.PI*2);c.fill()}
+// 0.8s transition: locker doors slam shut, then swing open on the new screen
+async function lkDoors(mid){const d=$("#lkDoors");if(reduce){mid();return}d.style.display="block";const[a,b]=d.children,o={duration:400,easing:"steps(6)",fill:"forwards"};
+  await Promise.all([a.animate([{transform:"translateX(-100%)"},{transform:"translateX(0)"}],o).finished,b.animate([{transform:"translateX(100%)"},{transform:"translateX(0)"}],o).finished]);
+  mid();
+  await Promise.all([a.animate([{transform:"translateX(0)"},{transform:"translateX(-100%)"}],o).finished,b.animate([{transform:"translateX(0)"},{transform:"translateX(100%)"}],o).finished]);
+  d.style.display="none";a.getAnimations().forEach(x=>x.cancel());b.getAnimations().forEach(x=>x.cancel())}
+let lkBusy=false;
+function lkOpen(){if(lkBusy)return;lkBusy=true;
+  lkDoors(()=>{$("#lkName").value=LK.name==="YOU"?"":LK.name;$("#lkName").placeholder="YOU";$("#lkMsg").textContent="";
+    $("#locker").hidden=false;$("#scene").inert=true;$("#locker").scrollTop=0;lkTab(lkTabNow);lkDraw();lkBg();$(`#lkt-${lkTabNow}`).focus({preventScroll:true})}).then(()=>lkBusy=false)}
+function lkClose(){if(lkBusy)return;lkBusy=true;lkDoors(()=>{$("#locker").hidden=true;$("#scene").inert=false;home();$("#lkBtn").focus({preventScroll:true})}).then(()=>lkBusy=false)}
 $("#lkBtn").onclick=lkOpen;$("#lkClose").onclick=lkClose;
-$("#locker").addEventListener("keydown",e=>{if(e.key==="Escape")lkClose();
-  if(e.key==="Tab"){const f=[...$("#locker").querySelectorAll("button,input")].filter(x=>!x.disabled),a=f[0],z=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-$("#locker").addEventListener("click",e=>{if(e.target.id==="locker")lkClose()});
-$("#lkName").oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9 .'-]/g,"").slice(0,10);e.target.value=v;LK.name=v.trim()||"YOU";lkSave();$("#lkNm").textContent=LK.name};
-$("#lkNum").oninput=e=>{const n=Math.max(0,Math.min(99,parseInt(e.target.value,10)));if(!isNaN(n)){LK.num=n;lkSave();lkApply();lkDraw()}};
+$("#locker").addEventListener("keydown",e=>{if(e.key==="Escape")lkClose()});
+addEventListener("resize",()=>{if(!$("#locker").hidden){lkSprite();lkBg()}});
+$("#lkName").oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9 .'-]/g,"").slice(0,10);e.target.value=v;LK.name=v.trim()||"YOU";lkSave();$("#lkNm").textContent=LK.name+" · #"+LK.num};
+$("#lkNum").oninput=e=>{const n=parseInt(e.target.value,10);if(!isNaN(n)&&n>=0&&n<=99)lkSetNum(n)};
+$("#lkMinus").onclick=()=>lkSetNum(LK.num-1);$("#lkPlus").onclick=()=>lkSetNum(LK.num+1);
 lkCoins();
 function show(){
   koStop();$("#ko").hidden=true;
