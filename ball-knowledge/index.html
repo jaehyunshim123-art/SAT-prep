@@ -142,7 +142,19 @@ input::placeholder{color:#6b7591}
 #locker>header,#locker>.lkwrap{position:relative;z-index:1}
 .lkcoins{display:inline-flex;align-items:center;gap:6px}
 .lkwrap{display:grid;grid-template-columns:150px 1fr minmax(380px,440px);gap:24px;padding:18px 24px 32px;min-height:calc(100vh - 76px)}
-.lkstage{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh}
+.dc{position:absolute;pointer-events:none;z-index:0}.dc svg{display:block;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.45))}
+#dcBanner{top:2vh;left:50%;width:118px;height:168px;transform-origin:50% 0;animation:sway 3.2s steps(4) infinite alternate}
+@keyframes sway{from{transform:translateX(-50%) rotate(-2deg)}to{transform:translateX(-50%) rotate(2deg)}}
+#dcTrophy{bottom:calc(9vh + 50px);left:calc(50% - 205px);width:76px;height:114px}
+#dcBall{bottom:calc(9vh + 50px);right:calc(50% - 170px);width:46px;height:46px}
+.reduce #dcBanner{animation:none;transform:translateX(-50%)}
+#lkSp{position:relative;z-index:1}
+.rmopt button{width:56px;height:56px;padding:5px;position:relative}.rmopt .rmart{display:block;width:100%;height:100%}.rmopt .rmart svg{width:100%;height:100%;display:block}
+.rmopt em{position:absolute;right:1px;bottom:0;font-style:normal;font-size:11px}
+.pfx-dec{width:150px;height:150px;display:flex;align-items:center;justify-content:center}.pfx-dec svg{width:100%;height:100%;filter:drop-shadow(4px 4px 0 #000)}
+.pfx-dwalk{width:min(220px,50vw);height:min(220px,50vw)}.pfx-dwalk svg{width:100%;height:100%}
+.lkdanger{margin-top:22px;padding-top:16px;border-top:3px dashed var(--line)}.lkdanger .btn{width:auto;padding:12px 16px}.btn.danger{background:#ff4d4f;color:#1a0505}
+.lkstage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh}
 #lkSp{animation:lkbreath 1.2s steps(1) infinite;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
 @keyframes lkbreath{50%{transform:translateY(4px)}}
 .reduce #lkSp{animation:none}
@@ -212,16 +224,18 @@ input::placeholder{color:#6b7591}
 .pfx-walker svg{display:block;image-rendering:pixelated}
 .pfx-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 26px;min-width:min(320px,88vw);background:#0d1018;border:5px solid;box-shadow:0 0 0 4px #000,0 0 40px var(--rc),8px 8px 0 #000;text-align:center}
 .pfx-ovr{display:flex;align-items:center;gap:8px;color:var(--ink)}.pfx-ovr i{font-style:normal;color:#000;padding:4px 6px;border:3px solid #000}
-.pfx-mtag{top:5%;font:clamp(11px,2.8vw,18px) var(--px);letter-spacing:4px;color:var(--rc);text-shadow:3px 3px 0 #000,0 0 18px var(--rc);animation:mblink .5s steps(2) infinite}@keyframes mblink{50%{opacity:.45}}
-.pfx-mom{width:min(520px,92vw);height:min(320px,50vh);border:5px solid #000;box-shadow:0 0 0 4px var(--rc),0 0 40px var(--rc);overflow:hidden;background:#0b0912}
+.pfx-mwrap{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(560px,94vw)}
+.pfx-mtag{margin:0;font:clamp(11px,2.8vw,18px) var(--px);letter-spacing:4px;color:var(--rc);text-shadow:3px 3px 0 #000,0 0 10px var(--rc);animation:mglow 1.2s steps(2) infinite}@keyframes mglow{50%{text-shadow:3px 3px 0 #000,0 0 28px var(--rc)}}
+.pfx-mom{position:relative;flex:none;width:min(520px,86vw);height:min(300px,40vh);border:5px solid #000;box-shadow:0 0 0 4px var(--rc),0 0 40px var(--rc);overflow:hidden;background:#0b0912}
 .pm-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 78%,rgba(255,240,200,.35),transparent 45%),radial-gradient(circle,#4a3d5c 0 2px,transparent 2.5px) 0 0/9px 9px,linear-gradient(#120e1c 0 64%,#000 64% 65%,#c98d47 65%)}
 .pfx-mom.old .pm-bg{filter:sepia(1) contrast(1.1)}
-.pm-hoop{position:absolute;right:8%;top:10%;width:22%;aspect-ratio:1;transform-origin:50% 55%}.pm-hoop svg{width:100%;height:100%;display:block}
+.pm-hoop{position:absolute;right:8%;top:10%;width:22%;aspect-ratio:1;transform-origin:50% 55%;z-index:2}.pm-hoop svg{width:100%;height:100%;display:block}
 .pm-p{position:absolute;left:12%;bottom:5%;width:70px;height:140px;filter:brightness(0) drop-shadow(0 0 6px var(--rc))}.pm-p.lit{filter:drop-shadow(0 0 12px var(--rc))}.pm-p svg{display:block}
-.pm-b{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0}
+.pm-b{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0;z-index:3}
 .pm-fl{position:absolute;width:8px;height:8px;background:#fff;box-shadow:0 0 14px 6px #fff;opacity:0}
-.pfx-mcap{bottom:5%;font:clamp(10px,2.4vw,14px)/1.8 var(--px);letter-spacing:2px;color:#f2f0ea;text-align:center;text-shadow:3px 3px 0 #000;max-width:92vw;min-height:3.6em;padding:0 8px}
-.pfx-mcap b{display:block;font-size:clamp(16px,4.4vw,28px);color:var(--rc);text-shadow:4px 4px 0 #000,0 0 20px var(--rc)}
+.pfx-mcap{margin:0;width:100%;font:clamp(10px,2.4vw,14px)/1.8 var(--px);letter-spacing:2px;color:#f2f0ea;text-align:center;text-shadow:3px 3px 0 #000;padding:0 8px}
+.pfx-mcap b{display:block;font-size:clamp(15px,4.2vw,26px);line-height:1.4;margin-bottom:6px;color:var(--rc);text-shadow:4px 4px 0 #000,0 0 20px var(--rc);visibility:hidden}.pfx-mcap b.on{visibility:visible}
+.pfx-mcap i{font-style:normal;visibility:hidden}
 #egg.moment{z-index:48}#egg.moment #eggK{color:var(--gold)}
 .pfx-card b{font:16px/1.5 var(--px);letter-spacing:2px}.pfx-card>span{font:10px/1.6 var(--px);letter-spacing:2px}
 #pfxSkip{position:absolute;right:16px;bottom:16px}
@@ -244,6 +258,7 @@ input::placeholder{color:#6b7591}
 .egc.zero b{color:#fff;background:#b3261e;text-shadow:none}
 #eggCap{margin:0;font:22px var(--vt);color:var(--ink);text-align:center;min-height:26px;max-width:800px}
 #eggBtn{min-width:200px}
+@media(max-width:860px){#dcBanner{top:0;left:6px;width:62px;height:88px;animation:none;transform:none}#dcTrophy{bottom:56px;left:calc(50% - 132px);width:50px;height:75px}#dcBall{bottom:56px;right:calc(50% - 118px);width:30px;height:30px}}
 @media(max-width:860px){.lkwrap{grid-template-columns:1fr;padding:12px 12px 28px;gap:12px}.lkrail{position:static;display:grid;grid-template-columns:repeat(4,1fr);order:2}.lkrail button{font-size:8px;letter-spacing:1px;min-height:46px;padding:0 8px;justify-content:center}.lkrail button[aria-selected="true"]{transform:none}.lkrail button i{display:none}.lkstage{order:1}.lkpanel{order:3}.lkstage{padding:10px 0 0}.lkpanel{max-height:none}}
 #lkDoors{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;overflow:hidden}
 #lkDoors i{position:absolute;top:0;bottom:0;width:50.5%;background:#2f4f80;border:6px solid #1b2d4d;
@@ -294,9 +309,10 @@ input::placeholder{color:#6b7591}
       <button type="button" role="tab" id="lkt-shop" data-t="shop" aria-controls="lkp-shop"><i style="background:#3ccb7f"></i>JERSEYS</button>
       <button type="button" role="tab" id="lkt-pack" data-t="pack" aria-controls="lkp-pack"><i style="background:#8f74ff"></i>PACKS</button>
       <button type="button" role="tab" id="lkt-plr" data-t="plr" aria-controls="lkp-plr"><i style="background:#ffd23f"></i>PLAYERS</button>
+      <button type="button" role="tab" id="lkt-room" data-t="room" aria-controls="lkp-room"><i style="background:#3ccb7f"></i>ROOM</button>
       <button type="button" role="tab" id="lkt-egg" data-t="egg" aria-controls="lkp-egg"><i style="background:#f2f0ea;border-radius:50% 50% 45% 45%"></i>EGGS</button>
     </nav>
-    <div class="lkstage"><div id="lkSp"></div><p id="lkNm"></p></div>
+    <div class="lkstage"><div class="dc" id="dcBanner" aria-hidden="true"></div><div class="dc" id="dcTrophy" aria-hidden="true"></div><div class="dc" id="dcBall" aria-hidden="true"></div><div id="lkSp"></div><p id="lkNm"></p></div>
     <aside class="pnl lkpanel">
       <p class="tag">LOCKER ROOM</p>
       <h1 class="lkwel" id="lkT">WELCOME TO THE LOCKER ROOM</h1>
@@ -305,6 +321,10 @@ input::placeholder{color:#6b7591}
       <div class="lktab" id="lkp-name" role="tabpanel" aria-labelledby="lkt-name">
         <label class="lkrow"><span>YOUR NAME</span><input id="lkName" maxlength="10" autocomplete="off" spellcheck="false"></label>
         <p class="small" style="margin:0">Up to 10 letters or numbers. It goes on your name tag in Knockout.</p>
+        <div class="lkdanger"><p class="small" style="margin:0 0 10px">Start over? This wipes your coins, players, packs, locker items, easter eggs, streak and stats on this device. Sound and FX settings stay.</p>
+          <button class="btn dark" id="lkReset" type="button">RESET ALL PROGRESS</button>
+          <div id="lkResetC" hidden role="alertdialog" aria-labelledby="lkResetQ"><p id="lkResetQ" style="font:11px/1.6 var(--px);color:#ff4d4f;margin:12px 0">ARE YOU SURE? THIS CAN'T BE UNDONE.</p>
+            <div class="prow2" style="justify-content:flex-start"><button class="btn danger" id="lkResetYes" type="button">YES, WIPE IT</button><button class="btn dark" id="lkResetNo" type="button">CANCEL</button></div></div></div>
       </div>
       <div class="lktab" id="lkp-num" role="tabpanel" aria-labelledby="lkt-num" hidden>
         <div class="lknum"><button type="button" id="lkMinus" aria-label="Lower number">−</button><output id="lkNumOut" aria-live="polite"></output><button type="button" id="lkPlus" aria-label="Raise number">+</button></div>
@@ -324,9 +344,9 @@ input::placeholder{color:#6b7591}
         <div class="lkshop" id="lkShop"></div>
       </div>
       <div class="lktab" id="lkp-pack" role="tabpanel" aria-labelledby="lkt-pack" hidden>
-        <p class="small" style="margin:0"><b style="color:var(--gold)">Baller Pack</b>: always a player (look, number and team jersey). The higher the rating, the rarer the pull. <b style="color:#b6a4ff">Style Pack</b>: hairstyles, dyes and kicks. Pull a player you already have and you get a free Style Pack. Style doubles pay back 40 coins.</p>
+        <p class="small" style="margin:0"><b style="color:var(--gold)">Baller Pack</b>: always a player (look, number and team jersey). The higher the rating, the rarer the pull. <b style="color:#b6a4ff">Style Pack</b>: hairstyles, dyes and kicks. Pull a player you already have and you get a free Style Pack. Style doubles pay back 40 coins. <b style="color:#7fd19b">Locker Pack</b>: banners, basketballs, towels, trophies and locker paint for your room.</p>
         <div class="pack"><div id="packArt"></div><div id="packOut" aria-live="polite"></div>
-          <div class="prow2"><button class="btn gold" id="packBuy2" type="button" style="width:auto;padding:14px 18px"></button><button class="btn lk" id="packBuy" type="button" style="width:auto;padding:14px 18px"></button></div>
+          <div class="prow2"><button class="btn gold" id="packBuy2" type="button" style="width:auto;padding:14px 18px"></button><button class="btn lk" id="packBuy" type="button" style="width:auto;padding:14px 18px"></button><button class="btn" id="packBuy3" type="button" style="width:auto;padding:14px 18px;background:#3ccb7f;color:#0b1f14"></button></div>
           <p class="small" id="packOdds" style="margin:0;text-align:center"></p></div>
       </div>
       <div class="lktab" id="lkp-plr" role="tabpanel" aria-labelledby="lkt-plr" hidden>
@@ -334,6 +354,10 @@ input::placeholder{color:#6b7591}
         <div class="lkopt" id="plrFilt" role="group" aria-label="Filter players" style="margin-top:12px"></div>
         <label class="lkrow" style="margin-top:12px"><span>SEARCH</span><input id="plrQ" autocomplete="off" spellcheck="false" placeholder="NAME OR TEAM"></label>
         <div class="lkshop" id="plrList"></div>
+      </div>
+      <div class="lktab" id="lkp-room" role="tabpanel" aria-labelledby="lkt-room" hidden>
+        <p class="small" style="margin:0">Deck out your locker. Banners, basketballs, towels, trophies and paint come from <b style="color:#7fd19b">Locker Packs</b>. The ball you pick is the one you play with.</p>
+        <div id="roomRows"></div>
       </div>
       <div class="lktab" id="lkp-egg" role="tabpanel" aria-labelledby="lkt-egg" hidden>
         <p class="small" style="margin:0">Some answers hide a famous moment. Name the right player in either mode to unlock the highlight, then replay it here.</p>
@@ -668,7 +692,43 @@ function person(o){
   return s+late;
 }
 const svgP=(o,w=70,h=140,flip)=>`<svg viewBox="0 0 14 28" width="${w}" height="${h}" style="${flip?"transform:scaleX(-1)":""}">${person(o)}</svg>`;
-const BALL=`<svg viewBox="0 0 8 8" width="100%" height="100%">${R(2,0,4,8,"#e8702a")+R(0,2,8,4,"#e8702a")+R(1,1,6,6,"#e8702a")+R(0,4,8,1,"#3a1c0c")+R(4,0,1,8,"#3a1c0c")+R(2,1,1,2,"#ffa15a")}</svg>`;
+// ---------- locker decor: banners, basketballs, towels, trophies and locker paint (Locker Packs). r:-1 = free default
+const DECOR={
+ banner:{label:"BANNER",none:1,items:{street:{n:"Blacktop Banner",r:0,bg:"#e8702a",fg:"#1a1405",t:["STREET","BALL"]},stuy:{n:"Bed-Stuy Banner",r:0,bg:"#8e2f25",fg:"#ffd23f",t:["BED","STUY"]},
+  harlem:{n:"Harlem Banner",r:1,bg:"#2f7d4f",fg:"#f1ece0",t:["HARLEM","HOOPS"]},div:{n:"Division Champs Banner",r:1,bg:"#23306b",fg:"#4fe3e8",t:["DIVISION","CHAMPS"]},
+  conf:{n:"Conference Champs Banner",r:2,bg:"#5b3fbf",fg:"#ffd23f",t:["CONF.","CHAMPS"]},retired:{n:"Your Retired Jersey",r:2,bg:"#1b1d22",fg:"#f2f0ea",t:null},
+  world:{n:"World Champions Banner",r:3,bg:"#ffd23f",fg:"#1a1405",t:["WORLD","CHAMPS"],cup:1}}},
+ ball:{label:"BASKETBALL",def:"classic",items:{classic:{n:"Classic Ball",r:-1,c:["#e8702a","#3a1c0c","#ffa15a"]},rubber:{n:"Street Rubber Ball",r:0,c:["#a8462a","#2a140a","#c9653f"]},
+  chalk:{n:"Chalk White Ball",r:0,c:["#ecebe4","#7d7d86","#ffffff"]},aba:{n:"Tricolor Ball",r:1,c:["#c8102e","#111111","#ff6b6b"],aba:1},ice:{n:"Black Ice Ball",r:1,c:["#22252c","#7a8496","#4a5060"]},
+  neon:{n:"Neon Ball",r:2,c:["#b8ff3b","#1d3b00","#eaffb0"]},galaxy:{n:"Galaxy Ball",r:2,c:["#5b3fbf","#1a0f40","#b6a4ff"],stars:1},gold:{n:"Gold Ball",r:3,c:["#ffd23f","#8a5a00","#fff3b0"]}}},
+ towel:{label:"TOWELS",def:"cream",items:{cream:{n:"Cream Towels",r:-1,c:["#e9e2cc","#cfc6aa"]},gym:{n:"Gym Grey Towels",r:0,c:["#9aa3b3","#7d8697"]},orange:{n:"Court Orange Towels",r:0,c:["#e8702a","#b5522a"]},
+  stripe:{n:"Striped Towels",r:1,c:["#f2f0ea","#d9442b"]},night:{n:"Midnight Towels",r:1,c:["#23306b","#4fe3e8"]},dye:{n:"Tie-Dye Towels",r:2,c:["#ff6fb5","#4fe3e8"],multi:["#ff6fb5","#ffd23f","#4fe3e8","#8f74ff"]},
+  bkgold:{n:"Black & Gold Towels",r:2,c:["#1b1d22","#ffd23f"]},gold:{n:"Gold Towels",r:3,c:["#ffd23f","#fff3b0"]}}},
+ trophy:{label:"TROPHY",none:1,items:{plaque:{n:"Rec League Plaque",r:0},bronze:{n:"Bronze Cup",r:1,c:["#b87333","#e0a070"]},silver:{n:"Silver Cup",r:1,c:["#c9ced6","#ffffff"]},
+  mvp:{n:"MVP Trophy",r:2},champ:{n:"Championship Trophy",r:3}}},
+ wall:{label:"LOCKER PAINT",def:"navy",items:{navy:{n:"Navy Lockers",r:-1,c:["#2f4f80","#34588f","#3d64a0","#1b2d4d"]},forest:{n:"Forest Lockers",r:0,c:["#2f6b47","#357a51","#43915f","#1a3d29"]},
+  brick:{n:"Brick Lockers",r:0,c:["#7d2b26","#8a322c","#a03d35","#45140f"]},purple:{n:"Purple Lockers",r:1,c:["#4b3685","#553d96","#6a51b0","#261a4a"]},
+  teal:{n:"Teal Lockers",r:1,c:["#1f7a74","#238882","#2fa39b","#0f403d"]},black:{n:"Blackout Lockers",r:2,c:["#1d1f24","#24272d","#c9a227","#0b0c0f"]},gold:{n:"Gold Lockers",r:3,c:["#c9971f","#d6a425","#f0c24a","#6b4d0c"]}}}};
+const SV=(vb,g)=>`<svg viewBox="${vb}" width="100%" height="100%" shape-rendering="crispEdges">${g}</svg>`;
+function ballSVG(k){const d=DECOR.ball.items[k]||DECOR.ball.items.classic,[m,sm,h]=d.c;let g=R(2,0,4,8,m)+R(0,2,8,4,m)+R(1,1,6,6,m);
+  if(d.aba)g+=R(0,3,8,2,"#f2f0ea")+R(0,5,8,1,"#1d428a")+R(1,6,6,1,"#1d428a")+R(2,7,4,1,"#1d428a")+R(4,0,1,8,sm);else g+=R(0,4,8,1,sm)+R(4,0,1,8,sm);
+  g+=R(2,1,1,2,h);if(d.stars)g+=R(6,2,1,1,"#fff")+R(2,5,1,1,"#fff")+R(5,6,1,1,"#ffd23f");return SV("0 0 8 8",g)}
+let BALL=ballSVG("classic");
+function bannerSVG(k){const d=DECOR.banner.items[k];if(!d)return"";const t=d.t||["#"+LK.num,(LK.name||"YOU").slice(0,8)],fs=x=>Math.min(4,16.5/Math.max(1,x.length));
+  const tx=(x,y,z)=>`<text x="12" y="${y}" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="${z}" fill="${d.fg}">${esc(x)}</text>`;
+  return SV("0 0 24 34",R(0,0,24,2,"#c9ced6")+R(2,2,20,24,"#000")+R(3,2,18,23,d.bg)+R(3,3,18,1,d.fg)+R(3,23,18,1,d.fg)+R(2,25,10,3,"#000")+R(12,25,10,3,"#000")+R(3,25,8,3,d.bg)+R(13,25,8,3,d.bg)+R(3,28,5,2,d.bg)+R(16,28,5,2,d.bg)
+    +(d.cup?R(9,15,6,3,d.fg)+R(8,15,1,2,d.fg)+R(15,15,1,2,d.fg)+R(11,18,2,2,d.fg)+R(9,20,6,1,d.fg):"")
+    +(d.t?tx(t[0],d.cup?9:12,fs(t[0]))+tx(t[1],d.cup?14:18,fs(t[1])):tx(t[0],14,Math.min(7,16/t[0].length))+tx(t[1],20,fs(t[1]))))}
+function towelSVG(k){const d=DECOR.towel.items[k]||DECOR.towel.items.cream,[a,b]=d.c,mc=d.multi;
+  return SV("0 0 16 12",R(0,1,16,10,"#000")+R(1,2,14,8,a)+(mc?mc.map((c,i)=>R(1+i*3.5,2,3.5,8,c)).join(""):R(1,4,14,1,b)+R(1,7,14,1,b))+R(1,2,14,1,"rgba(255,255,255,.35)"))}
+function trophySVG(k){const d=DECOR.trophy.items[k];if(!d)return"";const base=R(3,21,10,3,"#3a2a1e")+R(5,22,6,1,"#ffd23f");
+  const cup=([c,h],y=4)=>R(3,y,10,6,c)+R(4,y+6,8,2,c)+R(6,y+8,4,2,c)+R(7,y+10,2,4,c)+R(5,y+14,6,3,c)+R(1,y+1,2,1,c)+R(1,y+1,1,4,c)+R(1,y+4,2,1,c)+R(13,y+1,2,1,c)+R(14,y+1,1,4,c)+R(13,y+4,2,1,c)+R(4,y+1,1,4,h);
+  if(k==="plaque")return SV("0 0 16 24",R(2,4,12,16,"#5a3a22")+R(3,5,10,14,"#a8723f")+R(5,7,6,6,"#e8702a")+R(7,7,2,6,"#3a1c0c")+R(5,9,6,1,"#3a1c0c")+R(5,15,6,1,"#ffd23f")+R(5,17,6,1,"#ffd23f")+base);
+  if(k==="mvp")return SV("0 0 16 24",R(7,1,2,2,"#e6e9ef")+R(6,3,4,5,"#e6e9ef")+R(5,0,1,4,"#e6e9ef")+R(10,0,1,4,"#e6e9ef")+R(6,8,1,4,"#e6e9ef")+R(9,8,1,4,"#e6e9ef")+R(4,12,8,9,"#5b3fbf")+R(5,15,6,2,"#ffd23f")+base);
+  if(k==="champ")return SV("0 0 16 24",R(6,0,4,4,"#e8702a")+R(5,1,6,2,"#e8702a")+R(8,0,1,4,"#3a1c0c")+cup(["#ffd23f","#fff3b0"],4)+base);
+  return SV("0 0 16 24",cup(d.c,4)+base)}
+function wallSVG(k){const c=(DECOR.wall.items[k]||DECOR.wall.items.navy).c;return SV("0 0 16 16",R(0,0,16,16,"#000")+R(1,1,6,14,c[0])+R(9,1,6,14,c[1])+R(1,1,6,1,c[2])+R(9,1,6,1,c[2])+R(2,3,4,1,c[3])+R(2,5,4,1,c[3])+R(10,3,4,1,c[3])+R(10,5,4,1,c[3])+R(5,8,1,3,"#c9ced6")+R(13,8,1,3,"#c9ced6"))}
+const decorArt=(k,v)=>k==="banner"?bannerSVG(v):k==="ball"?ballSVG(v):k==="towel"?towelSVG(v):k==="trophy"?trophySVG(v):wallSVG(v);
 let netD="";[[18,[10,12,14,16,18]],[19,[11,13,15,17,19]],[20,[11,13,15,17]],[21,[12,14,16,18]],[22,[12,14,16]],[23,[13,15,17]]].forEach(([y,xs])=>xs.forEach(x=>netD+=`M${x} ${y}h1v1h-1z`));
 const HOOP=(cls="")=>R(14,16,2,29,"#3a4256")+R(3,0,24,16,"#e9eef4")+`<rect id="lights" x="3" y="0" width="24" height="1" fill="#7a8597"/>`+R(3,15,24,1,"#b9c2cc")+R(10,6,10,1,"#d9442b")+R(10,6,1,7,"#d9442b")+R(19,6,1,7,"#d9442b")+`<path class="${cls}" id="net" fill="#f2f0ea" d="${netD}"/><g id="rim">`+R(9,16,12,1,"#d9442b")+R(9,17,12,1,"#7a1f12")+`</g>`;
 // NBA-style LED shot clock
@@ -722,6 +782,7 @@ const JERSEYS=[
  {id:"sig-vince",sig:1,name:"Vince Look",price:0,jersey:"#753bbd",trim:"#ce1141",shorts:"#753bbd"},
  {id:"sig-magic",sig:1,name:"Magic Look",price:0,jersey:"#fdb927",trim:"#552583",shorts:"#fdb927"}];
 const LK=Object.assign({name:"YOU",coins:150,num:1,look:{skin:"#8d5524",hc:"#120c08",hair:"short",band:"#ffffff",beard:false},jersey:"street",owned:["street"],paid:[],unlocked:[],eggs:[]},store.get("dunk-locker",{}));
+LK.decor={banner:null,ball:"classic",towel:"cream",trophy:null,wall:"navy",...(LK.decor||{})};BALL=ballSVG(LK.decor.ball);
 const lkSave=()=>store.set("dunk-locker",LK);
 function lkApply(){const j=JERSEYS.find(x=>x.id===LK.jersey)||JERSEYS[0];for(const k of ["pat","alt"])delete ME[k];
   Object.assign(ME,LK.look,{band:LK.look.band||null,num:LK.num,jersey:j.jersey,trim:j.trim,shorts:j.shorts},j.pat?{pat:j.pat,alt:j.alt}:{})}
@@ -1480,7 +1541,7 @@ function lkDraw(){
   lkRadio($("#lkSkin"),LK_SKIN,LK.look.skin,(v,i)=>"Skin tone "+(i+1),v=>`background:${v}`,v=>LK.look.skin=v);
   lkRadio($("#lkHair"),[...LK_HAIR,...PACK_ITEMS.filter(x=>x.kind==="hair").map(x=>x.v)],LK.look.hair,v=>HAIRNAME[v]||v,()=>"",v=>LK.look.hair=v,v=>!LK_HAIR.includes(v)&&!LK.unlocked.includes("hair:"+v));
   lkRadio($("#lkHc"),[...LK_HC,...PACK_ITEMS.filter(x=>x.kind==="dye").map(x=>x.v)],LK.look.hc,(v,i)=>{const d=PACK_ITEMS.find(x=>x.v===v);return d?d.name:"Hair color "+(i+1)},v=>`background:${v}`,v=>LK.look.hc=v,v=>!LK_HC.includes(v)&&!LK.unlocked.includes("dye:"+v));
-  packUI();eggUI();plrUI();
+  packUI();eggUI();plrUI();roomUI();
   lkRadio($("#lkBand"),LK_BAND,LK.look.band||null,(v,i)=>v?"Headband color "+i:"none",v=>v?`background:${v}`:"",v=>LK.look.band=v);
   lkRadio($("#lkShoe"),["#ffffff","#111111",...PACK_ITEMS.filter(x=>x.kind==="shoe").map(x=>x.v)],LK.look.shoe||"#ffffff",v=>{const d=PACK_ITEMS.find(x=>x.v===v&&x.kind==="shoe");return d?d.name:v==="#111111"?"Black shoes":"White shoes"},v=>`background:${v}`,v=>LK.look.shoe=v,v=>!["#ffffff","#111111"].includes(v)&&!LK.unlocked.includes("shoe:"+v));
   lkRadio($("#lkBeard"),[false,true],!!LK.look.beard,v=>v?"beard":"none",()=>"",v=>LK.look.beard=v);
@@ -1507,7 +1568,8 @@ const PACK_ITEMS=[
  {id:"shoe:#ff6fb5",kind:"shoe",v:"#ff6fb5",name:"Pink Kicks",r:2},{id:"shoe:#8f74ff",kind:"shoe",v:"#8f74ff",name:"Purple Kicks",r:2},
  {id:"shoe:#ffd23f",kind:"shoe",v:"#ffd23f",name:"Gold Kicks",r:3}];
 const HAIRNAME={short:"short",buzz:"buzz",afro:"afro",locs:"locs",bald:"bald",flattop:"high-top",cornrows:"cornrows",twists:"twists",bun:"top bun",mohawk:"mohawk",frohawk:"frohawk",spikes:"spikes",durag:"durag",puffs:"puffs",crown:"crown",pony:"ponytail",long:"long hair"};
-const KINDNAME={hair:"HAIRSTYLE",dye:"HAIR DYE",look:"PLAYER",shoe:"SHOES"};
+const KINDNAME={hair:"HAIRSTYLE",dye:"HAIR DYE",look:"PLAYER",shoe:"SHOES",banner:"BANNER",ball:"BASKETBALL",towel:"TOWELS",trophy:"TROPHY",wall:"LOCKER PAINT"};
+for(const[k,D]of Object.entries(DECOR))for(const[v,it]of Object.entries(D.items))if(it.r>=0)PACK_ITEMS.push({id:k+":"+v,kind:k,v,name:it.n,r:it.r,dec:1});
 // ---------- the player pool: every lookalike a Baller Pack can drop.
 // slug|name|team|number|OVR|skin(0-5)|hair|flags|moment
 // hair: s short z buzz a afro l locs d bald f high-top c cornrows t twists n bun p pony g long
@@ -1804,28 +1866,30 @@ for(const[t,[n,j,tr]]of Object.entries(TEAMS))JERSEYS.push({id:"tm-"+t,sig:1,nam
     egg:mom.startsWith("egg:")?mom.slice(4):null,mom:mom&&!mom.startsWith("egg:")?{pose:mom[0],cap:mom.slice(2)}:null})}));
 const tmCode=t=>t.replace(/^w/,"");
 
-function itemLook(it){const l={...ME};if(it.kind==="hair")l.hair=it.v;else if(it.kind==="dye"){l.hc=it.v;if(["bald","buzz"].includes(l.hair))l.hair="afro"}else if(it.kind==="shoe")l.shoe=it.v;else{const j=JERSEYS.find(x=>x.id===it.jid);delete l.pat;delete l.alt;
+function itemLook(it){const l={...ME};if(it.kind==="hair")l.hair=it.v;else if(it.kind==="dye"){l.hc=it.v;if(["bald","buzz"].includes(l.hair))l.hair="afro"}else if(it.kind==="shoe")l.shoe=it.v;else if(it.dec){}else{const j=JERSEYS.find(x=>x.id===it.jid);delete l.pat;delete l.alt;
   Object.assign(l,it.look,{band:it.look.band||null,num:it.num,jersey:j.jersey,trim:j.trim,shorts:j.shorts},j.pat?{pat:j.pat,alt:j.alt}:{})}return l}
-function packWear(it){if(it.kind==="hair")LK.look.hair=it.v;else if(it.kind==="dye")LK.look.hc=it.v;else if(it.kind==="shoe")LK.look.shoe=it.v;
+function packWear(it){if(it.kind==="hair")LK.look.hair=it.v;else if(it.kind==="dye")LK.look.hc=it.v;else if(it.kind==="shoe")LK.look.shoe=it.v;else if(it.dec){LK.decor[it.kind]=it.v;lkDecor()}
   else{LK.look={...it.look,shoe:LK.look.shoe};LK.num=it.num;if(!LK.owned.includes(it.jid))LK.owned=[...LK.owned,it.jid];LK.jersey=it.jid}lkSave();lkApply();lkDraw();lkFlex()}
 const PACKSVG=`<svg viewBox="0 0 30 40" width="150" height="200" shape-rendering="crispEdges">${R(1,0,28,40,"#000")+R(2,1,26,38,"#8f74ff")+R(2,1,26,4,"#b6a4ff")+R(2,35,26,4,"#5b3fbf")+R(4,8,22,22,"#5b3fbf")+R(5,9,20,20,"#ffd23f")+R(7,11,16,16,"#e8702a")+R(14,11,2,16,"#3a1c0c")+R(7,18,16,2,"#3a1c0c")+R(9,12,3,3,"#ffa15a")+R(2,1,1,38,"#c9bcff")+R(5,32,20,1,"#ffd23f")}</svg>`;
 let packBusy=false;
+const PACKSVG3=`<svg viewBox="0 0 30 40" width="150" height="200" shape-rendering="crispEdges">${R(1,0,28,40,"#000")+R(2,1,26,38,"#2f7d4f")+R(2,1,26,4,"#7fd19b")+R(2,35,26,4,"#1d3b2a")+R(7,8,16,25,"#1d3b2a")+R(8,9,14,23,"#3d8f5f")+R(10,11,10,1,"#1d3b2a")+R(10,13,10,1,"#1d3b2a")+R(10,15,10,1,"#1d3b2a")+R(18,19,2,5,"#d8dde6")+R(11,25,8,4,"#e9e2cc")+R(11,27,8,1,"#d9442b")+R(2,1,1,38,"#a6e3bb")+R(5,33,20,1,"#ffd23f")}</svg>`;
 const PACKS={style:{name:"STYLE PACK",cost:100,back:40,odds:[.55,.28,.13,.04],kinds:["hair","dye","shoe"],art:()=>PACKSVG},
+  locker:{name:"LOCKER PACK",cost:150,back:50,odds:[.5,.3,.15,.05],kinds:["banner","ball","towel","trophy","wall"],art:()=>PACKSVG3},
   baller:{name:"BALLER PACK",cost:250,back:0,dupTxt:"DOUBLE · FREE STYLE PACK NEXT",odds:[.45,.32,.17,.06],kinds:["look"],art:()=>PACKSVG2}};
 const PACKSVG2=`<svg viewBox="0 0 30 40" width="150" height="200" shape-rendering="crispEdges">${R(1,0,28,40,"#000")+R(2,1,26,38,"#1b1d22")+R(2,1,26,4,"#ffd23f")+R(2,35,26,4,"#ffd23f")+R(4,8,22,22,"#ffd23f")+R(5,9,20,20,"#1b1d22")+R(11,11,8,4,"#e8702a")+R(10,15,10,8,"#e8702a")+R(12,23,2,4,"#e8702a")+R(16,23,2,4,"#e8702a")+R(13,16,4,4,"#ffd23f")+R(2,1,1,38,"#ffe58a")+R(5,32,20,1,"#e8702a")}</svg>`;
 function packUI(){if(packBusy)return;const P=PACKS;
   $("#packBuy2").innerHTML=`OPEN BALLER PACK · ${COIN} ${P.baller.cost}`;$("#packBuy2").setAttribute("aria-label",`Open a baller pack for ${P.baller.cost} coins`);
-  $("#packBuy").innerHTML=`OPEN STYLE PACK · ${COIN} ${P.style.cost}`;$("#packBuy").setAttribute("aria-label",`Open a style pack for ${P.style.cost} coins`);
+  $("#packBuy").innerHTML=`OPEN STYLE PACK · ${COIN} ${P.style.cost}`;$("#packBuy3").innerHTML=`OPEN LOCKER PACK · ${COIN} ${P.locker.cost}`;$("#packBuy3").setAttribute("aria-label",`Open a locker pack for ${P.locker.cost} coins`);$("#packBuy").setAttribute("aria-label",`Open a style pack for ${P.style.cost} coins`);
   if(!$("#packArt").innerHTML)$("#packArt").innerHTML=PACKSVG2;
   const got=k=>PACK_ITEMS.filter(x=>P[k].kinds.includes(x.kind)),own=k=>got(k).filter(x=>LK.unlocked.includes(x.id)).length;
   const bst=isBoost()?`<b style="color:var(--gold)">JJ37243 BOOST</b> · epic 50% · legendary 50%`:"";
-  $("#packOdds").innerHTML=`Players ${own("baller")}/${got("baller").length} · ${bst||"common 45% · rare 32% · epic 17% · legendary 6%"}<br>Style ${own("style")}/${got("style").length} · ${bst||"common 55% · rare 28% · epic 13% · legendary 4%"}`}
+  $("#packOdds").innerHTML=`Players ${own("baller")}/${got("baller").length} · ${bst||"common 45% · rare 32% · epic 17% · legendary 6%"}<br>Style ${own("style")}/${got("style").length} · ${bst||"common 55% · rare 28% · epic 13% · legendary 4%"}<br>Locker ${own("locker")}/${got("locker").length} · ${bst||"common 50% · rare 30% · epic 15% · legendary 5%"}`}
 function packRoll(k){const P=PACKS[k],od=isBoost()?[0,0,.5,.5]:P.odds;let x=Math.random(),r=0;for(;r<3&&x>od[r];r++)x-=od[r];const pool=PACK_ITEMS.filter(i=>i.r===r&&P.kinds.includes(i.kind));return pool[Math.floor(Math.random()*pool.length)]}
 async function packOpen(k,free){if(packBusy)return;const P=PACKS[k],m=$("#lkMsg");if(!free&&LK.coins<P.cost){m.textContent=`Need ${P.cost-LK.coins} more coins for a ${P.name.toLowerCase()}. Play a Daily Dunk or a Knockout game.`;return}
   packBusy=true;if(!free)LK.coins-=P.cost;const it=packRoll(k),dup=LK.unlocked.includes(it.id);if(dup)LK.coins+=P.back;else{LK.unlocked=[...LK.unlocked,it.id];if(it.jid&&!LK.owned.includes(it.jid))LK.owned=[...LK.owned,it.jid]}
   lkSave();lkCoins();await packShow(it,dup,P);packBusy=false;lkDraw();m.textContent=`${RARITY[it.r].n}: ${it.name}${dup?(P.back?` (double, ${P.back} coins back)`:" (double)"):" unlocked"}.`;
   let bonus=null;if(dup&&k==="baller"){bonus=await packOpen("style",true);if(bonus)m.textContent=`${it.name} was a double, so you got a free Style Pack: ${bonus.it.name}${bonus.dup?` (double, ${PACKS.style.back} coins back)`:" unlocked"}.`}
-  if(!free)$(k==="baller"?"#packBuy2":"#packBuy").focus();return{it,dup,bonus}}
+  if(!free)$(k==="baller"?"#packBuy2":k==="locker"?"#packBuy3":"#packBuy").focus();return{it,dup,bonus}}
 let PF={skip:false};
 const pw=ms=>new Promise(r=>{if(PF.skip||reduce)return r();const t=setTimeout(r,ms);PF.wake=()=>{clearTimeout(t);r()}});
 function pfAnim(el,kf,ms,ease="linear"){if(PF.skip||reduce)ms=1;return el.animate(kf,{duration:ms,easing:ease,fill:"forwards"}).finished.catch(()=>{})}
@@ -1842,13 +1906,16 @@ async function packShow(it,dup,P=PACKS.style){
   add("pfx-flash");sfx.tear();pfSparks(it.r?rr.c:"#f2f0ea",it.r>=1?26:10);await pfAnim(pk,[{transform:"none",opacity:1},{transform:"scale(1.5)",opacity:0}],260,"steps(3)");pk.remove();
   if(it.r>=1){ // entrance for rare and better
     ov.classList.add("dark");await pw(250);ov.classList.add("beams");sfx.riser(it.r);await pw(it.r>=2?700:450);
-    const bd=add("pfx-badge",rr.n);sfx.badge(it.r);pfAnim(bd,[{transform:"scale(3)",opacity:0},{transform:"scale(1)",opacity:1}],320,"steps(4)");if(it.r>=3&&!reduce)ov.animate([{transform:"translate(-6px,3px)"},{transform:"none"}],{duration:200,easing:"steps(3)"});
+    const bd=add("pfx-badge",rr.n);sfx.badge(it.r);pfAnim(bd,[{transform:"scale(1.8)",opacity:0},{transform:"scale(1)",opacity:1}],320,"steps(4)");if(it.r>=3&&!reduce)ov.animate([{transform:"translate(-6px,3px)"},{transform:"none"}],{duration:200,easing:"steps(3)"});
     await pw(big?850:650);
     const cl=add("pfx-clue",KINDNAME[it.kind]);await pw(big?650:450);
     if(it.kind==="look"){const j=JERSEYS.find(x=>x.id===it.jid);cl.innerHTML=`${KINDNAME[it.kind]}<br><span style="font-size:42px;color:${rr.c}">#${it.num}</span>`;await pw(750);
       cl.insertAdjacentHTML("beforeend",`<br><span class="pfx-sw" style="background:${j.jersey};border-color:${j.trim}"></span>`);await pw(700)}
     bd.remove();cl.remove();
     if(big&&it.kind==="look"&&it.r>=3&&!PF.skip&&!reduce)await pfMoment(it,add); // legendary: zoom into their historic moment
+    else if(big&&it.dec){const wk=add("pfx-dwalk",decorArt(it.kind,it.v));sfx.whoosh();
+      await pfAnim(wk,[{transform:"scale(.15) rotate(-20deg)",filter:"brightness(0)"},{transform:"scale(1) rotate(0)",filter:"brightness(0)"}],900,"ease-in");add("pfx-flash");sfx.boom();pfSparks(rr.c,it.r>=3?40:24);
+      await pfAnim(wk,[{filter:"brightness(0)"},{filter:"brightness(1)"}],260,"steps(3)");await pw(700);await pfAnim(wk,[{opacity:1},{opacity:0}],200,"steps(2)");wk.remove()}
     else if(big){ // walkout: a silhouette walks out of the tunnel, then lights up
       const tn=add("pfx-tunnel"),wk=add("pfx-walker");const look=itemLook(it);let k=0;
       const iv=setInterval(()=>{wk.innerHTML=svgP({...look,pose:k++%2?"run1":"run2",face:"neutral"},140,280);if(!PF.skip)sfx.step()},130);wk.innerHTML=svgP({...look,pose:"run1"},140,280);
@@ -1859,11 +1926,11 @@ async function packShow(it,dup,P=PACKS.style){
   }
   // 3. the card
   $("#pfxSkip").hidden=true;
-  const card=add("pfx-card",`<span class="pfx-r" style="color:${rr.c}">${rr.n} · ${KINDNAME[it.kind]}</span>${svgP({...itemLook(it),pose:"cheer",face:"happy"},96,192)}<b style="color:${rr.c}">${esc(it.name)}</b>${it.ovr?`<span class="pfx-ovr"><i style="background:${rr.c}">${it.ovr}</i> OVR · ${esc(TEAMS[it.tm][0].toUpperCase())}${it.leg?" · LEGEND":""}</span>`:""}
+  const card=add("pfx-card",`<span class="pfx-r" style="color:${rr.c}">${rr.n} · ${KINDNAME[it.kind]}</span>${it.dec?`<div class="pfx-dec">${decorArt(it.kind,it.v)}</div>`:svgP({...itemLook(it),pose:"cheer",face:"happy"},96,192)}<b style="color:${rr.c}">${esc(it.name)}</b>${it.ovr?`<span class="pfx-ovr"><i style="background:${rr.c}">${it.ovr}</i> OVR · ${esc(TEAMS[it.tm][0].toUpperCase())}${it.leg?" · LEGEND":""}</span>`:""}
     <span style="color:${dup?"var(--muted)":"var(--cyan)"}">${dup?(P.dupTxt||`DOUBLE · +${P.back} COINS BACK`):"NEW UNLOCK!"}</span>
-    <div class="prow2"><button class="btn cyan" id="pfxWear" type="button" style="width:auto;padding:12px 16px">WEAR IT</button><button class="btn dark" id="pfxDone" type="button" style="width:auto;padding:12px 16px">CONTINUE</button></div>`);
+    <div class="prow2"><button class="btn cyan" id="pfxWear" type="button" style="width:auto;padding:12px 16px">${it.dec?"PUT IT UP":"WEAR IT"}</button><button class="btn dark" id="pfxDone" type="button" style="width:auto;padding:12px 16px">CONTINUE</button></div>`);
   card.style.borderColor=rr.c;PF.skip=false;
-  const done=new Promise(r=>{$("#pfxWear").onclick=()=>{packWear(it);$("#pfxWear").textContent="WEARING ✓";$("#pfxDone").focus()};$("#pfxDone").onclick=r;ov.onkeydown=e=>{if(e.key==="Escape")r();
+  const done=new Promise(r=>{$("#pfxWear").onclick=()=>{packWear(it);$("#pfxWear").textContent=it.dec?"IN YOUR LOCKER ✓":"WEARING ✓";$("#pfxDone").focus()};$("#pfxDone").onclick=r;ov.onkeydown=e=>{if(e.key==="Escape")r();
     if(e.key==="Tab"){const f=[$("#pfxWear"),$("#pfxDone")],x=f.indexOf(document.activeElement);e.preventDefault();f[(x+1)%2].focus()}}});
   $("#pfxWear").focus();await pfAnim(card,[{transform:"scale(.2) rotateY(90deg)"},{transform:"none"}],380,"steps(5)");if(it.r>=3)sfx.fanfare();else if(it.r>=1)sfx.badge(it.r);else sfx.coin();if(it.r>=3&&!reduce){pfSparks("#ffd23f",50);confetti(80)}
   await done;ov.hidden=true;st.innerHTML="";if(from&&from.focus)from.focus({preventScroll:true})}
@@ -1873,30 +1940,31 @@ const MHOOP=`<svg viewBox="0 0 24 24" shape-rendering="crispEdges">${R(2,0,20,12
 async function pfMoment(it,add){
   if(it.egg){const e=EGGS.find(x=>x.id===it.egg);if(e){sfx.whoosh();await eggPlay(e,false,{moment:true});add("pfx-flash");sfx.boom();await pw(300);return}}
   const m=it.mom||{pose:"s",cap:"A LEGENDARY CAREER"},yr=parseInt(m.cap)||2000,look=itemLook(it);
-  const tag=add("pfx-mtag","★ LEGENDARY MOMENT ★");
-  const box=add("pfx-mom"+(yr<2000?" old":""),`<div class="pm-bg"></div><div class="pm-hoop">${MHOOP}</div><div class="pm-p"></div><div class="pm-b">${BALL}</div>`);
-  const cap=add("pfx-mcap",""),pl=box.querySelector(".pm-p"),bl=box.querySelector(".pm-b"),hp=box.querySelector(".pm-hoop");
+  // tag, scene and caption live in one column; the caption reserves room for the name so nothing moves or overlaps
+  const wrap=add("pfx-mwrap",`<p class="pfx-mtag">★ LEGENDARY MOMENT ★</p><div class="pfx-mom${yr<2000?" old":""}"><div class="pm-bg"></div><div class="pm-hoop">${MHOOP}</div><div class="pm-p"></div><div class="pm-b">${BALL}</div></div><p class="pfx-mcap"><b>${esc(it.name)}</b><span></span></p>`);
+  const box=wrap.querySelector(".pfx-mom"),nm=wrap.querySelector(".pfx-mcap b"),cs=wrap.querySelector(".pfx-mcap span"),pl=box.querySelector(".pm-p"),bl=box.querySelector(".pm-b"),hp=box.querySelector(".pm-hoop");
   const pose=p=>pl.innerHTML=svgP({...look,pose:p,face:"neutral"},70,140);pose(m.pose==="c"?"idle":"crouch");
+  const type=n=>cs.innerHTML=esc(m.cap.slice(0,n))+`<i>${esc(m.cap.slice(n))}</i>`;type(0);
   sfx.whoosh();await pfAnim(box,[{transform:"scale(.05)",opacity:0},{transform:"scale(1)",opacity:1}],900,"steps(9)");
-  for(let i=1;i<=m.cap.length;i++){cap.textContent=m.cap.slice(0,i);if(i%3===0&&!PF.skip)sfx.tick();await pw(26)}
-  box.animate([{transform:"scale(1)"},{transform:"scale(1.1)"}],{duration:PF.skip?1:3400,fill:"forwards"});
+  for(let i=1;i<=m.cap.length;i++){type(i);if(i%3===0&&!PF.skip)sfx.tick();await pw(26)}
+  box.animate([{transform:"scale(1)"},{transform:"scale(1.04)"}],{duration:PF.skip?1:3400,fill:"forwards"});
   const rim=[hp.offsetLeft+hp.offsetWidth*.5,hp.offsetTop+hp.offsetHeight*.52],px=pl.offsetLeft,py=pl.offsetTop;
   const arc=(a,b,h,n=14)=>Array.from({length:n+1},(_,i)=>{const t=i/n;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-h*4*t*(1-t)]});
   const ball=(pts,ms,e="linear")=>pfAnim(bl,pts.map(([x,y])=>({transform:`translate(${x-12}px,${y-12}px)`,opacity:1})),ms,e);
   const net=()=>hp.animate([{transform:"scaleY(1)"},{transform:"scaleY(1.12)"},{transform:"scaleY(1)"}],{duration:300,easing:"steps(3)"});
   if(m.pose==="s"){await pw(350);pose("shoot");await ball(arc([px+60,py+4],rim,90),900);sfx.swish();net();await ball([rim,[rim[0],py+128]],320);sfx.bounce()}
-  else if(m.pose==="d"){const tx=rim[0]-px-48;let k=0;const iv=setInterval(()=>{pose(k++%2?"run1":"run2");if(!PF.skip)sfx.step()},120);
+  else if(m.pose==="d"){const tx=rim[0]-px-52,ty=rim[1]-py-4;let k=0;const iv=setInterval(()=>{pose(k++%2?"run1":"run2");if(!PF.skip)sfx.step()},120);
     await pfAnim(pl,[{transform:"none"},{transform:`translateX(${tx*.7}px)`}],620);clearInterval(iv);pose("dunk");
-    await pfAnim(pl,[{transform:`translateX(${tx*.7}px)`},{transform:`translate(${tx}px,${rim[1]-py-12}px)`}],300,"ease-out");
-    await ball([[rim[0],rim[1]-14],[rim[0],rim[1]+34]],180);sfx.boom();net();pose("hang");ball([[rim[0],rim[1]+34],[rim[0]+8,py+128]],300)}
+    await pfAnim(pl,[{transform:`translateX(${tx*.7}px)`},{transform:`translate(${tx}px,${ty}px)`}],300,"ease-out");
+    await ball([[rim[0],rim[1]-16],[rim[0],rim[1]+30]],180);sfx.boom();net();pose("hang");ball([[rim[0],rim[1]+30],[rim[0]+10,py+128]],300)}
   else{pose("cheer");pfSparks("#ffd23f",30)}
   sfx.crowd(2.2,.16);
   for(let i=0;i<12&&!PF.skip;i++){const fl=document.createElement("i");fl.className="pm-fl";fl.style.left=(4+Math.random()*90)+"%";fl.style.top=(4+Math.random()*48)+"%";box.appendChild(fl);
     fl.animate([{opacity:0},{opacity:1},{opacity:0}],{duration:240,delay:i*110,easing:"steps(3)"}).finished.then(()=>fl.remove());setTimeout(()=>{if(!PF.skip)sfx.flash()},i*110)}
   await pw(1500);
-  add("pfx-flash");sfx.boom();pl.classList.add("lit");cap.innerHTML=`<b>${esc(it.name)}</b>${esc(m.cap)}`;await pw(1500);
-  await Promise.all([box,tag,cap].map(x=>pfAnim(x,[{opacity:1},{opacity:0}],220,"steps(2)")));[box,tag,cap].forEach(x=>x.remove())}
-$("#packBuy").onclick=()=>packOpen("style");
+  add("pfx-flash");sfx.boom();pl.classList.add("lit");nm.classList.add("on");await pw(1600);
+  await pfAnim(wrap,[{opacity:1},{opacity:0}],220,"steps(2)");wrap.remove()}
+$("#packBuy").onclick=()=>packOpen("style");$("#packBuy3").onclick=()=>packOpen("locker");
 let plrF="all";
 function plrUI(){const all=PACK_ITEMS.filter(x=>x.kind==="look"),own=all.filter(x=>LK.unlocked.includes(x.id)),q=$("#plrQ").value.trim().toLowerCase();
   $("#plrCount").innerHTML=`Collected <b style="color:var(--gold)">${own.length}/${all.length}</b> players<br>`+RARITY.map((R,i)=>`<span style="color:${R.c}">${R.n} ${own.filter(x=>x.r===i).length}/${all.filter(x=>x.r===i).length}</span>`).join(" · ");
@@ -1908,7 +1976,20 @@ function plrUI(){const all=PACK_ITEMS.filter(x=>x.kind==="look"),own=all.filter(
   $("#plrList").innerHTML=list.length?list.map(x=>`<button type="button" data-id="${x.id}" class="${on(x)?"eq":""}" style="border-color:${RARITY[x.r].c}" aria-label="${esc(x.name)}, ${x.ovr} overall, ${RARITY[x.r].n.toLowerCase()}${on(x)?", wearing":", tap to wear"}">${svgP({...itemLook(x),pose:"idle"},42,84)}<span>${esc(x.name)}</span><span style="color:${RARITY[x.r].c}">${x.ovr} OVR · ${tmCode(x.tm)}</span>${on(x)?`<span style="color:var(--gold)">WEARING</span>`:""}</button>`).join("")
     :`<p class="small" style="grid-column:1/-1;margin:0">${own.length?"No players match.":"No players yet. Open a Baller Pack to pull your first one."}</p>`;
   $("#plrList").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=PACK_ITEMS.find(i=>i.id===b.dataset.id);packWear(x);$("#lkMsg").textContent=`Wearing the ${x.name} look.`;$(`#plrList [data-id="${x.id}"]`)?.focus()})}
-$("#plrQ").oninput=plrUI;$("#packBuy2").onclick=()=>packOpen("baller");
+$("#plrQ").oninput=plrUI;
+function roomUI(){$("#roomRows").innerHTML=Object.entries(DECOR).map(([k,D])=>{const cur=LK.decor[k]??null,opts=[...(D.none?[null]:[]),...Object.keys(D.items)];
+  return `<div class="lkrow"><span id="rmL-${k}">${D.label}</span><div class="lkopt rmopt" role="radiogroup" aria-labelledby="rmL-${k}">${opts.map(v=>{const it=v&&D.items[v],lk=!!v&&it.r>=0&&!LK.unlocked.includes(k+":"+v);
+    return `<button type="button" role="radio" data-k="${k}" data-v="${v??""}" aria-checked="${v===cur}" class="${lk?"lock":""}" aria-disabled="${lk}" aria-label="${v?esc(it.n):"None"}${lk?", locked":""}" title="${v?esc(it.n):"None"}">${v?`<span class="rmart">${decorArt(k,v)}</span>`:"NONE"}${lk?"<em>🔒</em>":""}</button>`}).join("")}</div></div>`}).join("");
+  $("#roomRows").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v||null,D=DECOR[k],m=$("#lkMsg");
+    if(b.classList.contains("lock")){m.textContent=`${D.items[v].n} is locked. Find it in a Locker Pack.`;return}
+    LK.decor[k]=v;lkSave();lkDecor();roomUI();sfx.badge(0);m.textContent=v?`${D.items[v].n}: in your locker.`:`No ${D.label.toLowerCase()}.`;$(`#roomRows [data-k="${k}"][data-v="${v??""}"]`).focus()})}
+function lkDecor(){const d=LK.decor;BALL=ballSVG(d.ball);$("#dcBanner").innerHTML=d.banner?bannerSVG(d.banner):"";$("#dcTrophy").innerHTML=d.trophy?trophySVG(d.trophy):"";$("#dcBall").innerHTML=BALL;
+  for(const el of [ballEl,$("#drib"),koBallEl])if(el)el.innerHTML=BALL;try{LANE.forEach(a=>a.b.innerHTML=BALL)}catch(e){}
+  if(!$("#locker").hidden)lkBg()}
+$("#lkReset").onclick=()=>{$("#lkResetC").hidden=false;$("#lkResetNo").focus()};
+$("#lkResetNo").onclick=()=>{$("#lkResetC").hidden=true;$("#lkReset").focus()};
+$("#lkResetYes").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("dunk")&&k!=="dunk-reduce"&&k!=="dunk-snd").forEach(k=>localStorage.removeItem(k))}catch(e){}
+  addEventListener("beforeunload",()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("dunk")&&k!=="dunk-reduce"&&k!=="dunk-snd").forEach(k=>localStorage.removeItem(k))}catch(e){}});location.reload()};$("#packBuy2").onclick=()=>packOpen("baller");
 // ---------- easter eggs: famous buzzer-beaters and plays, pixel re-enactments
 const EGGS=[
  {id:"last",who:"Michael Jordan",name:"THE LAST SHOT",year:1998,cap:"1998 FINALS · GAME 6 · BULLS DOWN ONE",sb:[["CHI",85],["UTA",86]],mk:[[0,87]],run:eLast},
@@ -2084,8 +2165,9 @@ function lkBg(){const cv=$("#lkBg"),U=4,W=Math.ceil(innerWidth/U),H=Math.ceil(in
   const px=(col,x,y,w=1,h=1)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)};let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const fy=Math.round(H*(innerWidth>860?.74:.5));px("#1b2131",0,0,W,H);for(let y=0;y<fy;y+=6)px("#1f2638",0,y,W,3);
   px("#11151f",0,6,W,2);px("#3a4256",0,8,W,1);
-  for(let x=2,n=1;x<W;x+=19,n++){const top=12,bot=fy-12,col=n%2?"#2f4f80":"#34588f",dk="#1b2d4d";
-    px(dk,x-1,top-1,18,bot-top+2);px(col,x,top,16,bot-top);px("#3d64a0",x,top,16,1);px("#3d64a0",x,top,1,bot-top);
+  const WP=(DECOR.wall.items[LK.decor.wall]||DECOR.wall.items.navy).c,TW=DECOR.towel.items[LK.decor.towel]||DECOR.towel.items.cream;
+  for(let x=2,n=1;x<W;x+=19,n++){const top=12,bot=fy-12,col=n%2?WP[0]:WP[1],dk=WP[3];
+    px(dk,x-1,top-1,18,bot-top+2);px(col,x,top,16,bot-top);px(WP[2],x,top,16,1);px(WP[2],x,top,1,bot-top);
     for(let v=0;v<4;v++)px(dk,x+4,top+4+v*2,8,1);
     for(let v=0;v<4;v++)px(dk,x+4,bot-12+v*2,8,1);
     px("#d8dde6",x+5,top+14,6,3);px("#9aa3b3",x+6,top+15,4,1);
@@ -2095,7 +2177,7 @@ function lkBg(){const cv=$("#lkBg"),U=4,W=Math.ceil(innerWidth/U),H=Math.ceil(in
   for(let y=fy;y<H;y+=6)for(let x=((y-fy)/6)%2?0:6;x<W;x+=12)px("#2b3142",x,y,6,6);
   for(let y=fy;y<H;y+=6)for(let x=((y-fy)/6)%2?6:0;x<W;x+=12)px("#252a39",x,y,6,6);
   px("#8a5a32",0,fy-6,W,3);px("#a8723f",0,fy-6,W,1);for(let x=10;x<W;x+=40){px("#3a2a1e",x,fy-3,2,6);px("#3a2a1e",x+24,fy-3,2,6)}
-  for(let x=30;x<W;x+=70){px("#e9e2cc",x,fy-9,8,3);px("#cfc6aa",x,fy-7,8,1)}
+  for(let x=30,i=0;x<W;x+=70,i++){px(TW.multi?TW.multi[i%4]:TW.c[0],x,fy-9,8,3);px(TW.c[1],x,fy-7,8,1);px(TW.c[1],x+1,fy-6,2,4)}
   const r=$("#lkSp").getBoundingClientRect(),cx=(r.left+r.width/2)/U,cy=(r.top+r.height*.6)/U,g=c.createRadialGradient(cx,cy,4,cx,cy,70);
   g.addColorStop(0,"rgba(255,236,190,.28)");g.addColorStop(1,"rgba(255,236,190,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
   c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.ellipse(cx,(r.bottom)/U,14,3,0,0,Math.PI*2);c.fill()}
@@ -2146,7 +2228,7 @@ async function spinGo(){if(spinning||!spinReady())return;spinning=true;const go=
   spinning=false;$("#spinClose").disabled=false;spinUI();(spinReady()?go:$("#spinClose")).focus()}
 $("#spinBtn").onclick=spinOpen;$("#spinGo").onclick=spinGo;$("#spinClose").onclick=spinClose;
 $("#spin").addEventListener("keydown",e=>{if(e.key==="Escape")spinClose()});
-adminUp();spinUI();setInterval(spinUI,30000);$("#lkClose").onclick=lkClose;
+adminUp();spinUI();setInterval(spinUI,30000);lkDecor();$("#lkClose").onclick=lkClose;
 $("#locker").addEventListener("keydown",e=>{if(e.key==="Escape")lkClose()});
 addEventListener("resize",()=>{if(!$("#locker").hidden){lkSprite();lkBg()}});
 $("#lkName").oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9 .'-]/g,"").slice(0,10);e.target.value=v;LK.name=v.trim()||"YOU";if(adminUp())$("#lkMsg").textContent="ADMIN MODE: 9999 coins, every easter egg and unlimited daily spins."+(isBoost()?" Packs are epic or better.":"");packUI();lkSave();$("#lkNm").textContent=LK.name+" · #"+LK.num};
