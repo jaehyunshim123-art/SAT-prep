@@ -19,6 +19,7 @@ svg{shape-rendering:crispEdges;display:block}
 #scene{position:relative;min-height:100vh;overflow:hidden}
 .fshout{position:absolute;z-index:2;pointer-events:none;font:10px var(--px);letter-spacing:1px;color:#ffd23f;background:#000;padding:4px 6px;border:2px solid #ffd23f;box-shadow:3px 3px 0 #000;white-space:nowrap}
 .fshout.g{color:#ff8a80;border-color:#ff4d4f}
+.fshout.call{font-size:11px;color:#fff;border-color:#fff;background:#1b1d22;z-index:3}.fshout.call.g{color:#ffb3b3;border-color:#ff4d4f;background:#2a0f0f}
 #arena{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,13,20,.35),rgba(11,13,20,.15) 55%,rgba(11,13,20,.3))}
 .home #shade{background:linear-gradient(180deg,rgba(11,13,20,.4),rgba(11,13,20,.6) 40%,rgba(11,13,20,.72))}
@@ -297,6 +298,7 @@ input::placeholder{color:#6b7591}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .foot{position:relative;color:var(--muted);font-size:18px;text-align:center;padding:0 16px 24px;text-shadow:2px 2px 0 #000}
 .foot button{all:unset;cursor:pointer;text-decoration:underline}
+#fwc{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60;image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -352,6 +354,7 @@ input::placeholder{color:#6b7591}
           <p class="small" id="packOdds" style="margin:0;text-align:center"></p></div>
       </div>
       <div class="lktab" id="lkp-plr" role="tabpanel" aria-labelledby="lkt-plr" hidden>
+        <div class="lkopt" id="plrMode" role="group" aria-label="Players view" style="margin-bottom:12px"><button type="button" data-m="own" aria-pressed="true">MY PLAYERS</button><button type="button" data-m="shop" aria-pressed="false">PLAYER STORE</button></div>
         <p class="small" id="plrCount" style="margin:0"></p>
         <div class="lkopt" id="plrFilt" role="group" aria-label="Filter players" style="margin-top:12px"></div>
         <label class="lkrow" style="margin-top:12px"><span>SEARCH</span><input id="plrQ" autocomplete="off" spellcheck="false" placeholder="NAME OR TEAM"></label>
@@ -613,7 +616,8 @@ const sfx={drop:()=>tone(200,.2,{type:"triangle",vol:.22,slide:60}),rumble:d=>no
   fanfare:()=>{[[523,0],[659,.13],[784,.26],[1047,.39],[784,.56],[1047,.69]].forEach(([f,a])=>{tone(f,.28,{at:a});tone(f/2,.28,{at:a,type:"triangle",vol:.05})});tone(1047,1,{at:.86,vol:.06});tone(1319,1,{at:.86,vol:.05})},
   crowd:(d=1.6,v=.14)=>{noise(d,{vol:v,f:900,q:.5});noise(d*.8,{vol:v*.6,f:2200,q:.8,at:.06})},swish:()=>noise(.22,{vol:.14,f:5000,f2:2000,type:"highpass"}),
   bounce:()=>tone(150,.12,{type:"sine",vol:.22,slide:70}),coin:()=>{tone(988,.08);tone(1319,.3,{at:.08})},tick:()=>tone(1500,.025,{vol:.035}),
-  step:()=>noise(.05,{vol:.06,f:350,type:"lowpass"}),whoosh:()=>noise(.5,{vol:.12,f:300,f2:3500}),groan:()=>{tone(240,.9,{type:"sawtooth",vol:.025,slide:150});noise(.9,{vol:.08,f:420,q:.6})},flash:()=>noise(.05,{vol:.06,f:6000,type:"highpass"})};
+  step:()=>noise(.05,{vol:.06,f:350,type:"lowpass"}),whoosh:()=>noise(.5,{vol:.12,f:300,f2:3500}),whistle:()=>tone(500,.6,{type:"sine",vol:.025,slide:1600}),
+  boom2:()=>{tone(90,.5,{type:"sine",vol:.22,slide:40});noise(.6,{vol:.12,f:900,q:.4});for(let i=0;i<6;i++)noise(.04,{vol:.05,f:5000,type:"highpass",at:.15+i*.07+Math.random()*.05})},groan:()=>{tone(240,.9,{type:"sawtooth",vol:.025,slide:150});noise(.9,{vol:.08,f:420,q:.6})},flash:()=>noise(.05,{vol:.06,f:6000,type:"highpass"})};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,30)};
 const streakNow=()=>(L.last===dayNo-1||L.last===dayNo)?L.streak:0;
@@ -804,13 +808,13 @@ const DEFS=[{...OPP,skin:"#5a3825",hc:"#120c08",hair:"locs",beard:true},{...OPP,
 const ARENA=(()=>{
   const cv=$("#arena"),ctx=cv.getContext("2d"),st=document.createElement("canvas"),sx=st.getContext("2d"),U=4,fz=document.createElement("canvas"),fzx=fz.getContext("2d");
   const SK=["#f1c27d","#8d5524","#c68642","#5a3825","#e0ac69","#ffdbac"],JE=["#d9442b","#4fb3e8","#ffd23f","#7c5cff","#3ccb7f","#e8702a","#f2f0ea","#1e88e5","#c2185b","#23306b","#e8702a","#e8702a"];
-  let W=0,H=0,people=[],photogs=[],wins=[],fans=[],FY=0,hype={lvl:0,until:0,mode:"cheer"},seed=11;
+  let W=0,H=0,people=[],photogs=[],wins=[],fans=[],FY=0,fw=[],fwRaf=0,hype={lvl:0,until:0,mode:"cheer"},seed=11;
   const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   function build(){
     const r=$("#scene").getBoundingClientRect();W=Math.ceil(r.width/U);H=Math.ceil($("#scene").scrollHeight/U);
     cv.width=st.width=fz.width=W;cv.height=st.height=fz.height=H;seed=11;people=[];photogs=[];fans=[];fzx.clearRect(0,0,W,H);
     const F=108,cx=Math.round(W/2),hoopBase=Math.round((($("#game").hidden&&$("#ko").hidden?0:68)+430)/U);
-    wins=[];if(!$("#ko").hidden){street(F,cx,hoopBase);draw(true);return}
+    wins=[];FY=F;if(!$("#ko").hidden){street(F,cx,hoopBase);draw(true);return}
     sx.fillStyle="#0e111a";sx.fillRect(0,0,W,F);
     for(let y=0;y<F;y+=8){sx.fillStyle="#141927";sx.fillRect(0,y+6,W,2)}
     for(let y=3,row=0;y<F-8;y+=8,row++)for(let x=row%2?1:3;x<W-3;x+=5){if(rnd()<.07)continue;people.push({x,y,s:SK[(rnd()*6)|0],j:JE[(rnd()*JE.length)|0],ph:rnd()*6.28})}
@@ -944,9 +948,34 @@ const ARENA=(()=>{
     for(let i=0;i<n;i++)setTimeout(()=>{const d=document.createElement("div"),f=fans[(Math.random()*fans.length)|0];d.className="fshout"+(m==="groan"?" g":"");
       d.textContent=SHOUTS[m][(Math.random()*SHOUTS[m].length)|0];d.style.left=Math.max(4,Math.min(cv.clientWidth-90,f.x*k-20))+"px";d.style.top=(FY-40)*k+"px";cv.parentNode.appendChild(d);
       d.animate([{transform:"translateY(8px) scale(.6)",opacity:0},{transform:"translateY(0) scale(1)",opacity:1,offset:.2},{transform:"translateY(-22px)",opacity:0}],{duration:1300,easing:"steps(8)"}).finished.then(()=>d.remove())},i*240)}
+  // fireworks: a rocket climbs with a spark trail, then bursts into a ring of pixels that fall and twinkle out
+  const FWC=[["#ffd23f","#fff3b0"],["#ff4d4f","#ffb3b3"],["#4fe3e8","#d4fbff"],["#3ccb7f","#c8ffd9"],["#ff6fb5","#ffd1e8"],["#8f74ff","#dcd2ff"],["#ff8a1f","#ffd7a8"]];
+  // fireworks live on their own fixed overlay canvas so they read on every screen size (mobile crops the sky)
+  const fwc=document.createElement("canvas");fwc.id="fwc";fwc.setAttribute("aria-hidden","true");document.body.appendChild(fwc);const fctx=fwc.getContext("2d");let FW=0,FH=0;const FU=3;
+  function fwSize(){FW=Math.ceil(innerWidth/FU);FH=Math.ceil(innerHeight/FU);if(fwc.width!==FW||fwc.height!==FH){fwc.width=FW;fwc.height=FH}}
+  function fwDraw(){const t=performance.now();fctx.clearRect(0,0,FW,FH);const S=Math.min(FW,FH*1.3);
+    const P=(c,x,y,w=1,h=1)=>{fctx.fillStyle=c;fctx.fillRect(Math.round(x),Math.round(y),w,h)};
+    for(const r of fw){
+      if(r.rocket){const k=Math.min(1,(t-r.t0)/r.dur),e=1-(1-k)**2,y=r.y0+(r.ty-r.y0)*e;P("#fff3c4",r.x-1,y,2,3);for(let i=1;i<7;i++)if(Math.random()<.7)P(r.c[0],r.x+(Math.random()*3-1.5),y+i*2.5,1,1);
+        if(k>=1){r.rocket=false;r.t0=t;sfx.boom2();const n=r.big?64:44;r.ps=Array.from({length:n},(_,i)=>{const a=i/n*6.283+Math.random()*.15,v=(r.big?.00022:.00016)*S*(.75+Math.random()*.4);return{a,v,c:Math.random()<.25?r.c[1]:r.c[0]}})}}
+      else{const k=(t-r.t0)/1700;if(k>=1){r.dead=true;continue}const d=k*1700,g=.00000011*S*d*d;
+        if(k<.18){fctx.globalAlpha=.35*(1-k/.18);fctx.fillStyle=r.c[1];fctx.beginPath();fctx.arc(r.x,r.ty,S*.09*(.5+k*3),0,6.283);fctx.fill();fctx.globalAlpha=1}
+        for(const p of r.ps){const x=r.x+Math.cos(p.a)*p.v*d,y=r.ty+Math.sin(p.a)*p.v*d+g;if(k>.55&&Math.random()<.35)continue;const z=k<.45?2:1;
+          P(k<.2?"#ffffff":p.c,x,y,z,z);if(k<.5){const tx=r.x+Math.cos(p.a)*p.v*d*.82,ty=r.ty+Math.sin(p.a)*p.v*d*.82+g*.9;P(p.c,tx,ty,1,1)}}
+        if(k<.1)P("#ffffff",r.x-3,r.ty-3,7,7)}}
+    fw=fw.filter(r=>!r.dead)}
+  function fireworks(n=3,big=false){if(reduce)return;fwSize();const t=performance.now();
+    for(let i=0;i<n;i++){const c=FWC[(Math.random()*FWC.length)|0],x=Math.round(FW*(.1+Math.random()*.8)),d=i*(200+Math.random()*200);
+      setTimeout(()=>{fw.push({rocket:true,x,y0:FH+4,ty:FH*(.12+Math.random()*.3),t0:performance.now(),dur:700+Math.random()*250,c,big:big&&Math.random()<.65});sfx.whistle()},d)}
+    if(!fwRaf){const loop=()=>{fwDraw();if(!fw.length&&performance.now()-t>n*400+500){fwRaf=0;fctx.clearRect(0,0,FW,FH);return}fwRaf=requestAnimationFrame(loop)};fwRaf=requestAnimationFrame(loop)}}
+  function call(text,mode,el){if(reduce||$("#ko").hidden||!W)return;const host=cv.parentNode,hr=host.getBoundingClientRect(),k=cv.clientWidth/W;
+    let x=cv.clientWidth*(.2+Math.random()*.6);if(el){const r=el.getBoundingClientRect();x=r.left-hr.left+r.width/2}
+    const d=document.createElement("div");d.className="fshout call"+(mode==="groan"?" g":"");d.textContent=text;host.appendChild(d);
+    const w=d.offsetWidth;d.style.left=Math.max(4,Math.min(cv.clientWidth-w-4,x-w/2))+"px";d.style.top=Math.max(4,(FY-44)*k-(Math.random()*14|0))+"px";
+    d.animate([{transform:"translateY(10px) scale(.5)",opacity:0},{transform:"translateY(0) scale(1.08)",opacity:1,offset:.12},{transform:"scale(1)",opacity:1,offset:.75},{transform:"translateY(-16px)",opacity:0}],{duration:1900,easing:"steps(10)"}).finished.then(()=>d.remove())}
   setInterval(()=>{if(!document.hidden&&!reduce)draw()},110);
   new ResizeObserver(()=>build()).observe($("#scene"));
-  return{build,draw,hype(lvl,ms,mode="cheer"){hype={lvl,until:performance.now()+(reduce?0:ms),mode};draw();
+  return{build,draw,fireworks,call,hype(lvl,ms,mode="cheer"){hype={lvl,until:performance.now()+(reduce?0:ms),mode};draw();
     if(fans.length&&!$("#ko").hidden&&lvl>=.3){shout(mode,lvl);mode==="cheer"?sfx.crowd(Math.min(2.4,ms/1000),.05+lvl*.11):sfx.groan()}}};
 })();
 
@@ -1270,7 +1299,7 @@ async function makeSeq(t){
     jog=true;
   }
   // payoff
-  ARENA.hype([0,.45,.6,.85,.95,1][t.id],[0,1600,1900,2300,2600,3000][t.id]);celebrate(t);
+  ARENA.hype([0,.45,.6,.85,.95,1][t.id],[0,1600,1900,2300,2600,3000][t.id]);celebrate(t);if(t.id>=4)ARENA.fireworks(t.id>=5?5:3,t.id>=5);
   if(t.id>=4)setDef(d,"head","shock");else if(t.id!==3)setDef(d,"idle","shock");
   revealLabel();
   if(getComputedStyle(cam).transform!=="none")camTo(1,600,G.rim);
@@ -1384,7 +1413,7 @@ function results(){
   say(`Final score ${S.score} out of ${MAXPTS}. Rank: ${rank}.`);
   $("#bh").onclick=()=>{S.view="home";save();show()};
   const ag=$("#again");if(ag)ag.onclick=()=>{S=load(S.round+1);S.view="game";S.phase=S.res.length===N?"results":S.phase;save();show()};
-  ARENA.hype(Math.min(1,.3+pct),2600);if(S.score>0&&!reduce)confetti(70);
+  ARENA.hype(Math.min(1,.3+pct),2600);if(pct>=.5)ARENA.fireworks(pct>=.8?8:4,pct>=.8);if(S.score>0&&!reduce)confetti(70);
 }
 
 // ================= pixel fx =================
@@ -1488,6 +1517,15 @@ function aiPlan(p){
   if(x<.75){const bad=poolOf(KO.prompt).filter(n=>a[n]===undefined);return{delay,kind:"wrong",name:bad[Math.floor(Math.random()*bad.length)]}}
   return{delay:(KOCLOCK+1)*1000,kind:"time"};
 }
+// the fence crowd calls out every player, not just you
+const KOCALL={lo:["{N} KEEPS IT ALIVE","EASY BUCKET, {N}","{N} STAYS IN!","CASH IT, {N}","{N} WITH THE LAYUP"],
+  mid:["{N} IS COOKING!","{N} GOT ANKLES!","SHEESH, {N}!","{N} TOO SMOOTH!","{N} KNOWS BALL!"],
+  hi:["{N} FROM THE LOGO!!","WHO IS {N}?!","{N} IS DIFFERENT!","NO WAY, {N}!!","{N} IS HIM!!"],
+  wrong:["{N} BRICKED IT","NAHHH {N}","{N} MADE THAT UP","SIT DOWN, {N}!","{N} GOT NOTHING"],used:["{N}, THAT WAS TAKEN!","ALREADY SAID, {N}!","{N} WASN'T LISTENING"],
+  time:["{N} FROZE!","CLOCK GOT {N}!","SHOT CLOCK, {N}!"],pass:["{N} PUNTED","{N} FOLDED","{N} WAVES IT OFF"],
+  out:["{N} IS DONE!","BYE BYE, {N}!","{N}, GO HOME!","{N} GOT SENT!"],win:["{N} RUNS THE PARK!","{N} IS THE KING OF THE COURT!","NOBODY STOPS {N}!"]};
+const koName=p=>p.me?(LK.name&&LK.name!=="YOU"?LK.name:"YOU"):p.name;
+const koCall=(p,k,mode="cheer")=>{const L=KOCALL[k];ARENA.call(L[(Math.random()*L.length)|0].replace("{N}",koName(p)),mode,p.el)};
 async function koTurn(tok){
   if(tok!==KO.tok)return;const p=KO.players[KO.turn];
   KO.players.forEach(q=>{koSay(q);if(q.alive)koTag(q,q.name,q===p?"on":"")});koPose(p,"idle","mad");
@@ -1509,7 +1547,8 @@ async function koTurn(tok){
     const t=tierFor(KO.prompt.a[res.name]);koSay(p,res.name,"good");
     $("#koStatus").textContent=`${who}: ${res.name.toUpperCase()} ✓`;
     $("#koUsed").insertAdjacentHTML("beforeend",`<span style="background:${t.hex}">${esc(res.name)}</span>`);
-    await koShot(p,true);koPop(p,t.name,t.hex);if(p.me)ARENA.hype(.3+t.id*.12,1400);
+    await koShot(p,true);koPop(p,t.name,t.hex);ARENA.hype(p.me?.3+t.id*.12:.25+t.id*.1,1400);
+    koCall(p,t.id>=4?"hi":t.id>=2?"mid":"lo");if(t.id>=4)ARENA.fireworks(t.id>=5?4:2,t.id>=5);
     if(p.me){await eggMaybe(res.name);if(tok!==KO.tok)return}
   }else{
     const why={used:"ALREADY SAID",wrong:"NOT A VALID ANSWER",time:"SHOT CLOCK VIOLATION",pass:"PASSED"}[res.kind];
@@ -1517,7 +1556,7 @@ async function koTurn(tok){
     $("#koStatus").textContent=`${who}: ${res.name?res.name.toUpperCase()+" · ":""}${why}`;
     if(res.kind==="time")koDrawClock(0,true);
     await koShot(p,false);
-    p.lives--;koHearts(p);
+    p.lives--;koHearts(p);if(p.lives>0)koCall(p,res.kind==="time"?"time":res.kind==="pass"?"pass":res.kind==="used"?"used":"wrong","groan");else koCall(p,"out","groan");
     if(p.lives>0){koPose(p,"head","shock");koPop(p,`-1 LIFE · ${p.lives} LEFT`,"#ff4d4f");ARENA.hype(.4,900,"groan");
       if(p.me)$("#koStatus").textContent=`${why} · YOU LOST A LIFE (${p.lives} LEFT)`;}
     else{p.alive=false;p.el.classList.add("kout");koPose(p,"head","shock");koTag(p,p.name+" · OUT","out");koPop(p,"KNOCKED OUT","#ff4d4f");KO.order.push(p);
@@ -1547,7 +1586,7 @@ async function koShot(p,make){
 }
 function koEnd(w){
   KO.done=true;clearInterval(koClockT);const tok=KO.tok;
-  if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");koSay(w);ARENA.hype(1,2600);if(w.me&&!reduce)confetti(80)}
+  if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");koSay(w);ARENA.hype(1,2600);koCall(w,"win");ARENA.fireworks(8,true);if(w.me&&!reduce)confetti(80)}
   const stand=[w,...KO.order.slice().reverse()].filter(Boolean),place=stand.findIndex(q=>q.me)+1,ord=["1ST","2ND","3RD","4TH"];
   const earned=lkEarn([60,30,15,5][place-1]+5*KO.meAnswers.length);
   setTimeout(()=>{if(tok!==KO.tok)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;
@@ -2006,18 +2045,32 @@ async function pfMoment(it,add){
   add("pfx-flash");sfx.boom();pl.classList.add("lit");nm.classList.add("on");await pw(1600);
   await pfAnim(wrap,[{opacity:1},{opacity:0}],220,"steps(2)");wrap.remove()}
 $("#packBuy").onclick=()=>packOpen("style");$("#packBuy3").onclick=()=>packOpen("locker");
-let plrF="all";
-function plrUI(){const all=PACK_ITEMS.filter(x=>x.kind==="look"),own=all.filter(x=>LK.unlocked.includes(x.id)),q=$("#plrQ").value.trim().toLowerCase();
-  $("#plrCount").innerHTML=`Collected <b style="color:var(--gold)">${own.length}/${all.length}</b> players<br>`+RARITY.map((R,i)=>`<span style="color:${R.c}">${R.n} ${own.filter(x=>x.r===i).length}/${all.filter(x=>x.r===i).length}</span>`).join(" · ");
+let plrF="all",plrMode="own",plrMore=40,plrBuy=null;
+const plrPrice=it=>it.r===3?2000+(it.ovr-94)*250:it.r===2?800+(it.ovr-88)*60:it.r===1?300+(it.ovr-82)*20:120+Math.max(0,it.ovr-74)*5;
+function plrUI(){const all=PACK_ITEMS.filter(x=>x.kind==="look"),own=all.filter(x=>LK.unlocked.includes(x.id)),shop=plrMode==="shop",q=$("#plrQ").value.trim().toLowerCase();
+  $("#plrMode").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===plrMode));
+  $("#plrCount").innerHTML=shop?`Sign any player straight up with coins. You have <b style="color:var(--gold)">${COIN} ${LK.coins}</b>. Tap a price, then tap again to confirm.`
+    :`Collected <b style="color:var(--gold)">${own.length}/${all.length}</b> players<br>`+RARITY.map((R,i)=>`<span style="color:${R.c}">${R.n} ${own.filter(x=>x.r===i).length}/${all.filter(x=>x.r===i).length}</span>`).join(" · ");
   $("#plrFilt").innerHTML=[["all","ALL"],["nba","NBA"],["wnba","WNBA"],["leg","LEGENDS"]].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${plrF===k}">${n}</button>`).join("");
-  $("#plrFilt").querySelectorAll("button").forEach(b=>b.onclick=()=>{plrF=b.dataset.f;plrUI();$(`#plrFilt [data-f="${plrF}"]`).focus()});
-  const list=own.filter(x=>plrF==="all"||(plrF==="nba"&&!x.wnba&&!x.leg)||(plrF==="wnba"&&x.wnba)||(plrF==="leg"&&x.leg))
+  $("#plrFilt").querySelectorAll("button").forEach(b=>b.onclick=()=>{plrF=b.dataset.f;plrMore=40;plrUI();$(`#plrFilt [data-f="${plrF}"]`).focus()});
+  const list=(shop?all.filter(x=>!LK.unlocked.includes(x.id)):own).filter(x=>plrF==="all"||(plrF==="nba"&&!x.wnba&&!x.leg)||(plrF==="wnba"&&x.wnba)||(plrF==="leg"&&x.leg))
     .filter(x=>!q||(x.name+" "+tmCode(x.tm)+" "+TEAMS[x.tm][0]).toLowerCase().includes(q)).sort((a,b)=>b.ovr-a.ovr||a.name.localeCompare(b.name));
-  const on=x=>LK.jersey===x.jid&&LK.num===x.num&&LK.look.hair===x.look.hair&&LK.look.skin===x.look.skin;
-  $("#plrList").innerHTML=list.length?list.map(x=>`<button type="button" data-id="${x.id}" class="${on(x)?"eq":""}" style="border-color:${RARITY[x.r].c}" aria-label="${esc(x.name)}, ${x.ovr} overall, ${RARITY[x.r].n.toLowerCase()}${on(x)?", wearing":", tap to wear"}">${svgP({...itemLook(x),pose:"idle"},42,84)}<span>${esc(x.name)}</span><span style="color:${RARITY[x.r].c}">${x.ovr} OVR · ${tmCode(x.tm)}</span>${on(x)?`<span style="color:var(--gold)">WEARING</span>`:""}</button>`).join("")
-    :`<p class="small" style="grid-column:1/-1;margin:0">${own.length?"No players match.":"No players yet. Open a Baller Pack to pull your first one."}</p>`;
-  $("#plrList").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=PACK_ITEMS.find(i=>i.id===b.dataset.id);packWear(x);$("#lkMsg").textContent=`Wearing the ${x.name} look.`;$(`#plrList [data-id="${x.id}"]`)?.focus()})}
-$("#plrQ").oninput=plrUI;
+  const on=x=>LK.jersey===x.jid&&LK.num===x.num&&LK.look.hair===x.look.hair&&LK.look.skin===x.look.skin,show=shop?list.slice(0,plrMore):list;
+  $("#plrList").innerHTML=list.length?show.map(x=>{const pr=plrPrice(x),poor=LK.coins<pr,cf=plrBuy===x.id;
+    return shop?`<button type="button" data-id="${x.id}" class="${poor?"poor":""}" style="border-color:${RARITY[x.r].c}" aria-label="${esc(x.name)}, ${x.ovr} overall, ${pr} coins${cf?", tap again to confirm":""}">${svgP({...itemLook(x),pose:"idle"},42,84)}<span>${esc(x.name)}</span><span style="color:${RARITY[x.r].c}">${x.ovr} OVR · ${tmCode(x.tm)}</span><span class="pr" style="${cf?"background:var(--gold);color:#1a1405;padding:2px 4px":""}">${cf?"CONFIRM?":`${COIN} ${pr}`}</span></button>`
+      :`<button type="button" data-id="${x.id}" class="${on(x)?"eq":""}" style="border-color:${RARITY[x.r].c}" aria-label="${esc(x.name)}, ${x.ovr} overall, ${RARITY[x.r].n.toLowerCase()}${on(x)?", wearing":", tap to wear"}">${svgP({...itemLook(x),pose:"idle"},42,84)}<span>${esc(x.name)}</span><span style="color:${RARITY[x.r].c}">${x.ovr} OVR · ${tmCode(x.tm)}</span>${on(x)?`<span style="color:var(--gold)">WEARING</span>`:""}</button>`}).join("")
+      +(shop&&list.length>show.length?`<button type="button" id="plrMoreB" style="grid-column:1/-1;min-height:48px">SHOW MORE (${list.length-show.length} LEFT)</button>`:"")
+    :`<p class="small" style="grid-column:1/-1;margin:0">${shop?(q||plrF!=="all"?"No players match.":"You own every player. Legend."):own.length?"No players match.":"No players yet. Open a Baller Pack or visit the Player Store."}</p>`;
+  const mb=$("#plrMoreB");if(mb)mb.onclick=()=>{plrMore+=40;plrUI();$("#plrList").children[plrMore-40]?.focus()};
+  $("#plrList").querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>{const x=PACK_ITEMS.find(i=>i.id===b.dataset.id),m=$("#lkMsg");
+    if(!shop){packWear(x);m.textContent=`Wearing the ${x.name} look.`;$(`#plrList [data-id="${x.id}"]`)?.focus();return}
+    const pr=plrPrice(x);if(LK.coins<pr){m.textContent=`${x.name} costs ${pr} coins. You need ${pr-LK.coins} more.`;return}
+    if(plrBuy!==x.id){plrBuy=x.id;sfx.tick();plrUI();$(`#plrList [data-id="${x.id}"]`)?.focus();m.textContent=`Sign ${x.name} for ${pr} coins? Tap again to confirm.`;return}
+    plrBuy=null;plrSign(x,pr)})}
+async function plrSign(x,pr){if(packBusy)return;packBusy=true;LK.coins-=pr;LK.unlocked=[...LK.unlocked,x.id];if(!LK.owned.includes(x.jid))LK.owned=[...LK.owned,x.jid];lkSave();lkCoins();sfx.coin();
+  await packShow(x,false,{name:"PLAYER STORE",back:0,art:()=>PACKSVG2});packBusy=false;lkDraw();$("#lkMsg").textContent=`Signed ${x.name} for ${pr} coins. Find them in My Players.`;$("#plrQ").focus()}
+$("#plrMode").querySelectorAll("button").forEach(b=>b.onclick=()=>{plrMode=b.dataset.m;plrMore=40;plrBuy=null;$("#lkMsg").textContent="";plrUI();$(`#plrMode [data-m="${plrMode}"]`).focus()});
+$("#plrQ").oninput=()=>{plrMore=40;plrUI()};
 function roomUI(){$("#roomRows").innerHTML=Object.entries(DECOR).map(([k,D])=>{const cur=LK.decor[k]??null,opts=[...(D.none?[null]:[]),...Object.keys(D.items)];
   return `<div class="lkrow"><span id="rmL-${k}">${D.label}</span><div class="lkopt rmopt" role="radiogroup" aria-labelledby="rmL-${k}">${opts.map(v=>{const it=v&&D.items[v],lk=!!v&&it.r>=0&&!LK.unlocked.includes(k+":"+v);
     return `<button type="button" role="radio" data-k="${k}" data-v="${v??""}" aria-checked="${v===cur}" class="${lk?"lock":""}" aria-disabled="${lk}" aria-label="${v?esc(it.n):"None"}${lk?", locked":""}" title="${v?esc(it.n):"None"}">${v?`<span class="rmart">${decorArt(k,v)}</span>`:"NONE"}${lk?"<em>🔒</em>":""}</button>`}).join("")}</div></div>`}).join("");
