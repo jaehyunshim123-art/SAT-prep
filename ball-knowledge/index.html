@@ -299,6 +299,19 @@ input::placeholder{color:#6b7591}
 .foot{position:relative;color:var(--muted);font-size:18px;text-align:center;padding:0 16px 24px;text-shadow:2px 2px 0 #000}
 .foot button{all:unset;cursor:pointer;text-decoration:underline}
 #fwc{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60;image-rendering:pixelated}
+.koon .btn{margin-top:10px}.koon .btn:disabled{opacity:.45;cursor:not-allowed}
+.koon .row{margin-top:12px}.koon .row input{flex:1;min-width:0;font:22px var(--vt);letter-spacing:4px;text-transform:uppercase;background:#0b0e18;color:var(--ink);border:3px solid var(--line);padding:8px 10px}
+.koon .row .btn{width:auto;margin:0;padding:12px 16px}
+.kocode{display:inline-block;font:22px var(--px);letter-spacing:6px;color:var(--gold);background:#0b0e18;border:3px solid var(--gold);padding:8px 12px;margin:4px 0 2px}
+.korooms{list-style:none;margin:8px 0 0;padding:0;max-height:180px;overflow:auto}
+.korooms li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border:3px solid var(--line);margin-top:6px;background:var(--panel2);font-size:20px}
+.korooms li button{font:9px var(--px);letter-spacing:2px;padding:8px 10px;background:var(--cyan);color:#0b1a1b;border:3px solid #000;cursor:pointer}
+.korooms .none{justify-content:center;color:#8b93a7}
+.koon .kostand li small{font:9px var(--px);letter-spacing:1px;color:var(--cyan)}
+.koon .kolives{margin:8px 0 4px}
+.kotog{display:flex;align-items:center;gap:10px;margin:10px 0 0;font:9px var(--px);letter-spacing:1px;cursor:pointer}
+.kotog input{width:20px;height:20px;accent-color:var(--gold)}
+.konet{font:9px var(--px);letter-spacing:1px;color:#8b93a7;margin:12px 0 0;line-height:1.7}
 </style>
 </head>
 <body>
@@ -482,7 +495,9 @@ input::placeholder{color:#6b7591}
           <p class="qs">Everybody starts with the same number. Every miss costs one. Last baller standing wins.</p>
           <div class="kolives" role="radiogroup" aria-label="Lives per player"><button type="button" role="radio" data-l="1">1</button><button type="button" role="radio" data-l="2">2</button><button type="button" role="radio" data-l="3">3</button><button type="button" role="radio" data-l="5">5</button></div>
           <button class="btn gold" id="koGo" type="button">TIP OFF ▶</button>
+          <button class="btn cyan" id="koOnBtn" type="button" style="margin-top:12px">PLAY ONLINE ▶</button>
         </div>
+        <div class="koon" id="koOn" hidden></div>
         <div id="koGame" hidden>
         <p class="tag" id="koTag"></p>
         <h1 class="q" id="koQ"></h1>
@@ -1473,9 +1488,9 @@ function koStop(){KO.tok++;clearInterval(koClockT);koResolve=null}
 function koPickPrompt(){const used=KO.prompts||[];let c=KO_BANK.filter(p=>!used.includes(p.id));if(!c.length)c=KO_BANK;
   const p=c[Math.floor(Math.random()*c.length)];KO.prompts=[...used,p.id];return p}
 function koSetPrompt(p){KO.prompt=p;KO.used=[];$("#koQ").textContent=p.q;$("#koQs").textContent=p.s+" · "+Object.keys(p.a).length+" possible answers";$("#koUsed").innerHTML="";
-  $("#koTag").textContent=`KNOCKOUT · BETA · PROMPT ${KO.prompts.length}`;const pn=$("#koPanel");pn.classList.remove("kopulse");void pn.offsetWidth;pn.classList.add("kopulse")}
+  $("#koTag").textContent=`KNOCKOUT · ${KO.online?"ONLINE · ROOM "+NET.code:"BETA"} · PROMPT ${KO.prompts.length}`;const pn=$("#koPanel");pn.classList.remove("kopulse");void pn.offsetWidth;pn.classList.add("kopulse")}
 function koStart(){
-  koStop();const tok=KO.tok;$("#home").hidden=true;$("#game").hidden=true;$("#ko").hidden=false;$("#scene").classList.remove("home");$("#koEnd").hidden=true;$("#koPanel").hidden=false;
+  koStop();netLeave();$("#koOn").hidden=true;const tok=KO.tok;$("#home").hidden=true;$("#game").hidden=true;$("#ko").hidden=false;$("#scene").classList.remove("home");$("#koEnd").hidden=true;$("#koPanel").hidden=false;
   $("#koSetup").hidden=false;$("#koGame").hidden=true;koBallEl.style.opacity=0;
   KO={tok,players:[{name:LK.name,me:true,look:ME},...KO_AI.map(a=>({...a}))],turn:0,prompts:[],order:[],meAnswers:[],meOut:false,done:false,holder:null};
   $("#koPlayers").innerHTML="";
@@ -1508,13 +1523,13 @@ $("#koIn").onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDef
 $("#koSub").onclick=()=>{if(koSel)koAnswer(koSel);else $("#koMsg").textContent="Pick from the list first."};
 $("#koPass").onclick=()=>{if(koResolve)koResolve({kind:"pass"})};
 function koAnswer(n){if(!koResolve)return;const r=KO.used.includes(n)?{kind:"used",name:n}:KO.prompt.a[n]!==undefined?{kind:"ok",name:n}:{kind:"wrong",name:n};koResolve(r)}
-function aiPlan(p){
-  const a=KO.prompt.a,rem=Object.keys(a).filter(n=>!KO.used.includes(n)),tot=Object.keys(a).length;
+function aiPlan(p,PR=KO.prompt,USED=KO.used){
+  const a=PR.a,rem=Object.keys(a).filter(n=>!USED.includes(n)),tot=Object.keys(a).length;
   const know=Math.min(.97,p.skill*(.45+.55*rem.length/tot)+.06),delay=1400+Math.random()*4200;
   if(rem.length&&Math.random()<know){let r=Math.random()*rem.reduce((s,n)=>s+Math.pow(a[n],.7),0);for(const n of rem){r-=Math.pow(a[n],.7);if(r<=0)return{delay,kind:"ok",name:n}}return{delay,kind:"ok",name:rem[0]}}
   const x=Math.random();
-  if(x<.35&&KO.used.length)return{delay,kind:"used",name:KO.used[Math.floor(Math.random()*KO.used.length)]};
-  if(x<.75){const bad=poolOf(KO.prompt).filter(n=>a[n]===undefined);return{delay,kind:"wrong",name:bad[Math.floor(Math.random()*bad.length)]}}
+  if(x<.35&&USED.length)return{delay,kind:"used",name:USED[Math.floor(Math.random()*USED.length)]};
+  if(x<.75){const bad=poolOf(PR).filter(n=>a[n]===undefined);return{delay,kind:"wrong",name:bad[Math.floor(Math.random()*bad.length)]}}
   return{delay:(KOCLOCK+1)*1000,kind:"time"};
 }
 // the fence crowd calls out every player, not just you
@@ -1599,6 +1614,257 @@ function koEnd(w){
      <button class="btn dark" id="koBack" type="button" style="margin-top:12px">BACK HOME</button>`;
     $("#koAgain").onclick=koStart;$("#koBack").onclick=()=>{S.view="home";show()};$("#koAgain").focus({preventScroll:true})},1400);
 }
+
+// ================= online knockout =================
+// Rooms ride on the artifact "room" capability. Everything travels as PRESENCE (any signed-in viewer may set it):
+// the host's presence carries the whole game state (absolute, re-sent to late joiners); each player's presence carries
+// their name, look and their latest answer. The host runs the clock and checks answers; every page, the host's included,
+// animates from the host's state. Public rooms advertise themselves in the shared lobby.
+let roomP=null;
+function getRoom(){if(!roomP)roomP=(window.claude&&typeof window.claude.use==="function")?Promise.resolve(window.claude.use("room")).catch(()=>null):Promise.resolve(null);return roomP}
+setTimeout(getRoom,0);
+const NET={on:false,gen:0,lobby:null,r:null,code:"",pub:false,host:false,me:null,hostPeer:null,G:null,g:null,offs:[],busy:false,pend:null,ap:{},seen:0,koLives0:3};
+const CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const netCode=()=>Array.from({length:5},()=>CODECH[(Math.random()*CODECH.length)|0]).join("");
+const netName=x=>String(x==null?"":x).toUpperCase().replace(/[^A-Z0-9 _.\-]/g,"").trim().slice(0,12)||"BALLER";
+const LOOKCOL=["skin","hc","jersey","trim","shorts","band","alt","shoe"];
+function netLook(l){const o={skin:"#c68642",jersey:"#e8702a",trim:"#ffffff",shorts:"#141826"};if(!l||typeof l!=="object")return o;
+  for(const k of LOOKCOL)if(typeof l[k]==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(l[k]))o[k]=l[k];
+  if(typeof l.hair==="string"&&/^[a-z0-9-]{1,16}$/.test(l.hair))o.hair=l.hair;if(typeof l.pat==="string"&&/^[a-z0-9-]{1,16}$/.test(l.pat))o.pat=l.pat;
+  if(l.beard===true)o.beard=true;if(Number.isInteger(l.num)&&l.num>=0&&l.num<=99)o.num=l.num;else if(typeof l.num==="boolean")o.num=l.num;return o}
+const myLook=()=>netLook({...ME,num:typeof ME.num==="number"?ME.num:true});
+const netPeers=()=>NET.r?NET.r.peers().filter(p=>p.presence&&p.presence.v===1&&p.presence.code===NET.code):[];
+function netHostPeer(){const ps=netPeers();
+  if(NET.hostPeer){const h=ps.find(p=>p.peer===NET.hostPeer&&p.presence.host);if(h)return h}
+  const hs=ps.filter(p=>p.presence.host===true).sort((a,b)=>(+a.presence.t||0)-(+b.presence.t||0)||(a.peer<b.peer?-1:1));
+  if(hs[0])NET.hostPeer=hs[0].peer;return hs[0]||null}
+const netRoster=()=>netPeers().sort((a,b)=>(b.presence.host===true)-(a.presence.host===true)||(+a.presence.t||0)-(+b.presence.t||0));
+const kosleepN=ms=>new Promise(r=>setTimeout(r,ms));
+
+function netLeave(){if(!NET.on)return;NET.on=false;NET.gen++;NET.offs.forEach(f=>{try{f()}catch(e){}});NET.offs=[];
+  try{NET.r&&NET.r.leave()}catch(e){}if(NET.pub&&NET.lobby)NET.lobby.presence({pub:null}).catch(()=>{});
+  NET.r=null;NET.G=null;NET.g=null;NET.host=false;NET.hostPeer=null;NET.pub=false;koLives=NET.koLives0;clearInterval(koClockT);koResolve=null}
+
+// ---------- menu ----------
+function koOnMenu(msg=""){const o=$("#koOn");$("#koSetup").hidden=true;$("#koGame").hidden=true;$("#koEnd").hidden=true;$("#koPanel").hidden=false;o.hidden=false;
+  $("#koPlayers").innerHTML="";koBallEl.style.opacity=0;KO.players=[];KO.holder=null;
+  o.innerHTML=`<p class="tag">KNOCKOUT · ONLINE</p><h1 class="q">Play with friends</h1>
+   <p class="qs">2 to 4 ballers on one court. Host a room and share the code, or jump into an open one.</p>
+   <button class="btn gold" id="koQuick" type="button">QUICK MATCH ▶</button>
+   <button class="btn cyan" id="koHostPub" type="button">HOST PUBLIC ROOM</button>
+   <button class="btn dark" id="koHostPriv" type="button">HOST PRIVATE ROOM</button>
+   <div class="row"><label for="koCodeIn" class="sr">Room code</label><input id="koCodeIn" maxlength="5" placeholder="CODE" autocomplete="off" spellcheck="false"><button class="btn gold" id="koJoinB" type="button">JOIN</button></div>
+   <p class="kostatus" style="margin:16px 0 0">OPEN PUBLIC ROOMS</p><ul class="korooms" id="koRooms"><li class="none">Looking…</li></ul>
+   <p class="msg" id="koOnMsg" aria-live="polite">${esc(msg)}</p>
+   <button class="btn dark" id="koOnBack" type="button">◀ BACK TO SOLO</button>`;
+  const btns=["#koQuick","#koHostPub","#koHostPriv","#koJoinB"].map(s=>$(s));
+  $("#koOnBack").onclick=()=>{o.hidden=true;$("#koSetup").hidden=false;koStart()};
+  $("#koCodeIn").onkeydown=e=>{if(e.key==="Enter")$("#koJoinB").click()};
+  const gen=NET.gen;let ready=false;btns.forEach(b=>b.disabled=true);if(!msg)$("#koOnMsg").textContent="Connecting to the court…";
+  getRoom().then(room=>{if(gen!==NET.gen||o.hidden)return;
+    if(!room){$("#koRooms").innerHTML=`<li class="none">Offline</li>`;$("#koOnMsg").textContent="";o.insertAdjacentHTML("beforeend",`<p class="konet">Online rooms need this game opened on claude.ai while signed in, by people the owner has shared it with. This copy can't reach the room service, so solo play only here.</p>`);return}
+    NET.lobby=room;ready=true;btns.forEach(b=>b.disabled=false);if(!msg)$("#koOnMsg").textContent="";
+    const list=()=>{if(gen!==NET.gen||o.hidden||!$("#koRooms"))return;const rs=koPubRooms();
+      $("#koRooms").innerHTML=rs.length?rs.map(r=>`<li><span>HOST ${esc(r.name)} · ${r.n}/4</span><button type="button" data-c="${esc(r.code)}">JOIN</button></li>`).join(""):`<li class="none">No open rooms. Host one!</li>`;
+      $("#koRooms").querySelectorAll("button").forEach(b=>b.onclick=()=>netJoin(b.dataset.c))};
+    const off=room.onPeers(list,()=>{});NET.menuOff&&NET.menuOff();NET.menuOff=off;list()});
+  $("#koHostPub").onclick=()=>ready&&netHost(true);$("#koHostPriv").onclick=()=>ready&&netHost(false);
+  $("#koJoinB").onclick=()=>{if(!ready)return;const c=$("#koCodeIn").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length!==5){$("#koOnMsg").textContent="Codes are 5 characters.";return}netJoin(c)};
+  $("#koQuick").onclick=()=>{if(!ready)return;const rs=koPubRooms();if(rs.length)netJoin(rs[(Math.random()*rs.length)|0].code);else netHost(true)};
+}
+function koPubRooms(){if(!NET.lobby)return[];const seen=new Set();
+  return NET.lobby.peers().filter(p=>!p.sameTab&&p.presence&&p.presence.pub&&typeof p.presence.pub==="object").map(p=>p.presence.pub)
+    .filter(r=>typeof r.code==="string"&&/^[A-Z0-9]{5}$/.test(r.code)&&r.st==="wait"&&+r.n<4&&!seen.has(r.code)&&seen.add(r.code))
+    .map(r=>({code:r.code,name:netName(r.name),n:Math.max(1,Math.min(4,+r.n|0))}))}
+$("#koOnBtn").onclick=()=>{koStop();koOnMenu()};
+
+// ---------- joining / hosting ----------
+async function netEnter(code,host,pub){
+  netLeave();NET.koLives0=koLives;NET.menuOff&&NET.menuOff();NET.menuOff=null;
+  const room=await getRoom();if(!room)return koOnMenu("Can't reach the room service right now.");
+  NET.on=true;const gen=++NET.gen;Object.assign(NET,{lobby:room,code,host,pub,hostPeer:null,rsig:"",myAns:null,G:null,g:null,ap:{},pend:null,busy:false,seen:0});
+  $("#koOnMsg")&&($("#koOnMsg").textContent=host?"Opening room…":"Joining "+code+"…");
+  let r;try{r=await room.join("ko-"+code.toLowerCase())}catch(e){if(gen===NET.gen){NET.on=false;koOnMenu("Couldn't open that room. Try again.")}return}
+  if(gen!==NET.gen){try{r.leave()}catch(e){}return}
+  NET.r=r;
+  const pres={v:1,code,name:netName(LK.name),look:myLook(),t:Date.now()};if(host)pres.host=true;
+  await r.presence(pres).catch(()=>{});
+  NET.offs.push(r.onPeers(()=>netPeersChanged(gen),e=>{if(gen===NET.gen)netDrop("Lost the connection to the room.")}));
+  if(host){NET.G={v:1,st:"lobby",gid:1,lives:koLives,cpu:false,seats:[]};netPush();netLobbyUI()}
+  else{const t0=Date.now();
+    while(gen===NET.gen&&!netHostPeer()&&Date.now()-t0<6000)await kosleepN(200);
+    if(gen!==NET.gen)return;
+    const h=netHostPeer();if(!h){netLeave();return koOnMenu(`No room with code ${code}. Check the code and try again.`)}
+    const humans=netPeers().length;const hg=h.presence.g;
+    if(hg&&hg.st==="lobby"&&humans>4){netLeave();return koOnMenu("That room is full.")}
+    netPeersChanged(gen)}
+}
+const netHost=pub=>netEnter(netCode(),true,pub);
+const netJoin=code=>netEnter(code,false,false);
+function netDrop(msg){if(!NET.on)return;netLeave();koOnMenu(msg)}
+
+function netPush(){if(!NET.host||!NET.r)return;const G=NET.G;
+  const g={...G,used:(G.used||[]).slice(-40)};
+  NET.r.presence({g}).catch(()=>{});
+  if(NET.pub&&NET.lobby){const n=netPeers().length;NET.lobby.presence({pub:{code:NET.code,name:netName(LK.name),n,st:G.st==="lobby"?"wait":"play"}}).catch(()=>{})}
+  netApplyLater(g)}
+
+function netPeersChanged(gen){if(gen!==NET.gen||!NET.r)return;
+  const meP=NET.r.peers().find(p=>p.sameTab);if(meP)NET.me=meP.peer;
+  const h=netHostPeer();
+  if(!NET.host){
+    if(!h){if(NET.hostPeer&&!NET.hostGone)NET.hostGone=setTimeout(()=>{NET.hostGone=0;if(gen===NET.gen&&!netHostPeer())netDrop("The host left, so the room closed.")},4500);return}
+    clearTimeout(NET.hostGone);NET.hostGone=0;
+    const g=h.presence.g;if(g&&g!==NET.g){NET.g=g;netApplyLater(g)}
+  }else if(NET.G&&NET.G.st==="lobby"){const sig=netRoster().map(p=>p.peer+":"+netName(p.presence.name)).join(",");if(sig!==NET.rsig){NET.rsig=sig;netPush()}}
+  if((NET.g||NET.G)&&(NET.g||NET.G).st==="lobby")netLobbyUI()}
+
+// ---------- room lobby ----------
+function netLobbyUI(){if(!NET.on)return;const o=$("#koOn");$("#koSetup").hidden=true;$("#koGame").hidden=true;$("#koEnd").hidden=true;$("#koPanel").hidden=false;o.hidden=false;
+  const g=NET.host?NET.G:NET.g;if(!g)return;const ro=netRoster().slice(0,4),humans=ro.length;
+  const canGo=humans>=2||(g.cpu&&humans>=1);
+  const keepFocus=document.activeElement&&document.activeElement.id;
+  o.innerHTML=`<p class="tag">KNOCKOUT · ONLINE · ${NET.pub?"PUBLIC":"PRIVATE"} ROOM</p>
+   <h1 class="q" style="margin-bottom:4px">Room code</h1><div class="kocode" id="koCodeShow"></div>
+   <p class="qs">${NET.host?"Send this code to your friends. They tap PLAY ONLINE and enter it.":"You're in. The host starts the game."}</p>
+   <ol class="kostand" id="koRoster"></ol>
+   ${NET.host?`<p class="kostatus" style="margin:10px 0 0">LIVES</p><div class="kolives" role="radiogroup" aria-label="Lives per player">${[1,2,3,5].map(l=>`<button type="button" role="radio" data-nl="${l}" aria-checked="${g.lives===l}">${l}</button>`).join("")}</div>
+     <label class="kotog"><input type="checkbox" id="koCpu" ${g.cpu?"checked":""}> FILL EMPTY SPOTS WITH CPU</label>
+     <button class="btn gold" id="koNetGo" type="button" ${canGo?"":"disabled"}>${canGo?"TIP OFF ▶":"WAITING FOR PLAYERS…"}</button>`
+   :`<p class="kostatus" style="margin:12px 0 0">${g.st==="lobby"?`WAITING FOR THE HOST · ${g.lives} ${g.lives===1?"LIFE":"LIVES"} EACH`:"GAME IN PROGRESS · YOU'RE WATCHING"}</p>`}
+   <button class="btn dark" id="koNetLeave" type="button">LEAVE ROOM</button>`;
+  $("#koCodeShow").textContent=NET.code;
+  $("#koRoster").innerHTML=ro.map(p=>`<li class="${p.sameTab?"me":""}"><span>${esc(netName(p.presence.name))}</span><small>${p.presence.host?"HOST":""}${p.sameTab?(p.presence.host?" · ":"")+"YOU":""}</small></li>`).join("")
+    +(g.cpu?Array.from({length:4-humans},(_,i)=>`<li><span>${esc(KO_AI[i].name)}</span><small>CPU</small></li>`).join(""):"");
+  $("#koNetLeave").onclick=()=>{netLeave();koOnMenu()};
+  if(NET.host){o.querySelectorAll("[data-nl]").forEach(b=>b.onclick=()=>{NET.G.lives=+b.dataset.nl;netPush();netLobbyUI()});
+    $("#koCpu").onchange=e=>{NET.G.cpu=e.target.checked;netPush();netLobbyUI()};
+    $("#koNetGo").onclick=()=>{if(canGo)netHostStart()}}
+  if(keepFocus&&$("#"+keepFocus))$("#"+keepFocus).focus({preventScroll:true})}
+
+// ---------- host: the referee ----------
+function netHostStart(){const G=NET.G,ro=netRoster().slice(0,4);
+  const seats=ro.map(p=>({p:p.peer,name:netName(p.presence.name),look:netLook(p.presence.look)}));
+  if(G.cpu)KO_AI.slice(0,4-seats.length).forEach(a=>seats.push({bot:1,name:a.name,look:a.look,skill:a.skill}));
+  NET.prs=[];const pr=netPick();
+  Object.assign(G,{st:"play",gid:G.gid+1,seats,live:seats.map(()=>G.lives),pr:pr.id,np:1,used:[],turn:0,ts:(G.gid+1)*1000,left:0,ev:{s:0},ord:[],win:-1});
+  netPush();netHostLoop(NET.gen)}
+function netPick(){let c=KO_BANK.filter(p=>!NET.prs.includes(p.id));if(!c.length)c=KO_BANK;const p=c[(Math.random()*c.length)|0];NET.prs.push(p.id);return p}
+const netPrompt=id=>KO_BANK.find(p=>p.id===id);
+async function netHostLoop(gen){const G=NET.G;await kosleepN(reduce?300:2600);
+  while(gen===NET.gen&&G.st==="play"){
+    const seat=G.turn,S=G.seats[seat],PR=netPrompt(G.pr);
+    G.ts++;G.left=KOCLOCK*1000;const dl=Date.now()+KOCLOCK*1000;netPush();
+    let res;
+    if(S.bot){const plan=aiPlan({skill:S.skill},PR,G.used);await kosleepN(plan.kind==="time"?KOCLOCK*1000+400:Math.min(plan.delay,(KOCLOCK-1)*1000));res=plan.kind==="time"?{k:"time"}:{k:"ans",n:plan.name}}
+    else res=await netWaitAnswer(gen,S,G.ts,dl);
+    if(gen!==NET.gen)return;
+    let k=res.k,n=typeof res.n==="string"?res.n.slice(0,60):"";
+    if(k==="ans"){k=G.used.includes(n)?"used":PR.a[n]!==undefined?"ok":"wrong"}
+    if(k==="ok")G.used.push(n);else{G.live[seat]=Math.max(0,G.live[seat]-(k==="left"?99:1));if(!G.live[seat])G.ord.push(seat)}
+    G.ev={s:G.ev.s+1,seat,k,n:k==="time"||k==="pass"||k==="left"?"":n};netPush();
+    await kosleepN(reduce?600:3300);if(gen!==NET.gen)return;
+    const alive=G.seats.map((_,i)=>i).filter(i=>G.live[i]>0);
+    if(alive.length<=1){G.st="end";G.win=alive.length?alive[0]:-1;netPush();return}
+    if(Object.keys(PR.a).every(x=>G.used.includes(x))){G.pr=netPick().id;G.np++;G.used=[];netPush();await kosleepN(1500)}
+    let nx=seat;do{nx=(nx+1)%G.seats.length}while(!(G.live[nx]>0));G.turn=nx}
+}
+async function netWaitAnswer(gen,S,ts,dl){let gone=0;
+  while(gen===NET.gen){
+    if(S.p===NET.me&&NET.myAns&&NET.myAns.ts===ts)return NET.myAns;
+    const p=netPeers().find(q=>q.peer===S.p);
+    if(!p){gone=gone||Date.now();if(Date.now()-gone>3000)return{k:"left"}}else{gone=0;const a=p.presence.ans;
+      if(a&&typeof a==="object"&&a.ts===ts&&(a.k==="ans"||a.k==="pass"))return{k:a.k,n:a.n}}
+    if(Date.now()>dl+900)return{k:"time"};
+    await kosleepN(90)}
+  return{k:"time"}}
+NET.myAns=null;
+
+// ---------- everyone: play the host's state ----------
+function netApplyLater(g){NET.pend=g;NET.pendAt=performance.now();if(!NET.busy)netPump()}
+async function netPump(){NET.busy=true;const gen=NET.gen;
+  while(NET.pend&&gen===NET.gen){const g=NET.pend,at=NET.pendAt;NET.pend=null;try{await netApply(g,at,gen)}catch(e){console.error(e)}}
+  NET.busy=false}
+function netValidG(g){return g&&typeof g==="object"&&Array.isArray(g.seats)&&g.seats.length>=1&&g.seats.length<=4&&Array.isArray(g.live)&&netPrompt(g.pr)}
+async function netApply(g,at,gen){const A=NET.ap;
+  if(g.st==="lobby"){if(A.gid!==g.gid||A.st!=="lobby"){A.gid=g.gid;A.st="lobby";KO.players=[];$("#koPlayers").innerHTML="";koBallEl.style.opacity=0;KO.holder=null;clearInterval(koClockT)}netLobbyUI();return}
+  if(!netValidG(g))return;
+  const fresh=A.gid!==g.gid;
+  if(fresh){netBuild(g);A.gid=g.gid;A.st="play";A.ev=g.ev&&g.ev.s||0;A.ts=-1;A.pr=null;A.end=false;
+    if(!reduce&&!(g.ev&&g.ev.s)){await koWalkIn(KO.tok);if(gen!==NET.gen)return}}
+  const PR=netPrompt(g.pr);
+  if(A.pr!==g.pr&&!(g.ev&&g.ev.s>A.ev)){KO.prompts=Array.from({length:+g.np||1},(_,i)=>i);koSetPrompt(PR);A.pr=g.pr}
+  if(g.ev&&g.ev.s>A.ev){A.ev=g.ev.s;await netEvent(g,gen);if(gen!==NET.gen)return}
+  if(A.pr!==g.pr){if(A.pr){$("#koStatus").textContent="EVERY ANSWER IS GONE · NEW PROMPT"}KO.prompts=Array.from({length:+g.np||1},(_,i)=>i);koSetPrompt(PR);A.pr=g.pr}
+  KO.used=(g.used||[]).filter(n=>typeof n==="string"&&PR.a[n]!==undefined);
+  netSyncLives(g);
+  if(g.st==="play"&&g.ts!==A.ts&&g.ts%1000){A.ts=g.ts;await netTurn(g,at,gen)}
+  if(g.st==="end"&&!A.end){A.end=true;clearInterval(koClockT);koInput(false);netEnd(g)}}
+function netBuild(g){koStop();clearInterval(koClockT);koResolve=null;
+  $("#koOn").hidden=true;$("#koSetup").hidden=true;$("#koGame").hidden=false;$("#koEnd").hidden=true;$("#koPanel").hidden=false;
+  koLives=Math.max(1,Math.min(5,+g.lives||3));
+  const mine=g.seats.findIndex(s=>s.p&&s.p===NET.me),n=g.seats.length,rot=mine<0?0:mine;
+  KO={tok:KO.tok,players:[],turn:0,prompts:[],order:[],meAnswers:[],meOut:mine<0,done:false,holder:null,online:true,spect:mine<0};
+  $("#koPlayers").innerHTML="";
+  for(let j=0;j<n;j++){const si=(rot+j)%n,S=g.seats[si];
+    const p={seat:si,name:netName(S.name),look:si===mine?ME:netLook(S.look),me:si===mine,alive:true,lives:koLives};
+    const el=document.createElement("div");el.className="sp";el.innerHTML=`<div class="kosay"></div><div class="kohearts"></div><div class="kob"></div><div class="kotag"></div>`;
+    $("#koPlayers").appendChild(el);p.el=el;KO.players.push(p)}
+  koLayout();KO.players.forEach(p=>{koPose(p,"idle","neutral");koTag(p,p.name,p.me?"on":"");koHearts(p)});
+  $("#koLeft").textContent=n;koDrawClock(KOCLOCK);koInput(false);KO.holder=KO.players.find(p=>p.seat===g.turn)||KO.players[0];
+  $("#koStatus").textContent=mine<0?"YOU'RE WATCHING THIS GAME":"ONLINE · TIP-OFF…";$("#koMsg").textContent=""}
+const netP=seat=>KO.players.find(p=>p.seat===seat);
+function netSyncLives(g){KO.players.forEach(p=>{const l=Math.max(0,+g.live[p.seat]||0);if(l!==p.lives){p.lives=l;koHearts(p)}
+  if(!l&&p.alive){p.alive=false;p.el.classList.add("kout");koTag(p,p.name+" · OUT","out");if(p.me)KO.meOut=true}});
+  $("#koLeft").textContent=KO.players.filter(q=>q.alive).length}
+async function netEvent(g,gen){const ev=g.ev,p=netP(ev.seat);if(!p)return;clearInterval(koClockT);koInput(false);koResolve=null;
+  KO.players.forEach(q=>koSay(q));const who=p.me?"YOU":p.name,PR=netPrompt(g.pr);
+  if(KO.holder!==p){await koPassTo(p);if(gen!==NET.gen)return}
+  if(ev.k==="ok"&&PR.a[ev.n]!==undefined){
+    const t=tierFor(PR.a[ev.n]);koSay(p,ev.n,"good");if(p.me)KO.meAnswers.push(ev.n);
+    $("#koStatus").textContent=`${who}: ${ev.n.toUpperCase()} ✓`;
+    $("#koUsed").insertAdjacentHTML("beforeend",`<span style="background:${t.hex}">${esc(ev.n)}</span>`);
+    await koShot(p,true);if(gen!==NET.gen)return;koPop(p,t.name,t.hex);ARENA.hype(p.me?.3+t.id*.12:.25+t.id*.1,1400);
+    koCall(p,t.id>=4?"hi":t.id>=2?"mid":"lo");if(t.id>=4)ARENA.fireworks(t.id>=5?4:2,t.id>=5)}
+  else{const k=ev.k,nm=typeof ev.n==="string"?ev.n:"";
+    const why={used:"ALREADY SAID",wrong:"NOT A VALID ANSWER",time:"SHOT CLOCK VIOLATION",pass:"PASSED",left:"LEFT THE ROOM"}[k]||"MISS";
+    koSay(p,nm?nm+"?":k==="time"?"...":k==="left"?"BYE":"PASS","bad");
+    $("#koStatus").textContent=`${who}: ${nm?nm.toUpperCase()+" · ":""}${why}`;if(k==="time")koDrawClock(0,true);
+    await koShot(p,false);if(gen!==NET.gen)return;
+    const l=Math.max(0,+g.live[p.seat]||0);p.lives=l;koHearts(p);
+    if(l>0){koCall(p,k==="time"?"time":k==="pass"?"pass":k==="used"?"used":"wrong","groan");koPose(p,"head","shock");koPop(p,`-1 LIFE · ${l} LEFT`,"#ff4d4f");ARENA.hype(.4,900,"groan");
+      if(p.me)$("#koStatus").textContent=`${why} · YOU LOST A LIFE (${l} LEFT)`}
+    else{koCall(p,"out","groan");p.alive=false;p.el.classList.add("kout");koPose(p,"head","shock");koTag(p,p.name+" · OUT","out");koPop(p,"KNOCKED OUT","#ff4d4f");KO.order.push(p);ARENA.hype(.6,1200,"groan");
+      if(p.me){KO.meOut=true;$("#koStatus").textContent="YOU'RE OUT · WATCHING THE REST…"}}
+    $("#koLeft").textContent=KO.players.filter(q=>q.alive).length}
+  await kosleepN(reduce?100:500)}
+async function netTurn(g,at,gen){const p=netP(g.turn);if(!p)return;
+  KO.players.forEach(q=>{koSay(q);if(q.alive)koTag(q,q.name,q===p?"on":"")});
+  if(KO.holder!==p){await koPassTo(p);if(gen!==NET.gen||NET.ap.ts!==g.ts)return}
+  koPose(p,"idle","mad");
+  const left=Math.max(0,(+g.left||KOCLOCK*1000)-(performance.now()-at)),dl=performance.now()+left;
+  clearInterval(koClockT);koDrawClock(left/1000);
+  koClockT=setInterval(()=>{const l=Math.max(0,(dl-performance.now())/1000);koDrawClock(l);if(l<=0){clearInterval(koClockT);if(p.me){koResolve=null;koInput(false)}}},50);
+  if(p.me){$("#koStatus").textContent="YOUR TURN · NAME ONE NOBODY HAS SAID";$("#koMsg").textContent="";koInput(true);
+    const ts=g.ts;koResolve=r=>{koResolve=null;koInput(false);const a={ts,k:r.kind==="pass"?"pass":"ans",n:r.name||""};NET.myAns=a;
+      NET.r&&NET.r.presence({ans:a}).catch(()=>{});koSay(p,r.kind==="pass"?"PASS":r.name);$("#koStatus").textContent="SHOT'S UP…"}}
+  else{$("#koStatus").textContent=p.name+(g.seats[p.seat].bot?" (CPU)":"")+" IS THINKING…";koSay(p,"...")}}
+function netEnd(g){KO.done=true;const w=g.win>=0?netP(g.win):null;
+  if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");koSay(w);ARENA.hype(1,2600);koCall(w,"win");ARENA.fireworks(8,true);if(w.me&&!reduce)confetti(80)}
+  const outs=(g.ord||[]).slice().reverse().map(netP).filter(Boolean),stand=[w,...outs].filter(Boolean),ord=["1ST","2ND","3RD","4TH"];
+  KO.players.forEach(p=>{if(!stand.includes(p))stand.push(p)});
+  const place=stand.findIndex(q=>q.me)+1,earned=place?lkEarn([60,30,15,5][place-1]+5*KO.meAnswers.length):0;
+  const gen=NET.gen;
+  setTimeout(()=>{if(gen!==NET.gen)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;
+    e.innerHTML=`<p class="tag" style="text-align:center">KNOCKOUT · ONLINE · ROOM ${esc(NET.code)}</p>
+     <p class="rank">${!place?"GAME OVER":w&&w.me?"YOU WIN!":"YOU FINISHED "+ord[place-1]}</p>
+     ${place?`<p class="small" style="margin:0">${KO.meAnswers.length} answer${KO.meAnswers.length===1?"":"s"} made${KO.meAnswers.length?": "+KO.meAnswers.map(esc).join(", "):""}</p>
+     <p class="small" style="margin:6px 0 0;color:var(--gold)">+${earned} coins · spend them in the Locker Room</p>`:""}
+     <ol class="kostand">${stand.map((q,i)=>`<li class="${q.me?"me":""}"><span>${ord[i]} · ${esc(q.name)}</span><span>${i===0&&w?"🏆 "+"♥".repeat(Math.max(0,+g.live[q.seat]||0)):"OUT"}</span></li>`).join("")}</ol>
+     ${NET.host?`<button class="btn gold" id="koRe" type="button">REMATCH ▶</button>`:`<p class="kostatus" style="text-align:center">WAITING FOR THE HOST TO RUN IT BACK…</p>`}
+     <button class="btn dark" id="koNetOut" type="button" style="margin-top:12px">LEAVE ROOM</button>`;
+    $("#koNetOut").onclick=()=>{netLeave();koOnMenu()};
+    if(NET.host)$("#koRe").onclick=()=>{const G=NET.G;Object.assign(G,{st:"lobby",gid:G.gid+1});delete G.ev;netPush()}},1600)}
 $("#koBtn").onclick=koStart;
 $("#koHome").onclick=()=>{S.view="home";show()};
 
@@ -2330,7 +2596,7 @@ $("#lkNum").oninput=e=>{const n=parseInt(e.target.value,10);if(!isNaN(n)&&n>=0&&
 $("#lkMinus").onclick=()=>lkSetNum(LK.num-1);$("#lkPlus").onclick=()=>lkSetNum(LK.num+1);
 lkCoins();
 function show(){
-  koStop();$("#ko").hidden=true;
+  koStop();netLeave();$("#ko").hidden=true;
   const gm=S.view==="game";$("#home").hidden=gm;$("#game").hidden=!gm;
   if(gm)game();else{stopClock();home();ARENA.build()}
 }
