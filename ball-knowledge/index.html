@@ -1807,7 +1807,7 @@ function netBuild(g){koStop();clearInterval(koClockT);koResolve=null;
   $("#koOn").hidden=true;$("#koSetup").hidden=true;$("#koGame").hidden=false;$("#koEnd").hidden=true;$("#koPanel").hidden=false;
   koLives=Math.max(1,Math.min(5,+g.lives||3));
   const mine=g.seats.findIndex(s=>s.p&&s.p===NET.me),n=g.seats.length,rot=mine<0?0:mine;
-  KO={tok:KO.tok,players:[],turn:0,prompts:[],order:[],meAnswers:[],meOut:mine<0,done:false,holder:null,online:true,spect:mine<0};
+  KO={tok:KO.tok,players:[],turn:0,prompts:[],order:[],meAnswers:[],meOut:mine<0,done:false,holder:null,online:true,spect:mine<0,started:true};
   $("#koPlayers").innerHTML="";
   for(let j=0;j<n;j++){const si=(rot+j)%n,S=g.seats[si];
     const p={seat:si,name:netName(S.name),look:si===mine?ME:netLook(S.look),me:si===mine,alive:true,lives:koLives};
@@ -1856,13 +1856,13 @@ function netEnd(g){KO.done=true;const w=g.win>=0?netP(g.win):null;
   if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");koSay(w);ARENA.hype(1,2600);koCall(w,"win");ARENA.fireworks(8,true);if(w.me&&!reduce)confetti(80)}
   const outs=(g.ord||[]).slice().reverse().map(netP).filter(Boolean),stand=[w,...outs].filter(Boolean),ord=["1ST","2ND","3RD","4TH"];
   KO.players.forEach(p=>{if(!stand.includes(p))stand.push(p)});
-  const place=stand.findIndex(q=>q.me)+1,earned=place?lkEarn([60,30,15,5][place-1]+5*KO.meAnswers.length):0;
+  const place=stand.findIndex(q=>q.me)+1,earned=place&&(KO.meAnswers.length||place===1)?lkEarn([60,30,15,5][place-1]+5*KO.meAnswers.length):0;
   const gen=NET.gen;
   setTimeout(()=>{if(gen!==NET.gen)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;
     e.innerHTML=`<p class="tag" style="text-align:center">KNOCKOUT · ONLINE · ROOM ${esc(NET.code)}</p>
      <p class="rank">${!place?"GAME OVER":w&&w.me?"YOU WIN!":"YOU FINISHED "+ord[place-1]}</p>
      ${place?`<p class="small" style="margin:0">${KO.meAnswers.length} answer${KO.meAnswers.length===1?"":"s"} made${KO.meAnswers.length?": "+KO.meAnswers.map(esc).join(", "):""}</p>
-     <p class="small" style="margin:6px 0 0;color:var(--gold)">+${earned} coins · spend them in the Locker Room</p>`:""}
+     <p class="small" style="margin:6px 0 0;color:var(--gold)">${earned?`+${earned} coins · spend them in the Locker Room`:"No coins · make at least one answer to get paid"}</p>`:""}
      <ol class="kostand">${stand.map((q,i)=>`<li class="${q.me?"me":""}"><span>${ord[i]} · ${esc(q.name)}</span><span>${i===0&&w?"🏆 "+"♥".repeat(Math.max(0,+g.live[q.seat]||0)):"OUT"}</span></li>`).join("")}</ol>
      ${NET.host?`<button class="btn gold" id="koRe" type="button">REMATCH ▶</button>`:`<p class="kostatus" style="text-align:center">WAITING FOR THE HOST TO RUN IT BACK…</p>`}
      <button class="btn dark" id="koNetOut" type="button" style="margin-top:12px">LEAVE ROOM</button>`;
