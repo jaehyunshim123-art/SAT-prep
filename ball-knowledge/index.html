@@ -64,8 +64,9 @@ nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .up{animation:up .3s steps(4) both}@keyframes up{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0)}}
 .shake{animation:shake .36s steps(6)}@keyframes shake{25%{transform:translateX(calc(-50% - 8px))}50%{transform:translateX(calc(-50% + 8px))}75%{transform:translateX(calc(-50% - 4px))}}
 .blink{animation:blink .9s steps(2) infinite}@keyframes blink{50%{opacity:.3}}
-.reduce *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}
+/* FX off / reduced motion: jump every CSS animation to its end state. Pausing froze them on frame 0,
+   which left .pop/.up/.eban elements invisible and the Knockout prompt panel stuck at 20% opacity. */
+.reduce *,.reduce *::before,.reduce *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
 /* game */
 .hud{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px;background:rgba(11,13,20,.9);border-bottom:4px solid var(--line)}
 .brand{all:unset;cursor:pointer;font:12px var(--px);text-shadow:2px 2px 0 var(--ball);min-height:44px;display:flex;align-items:center}
@@ -287,6 +288,7 @@ input::placeholder{color:#6b7591}
 .kolives button{font:14px var(--px);min-width:56px;min-height:52px;background:var(--panel);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 #000;cursor:pointer}
 .kolives button[aria-checked="true"]{background:#ff4d4f;border-color:#000;color:#fff}
 .kostatus{margin:0 0 10px;font:10px/1.6 var(--px);letter-spacing:1px;color:var(--cyan)}
+.komini{display:none;margin:-4px 0 10px;font:12px/1 var(--px);letter-spacing:1px;color:#ff4d4f}#ko.stack .komini{display:block}.komini.al{animation:blink .5s steps(2) infinite}
 .kousd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kousd:empty{display:none}
 .kousd span{font:18px var(--vt);padding:1px 8px;border:2px solid #000;color:#111}
 .kopop{position:absolute;z-index:6;font:13px var(--px);text-shadow:3px 3px 0 #000;pointer-events:none;white-space:nowrap}
@@ -487,7 +489,7 @@ input::placeholder{color:#6b7591}
         <p class="tag" id="koTag"></p>
         <h1 class="q" id="koQ"></h1>
         <p class="qs" id="koQs"></p>
-        <p class="kostatus" id="koStatus" aria-live="polite"></p>
+        <p class="kostatus" id="koStatus" aria-live="polite"></p><p class="komini" id="koMini" aria-hidden="true"></p>
         <label for="koIn" class="sr">Your answer</label>
         <div class="row">
           <input id="koIn" autocomplete="off" spellcheck="false" placeholder="Wait for your turn…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="koSg" disabled>
@@ -1466,7 +1468,7 @@ const koSay=(p,txt="",cls="")=>{const t=p.el.querySelector(".kosay");t.textConte
   const w=world(KO.holder.el,60,92+Math.abs(Math.sin(t/170))*40);koBallEl.style.transform=`translate(${w.x-12}px,${w.y-12}px)`;koBallEl.style.opacity=1})(0);
 function koPop(p,txt,col){const w=world(p.el,35,-80),d=document.createElement("div");d.className="kopop";d.textContent=txt;d.style.color=col;d.style.left=w.x+"px";d.style.top=w.y+"px";d.style.transform="translate(-50%,0)";
   koSt.appendChild(d);kan(d,[{transform:"translate(-50%,0)",opacity:1},{transform:"translate(-50%,-50px)",opacity:1,offset:.7},{transform:"translate(-50%,-70px)",opacity:0}],1400).then(()=>d.remove())}
-function koDrawClock(t,al){$("#koClock").innerHTML=clockSVG(t,al)}
+function koDrawClock(t,al){$("#koClock").innerHTML=clockSVG(t,al);const m=$("#koMini");if(m){const c=Math.ceil(t);m.textContent=KO.started&&!KO.done?"SHOT CLOCK · "+c:"";m.classList.toggle("al",!!al||c<=3)}}
 function koStartClock(onZero){clearInterval(koClockT);const dl=performance.now()+KOCLOCK*1000;koDrawClock(KOCLOCK);
   koClockT=setInterval(()=>{const l=Math.max(0,(dl-performance.now())/1000);koDrawClock(l);if(l<=0){clearInterval(koClockT);onZero()}},50)}
 function koStop(){KO.tok++;clearInterval(koClockT);koResolve=null}
@@ -1514,7 +1516,8 @@ function aiPlan(p){
   if(rem.length&&Math.random()<know){let r=Math.random()*rem.reduce((s,n)=>s+Math.pow(a[n],.7),0);for(const n of rem){r-=Math.pow(a[n],.7);if(r<=0)return{delay,kind:"ok",name:n}}return{delay,kind:"ok",name:rem[0]}}
   const x=Math.random();
   if(x<.35&&KO.used.length)return{delay,kind:"used",name:KO.used[Math.floor(Math.random()*KO.used.length)]};
-  if(x<.75){const bad=poolOf(KO.prompt).filter(n=>a[n]===undefined);return{delay,kind:"wrong",name:bad[Math.floor(Math.random()*bad.length)]}}
+  const bad=poolOf(KO.prompt).filter(n=>a[n]===undefined);
+  if(x<.75&&bad.length)return{delay,kind:"wrong",name:bad[Math.floor(Math.random()*bad.length)]};
   return{delay:(KOCLOCK+1)*1000,kind:"time"};
 }
 // the fence crowd calls out every player, not just you
@@ -1588,12 +1591,12 @@ function koEnd(w){
   KO.done=true;clearInterval(koClockT);const tok=KO.tok;
   if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");koSay(w);ARENA.hype(1,2600);koCall(w,"win");ARENA.fireworks(8,true);if(w.me&&!reduce)confetti(80)}
   const stand=[w,...KO.order.slice().reverse()].filter(Boolean),place=stand.findIndex(q=>q.me)+1,ord=["1ST","2ND","3RD","4TH"];
-  const earned=lkEarn([60,30,15,5][place-1]+5*KO.meAnswers.length);
+  const earned=lkEarn(KO.meAnswers.length||place===1?[60,30,15,5][place-1]+5*KO.meAnswers.length:0);
   setTimeout(()=>{if(tok!==KO.tok)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;
     e.innerHTML=`<p class="tag" style="text-align:center">KNOCKOUT · BETA</p>
      <p class="rank">${w&&w.me?"YOU WIN!":"YOU FINISHED "+ord[place-1]}</p>
      <p class="small" style="margin:0">${KO.meAnswers.length} answer${KO.meAnswers.length===1?"":"s"} made${KO.meAnswers.length?": "+KO.meAnswers.map(esc).join(", "):""}</p>
-     <p class="small" style="margin:6px 0 0;color:var(--gold)">+${earned} coins · spend them in the Locker Room</p>
+     <p class="small" style="margin:6px 0 0;color:var(--gold)">${earned?`+${earned} coins · spend them in the Locker Room`:"No coins · make at least one answer to get paid"}</p>
      <ol class="kostand">${stand.map((q,i)=>`<li class="${q.me?"me":""}"><span>${ord[i]} · ${esc(q.name)}</span><span>${i===0?"🏆 "+"♥".repeat(q.lives):"OUT"}</span></li>`).join("")}</ol>
      <button class="btn gold" id="koAgain" type="button">PLAY AGAIN ▶</button>
      <button class="btn dark" id="koBack" type="button" style="margin-top:12px">BACK HOME</button>`;
