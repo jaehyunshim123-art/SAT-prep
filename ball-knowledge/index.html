@@ -49,7 +49,7 @@ nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .trow{display:flex;align-items:center;gap:12px;padding:8px 10px;background:var(--panel2);border:3px solid var(--line)}
 .sw{width:14px;height:14px;flex:none;box-shadow:2px 2px 0 #000}
 .tn{font:9px var(--px);width:128px;flex:none}.tr{flex:1;color:var(--muted);font-size:20px}.tp{font:11px var(--px)}
-.how p{margin:8px 0 0}
+
 .count{border:4px dashed var(--line);background:rgba(20,24,38,.92);padding:16px;text-align:center;font:11px/1.6 var(--px);letter-spacing:3px;color:var(--gold)}
 .jp,.bx,.by{animation-duration:var(--t);animation-delay:var(--dl);animation-iteration-count:infinite}
 .jp{animation-name:jp;animation-timing-function:steps(3)}.bx{animation-name:bx;animation-timing-function:linear}.by{animation-name:by}
@@ -124,6 +124,7 @@ input::placeholder{color:#6b7591}
 #koBall{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0;z-index:3}
 #koPanel{position:absolute;z-index:5;left:24px;top:24px;width:380px}
 #ko.stack #koStage{height:auto;min-height:900px}
+#ko:not(.stack) #koPanel{position:fixed;top:76px;max-height:calc(100vh - 92px);overflow:auto}
 #ko.stack #koPanel{position:relative;left:auto;top:auto;margin:0 auto 24px;width:min(560px,calc(100% - 32px))}
 #ko.stack #koStage::before{content:"";display:block;height:var(--kotop,660px)}
 .kopulse{animation:kopulse .3s steps(3)}@keyframes kopulse{from{opacity:.2}to{opacity:1}}
@@ -288,7 +289,7 @@ input::placeholder{color:#6b7591}
 .kolives button{font:14px var(--px);min-width:56px;min-height:52px;background:var(--panel);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 #000;cursor:pointer}
 .kolives button[aria-checked="true"]{background:#ff4d4f;border-color:#000;color:#fff}
 .kostatus{margin:0 0 10px;font:10px/1.6 var(--px);letter-spacing:1px;color:var(--cyan)}
-.komini{display:none;margin:-4px 0 10px;font:12px/1 var(--px);letter-spacing:1px;color:#ff4d4f}#ko.stack .komini{display:block}.komini.al{animation:blink .5s steps(2) infinite}
+.komini{display:none;margin:-4px 0 10px;font:12px/1 var(--px);letter-spacing:1px;color:#ff4d4f}#ko.stack .komini,#ko.scrolled .komini{display:block}.komini.al{animation:blink .5s steps(2) infinite}
 .kousd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kousd:empty{display:none}
 .kousd span{font:18px var(--vt);padding:1px 8px;border:2px solid #000;color:#111}
 .kopop{position:absolute;z-index:6;font:13px var(--px);text-shadow:3px 3px 0 #000;pointer-events:none;white-space:nowrap}
@@ -314,8 +315,6 @@ input::placeholder{color:#6b7591}
 .kotog{display:flex;align-items:center;gap:10px;margin:10px 0 0;font:9px var(--px);letter-spacing:1px;cursor:pointer}
 .kotog input{width:20px;height:20px;accent-color:var(--gold)}
 .konet{font:9px var(--px);letter-spacing:1px;color:#8b93a7;margin:12px 0 0;line-height:1.7}
-details.how summary{cursor:pointer;list-style:none;margin:0}details.how summary::-webkit-details-marker{display:none}
-details.how summary{display:flex;align-items:center;gap:10px}details.how summary::after{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent var(--cyan);transition:transform .15s steps(2)}details.how[open] summary::after{transform:rotate(90deg)}details.how[open] summary{margin-bottom:8px}
 #scene.fit{transform-origin:0 0}body:has(#scene.fit){display:flow-root}
 .packs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .pk{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 10px;background:#0d1018;border:3px solid var(--pc);box-shadow:4px 4px 0 #000,inset 0 0 0 2px #000;text-align:center;min-width:0}
@@ -342,6 +341,41 @@ details.how summary{display:flex;align-items:center;gap:10px}details.how summary
 .modetabs button[aria-pressed="true"]{background:var(--gold);color:#1a1405}
 .modetabs button:not([aria-pressed="true"]):hover{color:var(--ink);background:var(--panel)}
 .modetabs button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+#howDlg{position:fixed;inset:0;z-index:60;background:rgba(4,6,12,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+#howDlg[hidden]{display:none}
+.howbox{width:min(620px,96vw);max-height:94vh;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:18px 20px;border:4px solid #000;box-shadow:6px 6px 0 #000;animation:howIn .18s steps(3)}
+@keyframes howIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.howtop{display:flex;align-items:center;justify-content:space-between}
+.howtop h2{margin:0;font:16px var(--px);color:var(--gold);letter-spacing:2px;text-shadow:2px 2px 0 #000}
+#howX{width:36px;height:36px;border:3px solid #000;box-shadow:2px 2px 0 #000;background:var(--panel2);color:var(--ink);font:14px var(--px);cursor:pointer}
+.howtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.howtabs button{min-height:36px;border:3px solid #000;box-shadow:3px 3px 0 #000;font:10px var(--px);letter-spacing:1px;background:var(--panel2);color:var(--ink);cursor:pointer}
+.howtabs button[aria-selected="true"]{background:var(--cyan);color:#0b1a1b}
+.howsteps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font:19px/1.2 var(--vt);color:var(--ink)}
+.howsteps b{font:10px var(--px);color:var(--gold);letter-spacing:1px;margin-right:4px}
+.howtiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.howtiers div{border:3px solid #000;padding:6px 4px;text-align:center;font:8px var(--px);line-height:1.6;background:var(--panel2)}
+.howtiers i{display:block;font:15px var(--vt);color:var(--ink);font-style:normal}
+.howbtn{display:flex;align-items:center;justify-content:center;gap:10px}
+.howbtn .qm{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--cyan);color:#0b1a1b;border:2px solid #000;font:11px var(--px)}
+.kohow{background:none;border:0;color:var(--cyan);font:9px var(--px);letter-spacing:1px;text-decoration:underline;cursor:pointer;margin-top:10px;padding:4px}
+/* big pixel scrollbar with arrow buttons */
+::-webkit-scrollbar{width:20px;height:20px}
+::-webkit-scrollbar-track{background:#0b0f1c;border-left:3px solid #000}
+::-webkit-scrollbar-thumb{background:var(--gold);border:3px solid #000;box-shadow:inset -3px -3px 0 #b8901c,inset 3px 3px 0 #ffe98a;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:#ffe066}
+::-webkit-scrollbar-button:single-button{display:block;height:22px;width:20px;background-color:var(--cyan);border:3px solid #000;background-repeat:no-repeat;background-position:center;background-size:10px 7px}
+::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h2v1h1v1h1v1h1v1h1v3H0V4h1V3h1V2h1V1h1z' fill='%230b1a1b'/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h10v3H9v1H8v1H7v1H6v1H4V6H3V5H2V4H1V3H0z' fill='%230b1a1b'/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:horizontal{display:none}
+::-webkit-scrollbar-corner{background:#0b0f1c}
+@supports not selector(::-webkit-scrollbar){html,*{scrollbar-color:var(--gold) #0b0f1c;scrollbar-width:auto}}
+#scrollBtn{position:fixed;right:30px;bottom:18px;z-index:58;width:52px;height:52px;border:4px solid #000;box-shadow:4px 4px 0 #000;background:var(--gold);cursor:pointer;display:grid;place-items:center;padding:0}
+#scrollBtn[hidden]{display:none}
+#scrollBtn::before{content:"";width:0;height:0;border-style:solid;border-width:12px 11px 0 11px;border-color:#1a1405 transparent transparent transparent;transition:transform .15s steps(2)}
+#scrollBtn.up::before{transform:rotate(180deg)}
+#scrollBtn:hover{background:#ffe066}#scrollBtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+#scrollBtn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -415,6 +449,34 @@ details.how summary{display:flex;align-items:center;gap:10px}details.how summary
   <p id="eggCap" aria-live="polite"></p>
   <button class="btn gold" id="eggBtn" type="button">SKIP ▶</button>
 </section>
+<button id="scrollBtn" type="button" aria-label="Scroll down" hidden></button>
+<section id="howDlg" role="dialog" aria-modal="true" aria-labelledby="howH" hidden>
+  <div class="howbox pnl">
+    <div class="howtop"><h2 id="howH">HOW IT WORKS</h2><button type="button" id="howX" aria-label="Close">X</button></div>
+    <div class="howtabs" role="tablist"><button type="button" role="tab" data-h="dunk" aria-selected="true">DAILY DUNK</button><button type="button" role="tab" data-h="ko" aria-selected="false">KNOCKOUT</button></div>
+    <div class="howpg" data-h="dunk">
+      <ol class="howsteps">
+        <li><b>7 PROMPTS A DAY.</b> Name one player or team for each before the 24-second shot clock hits zero.</li>
+        <li><b>RARER = BETTER.</b> A common answer is a layup. Rarer answers get a dunk, an ankle breaker, a deep three or a logo shot.</li>
+        <li><b>MISSES.</b> A wrong answer is a brick, so keep shooting. Pass and you get blocked. Let the clock run out and it's an airball.</li>
+        <li><b>TWO DAILIES.</b> NBA · WNBA and OTHER LEAGUES (EuroLeague, NCAA, FIBA, Olympics, G League) each have their own streak. Bonus rounds are just for fun.</li>
+        <li><b>COINS.</b> Points turn into coins for packs, jerseys and players in the Locker Room.</li>
+      </ol>
+      <div class="howtiers" id="howTiers"></div>
+    </div>
+    <div class="howpg" data-h="ko" hidden>
+      <ol class="howsteps">
+        <li><b>4 BALLERS, 1 PROMPT.</b> Everyone shares the same prompt, like "Name a team Shaq played for". You go around the circle taking turns.</li>
+        <li><b>12-SECOND CLOCK.</b> On your turn, name a correct answer nobody has used yet. Make it and the ball moves on.</li>
+        <li><b>LOSE A LIFE</b> for a wrong answer, a repeat, a pass or running out of time. Pick 1, 2, 3 or 5 lives before tip-off.</li>
+        <li><b>LAST ONE STANDING WINS.</b> If every answer gets used, a new prompt drops and nobody is out.</li>
+        <li><b>PLAY ONLINE.</b> Host a public or private room (share the 5-letter code), join one, or use Quick Match. Empty seats fill with CPU ballers.</li>
+        <li><b>COINS BY FINISH:</b> 1st 60 · 2nd 30 · 3rd 15 · 4th 5, plus 5 for every answer you make.</li>
+      </ol>
+    </div>
+    <button class="btn gold" id="howOk" type="button">GOT IT</button>
+  </div>
+</section>
 <section id="spin" role="dialog" aria-modal="true" aria-labelledby="spinH" hidden><h2 id="spinH">DAILY SPIN</h2><span class="chip lkcoins" aria-label="Coins"></span>
   <div id="spinBox"><svg id="spinPtr" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h9v2h-1v2h-1v2h-1v2h-1v1h-1v-1h-1v-2h-1v-2h-1v-2h-1z" fill="#000"/><path d="M1 1h7v1h-1v2h-1v2h-1v2h-1v-2h-1v-2h-1v-2h-1z" fill="#ffd23f"/></svg><div id="spinWheel"></div></div>
   <p id="spinMsg" aria-live="polite"></p>
@@ -443,12 +505,7 @@ details.how summary{display:flex;align-items:center;gap:10px}details.how summary
         <p class="small" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000">Knockout: you vs 3 AI ballers, or friends online. Last one standing wins.</p>
         <button class="btn lk" id="lkBtn" type="button">LOCKER ROOM ▶</button>
         <button class="btn spin" id="spinBtn" type="button">DAILY SPIN <small id="spinTag">READY</small></button>
-        <details class="pnl how" id="how">
-          <summary class="h2">HOW IT WORKS</summary>
-          <p>7 prompts a day. Name one player or team for each before the 24-second shot clock hits zero. OTHER LEAGUES is a second daily dunk: EuroLeague, NCAA, FIBA, the Olympics, the G League and more.</p>
-          <p>Every prompt is you against a defender at the three-point line. A common answer gets you a layup. Rarer answers get a dunk, an ankle breaker, a deep three, or a shot from the logo.</p>
-          <p>A wrong answer is a brick, so keep shooting. Pass and you get blocked. Let the clock run out and it's an airball.</p>
-        </details>
+        <button class="btn dark howbtn" id="howBtn" type="button" aria-haspopup="dialog"><span class="qm">?</span>HOW IT WORKS</button>
         <div class="count" id="cd">NEXT DUNK IN --:--:--</div>
       </div>
       <div class="lane" id="lane" aria-hidden="true"></div>
@@ -521,6 +578,7 @@ details.how summary{display:flex;align-items:center;gap:10px}details.how summary
           <div class="kolives" role="radiogroup" aria-label="Lives per player"><button type="button" role="radio" data-l="1">1</button><button type="button" role="radio" data-l="2">2</button><button type="button" role="radio" data-l="3">3</button><button type="button" role="radio" data-l="5">5</button></div>
           <button class="btn gold" id="koGo" type="button">TIP OFF ▶</button>
           <button class="btn cyan" id="koOnBtn" type="button" style="margin-top:12px">PLAY ONLINE ▶</button>
+          <button class="kohow" id="koHow" type="button" aria-haspopup="dialog">HOW KNOCKOUT WORKS ?</button>
         </div>
         <div class="koon" id="koOn" hidden></div>
         <div id="koGame" hidden>
@@ -1545,6 +1603,8 @@ function koSpots(){const W=koSt.clientWidth,side=W>=1180,m=W<600,cx=W/2,s=m?.8:1
   // ring on open court: YOU bottom-left, then clockwise. Nothing sits on top of it.
   const dx=m?Math.min(W*.37,150):210,top=side?440:m?330:410,bot=side?720:m?500:610;
   return{side,top:bot+(m?60:90),c:{x:cx,y:(top+bot)/2-20},spots:[[cx-dx,bot],[cx-dx,top],[cx+dx,top],[cx+dx,bot]].map(([x,y])=>({x,y,s}))}}
+// on short windows: scroll so the whole ring of players is in view (the question panel stays pinned on screen)
+function koFrame(){const L=koSpots();if(!L.side)return;const y=koSt.getBoundingClientRect().top+scrollY+L.top+20-innerHeight;if(y>8)setTimeout(()=>scrollTo({top:y,behavior:reduce?"auto":"smooth"}),60)}
 function koLayout(){const L=koSpots();$("#ko").classList.toggle("stack",!L.side);koSt.style.setProperty("--kotop",L.top+"px");
   const r=$("#koRing");r.style.left=L.c.x+"px";r.style.top=L.c.y+"px";
   const rim={x:koSt.clientWidth/2,y:70+16*8+3};KO.rim=rim;$("#koHoop").style.left=(rim.x-120)+"px";$("#koClock").style.left=(rim.x-72)+"px";
@@ -1585,7 +1645,7 @@ async function koWalkIn(tok){if(reduce)return;const W=koSt.clientWidth;KO.flying
   let f=0;const iv=setInterval(()=>KO.players.forEach(p=>koPose(p,f++%2?"run1":"run2","neutral")),130);
   await Promise.all(runs);clearInterval(iv);KO.flying=false;if(tok!==KO.tok)return;KO.players.forEach(p=>koPose(p,"idle","neutral"))}
 function koBegin(){const tok=KO.tok;if(KO.started)return;KO.started=true;
-  KO.players.forEach(p=>{p.lives=koLives;koHearts(p);koPose(p,"idle")});$("#koSetup").hidden=true;$("#koGame").hidden=false;
+  KO.players.forEach(p=>{p.lives=koLives;koHearts(p);koPose(p,"idle")});$("#koSetup").hidden=true;$("#koGame").hidden=false;koFrame();
   koSetPrompt(koPickPrompt());KO.holder=KO.players[0];koInput(false);koTurn(tok)}
 $("#koGo").onclick=koBegin;
 function koInput(on){const i=$("#koIn");i.disabled=!on;$("#koPass").disabled=!on;i.value="";koSel=null;koList=[];koDraw();$("#koSub").setAttribute("aria-disabled","true");
@@ -1684,7 +1744,7 @@ function koEnd(w){
   if(w){koPose(w,"cheer","happy");koTag(w,w.name+" WINS","on");koSay(w);ARENA.hype(1,2600);koCall(w,"win");ARENA.fireworks(8,true);if(w.me&&!reduce)confetti(80)}
   const stand=[w,...KO.order.slice().reverse()].filter(Boolean),place=stand.findIndex(q=>q.me)+1,ord=["1ST","2ND","3RD","4TH"];
   const earned=lkEarn(KO.meAnswers.length||place===1?[60,30,15,5][place-1]+5*KO.meAnswers.length:0);
-  setTimeout(()=>{if(tok!==KO.tok)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;
+  setTimeout(()=>{if(tok!==KO.tok)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;scrollTo({top:0,behavior:reduce?"auto":"smooth"});
     e.innerHTML=`<p class="tag" style="text-align:center">KNOCKOUT · BETA</p>
      <p class="rank">${w&&w.me?"YOU WIN!":"YOU FINISHED "+ord[place-1]}</p>
      <p class="small" style="margin:0">${KO.meAnswers.length} answer${KO.meAnswers.length===1?"":"s"} made${KO.meAnswers.length?": "+KO.meAnswers.map(esc).join(", "):""}</p>
@@ -1881,7 +1941,7 @@ async function netApply(g,at,gen){const A=NET.ap;
   if(g.st==="play"&&g.ts!==A.ts&&g.ts%1000){A.ts=g.ts;await netTurn(g,at,gen)}
   if(g.st==="end"&&!A.end){A.end=true;clearInterval(koClockT);koInput(false);netEnd(g)}}
 function netBuild(g){koStop();clearInterval(koClockT);koResolve=null;
-  $("#koOn").hidden=true;$("#koSetup").hidden=true;$("#koGame").hidden=false;$("#koEnd").hidden=true;$("#koPanel").hidden=false;
+  $("#koOn").hidden=true;$("#koSetup").hidden=true;$("#koGame").hidden=false;$("#koEnd").hidden=true;$("#koPanel").hidden=false;koFrame();
   koLives=Math.max(1,Math.min(5,+g.lives||3));
   const mine=g.seats.findIndex(s=>s.p&&s.p===NET.me),n=g.seats.length,rot=mine<0?0:mine;
   KO={tok:KO.tok,players:[],turn:0,prompts:[],order:[],meAnswers:[],meOut:mine<0,done:false,holder:null,online:true,spect:mine<0,started:true};
@@ -1935,7 +1995,7 @@ function netEnd(g){KO.done=true;const w=g.win>=0?netP(g.win):null;
   KO.players.forEach(p=>{if(!stand.includes(p))stand.push(p)});
   const place=stand.findIndex(q=>q.me)+1,earned=place&&(KO.meAnswers.length||place===1)?lkEarn([60,30,15,5][place-1]+5*KO.meAnswers.length):0;
   const gen=NET.gen;
-  setTimeout(()=>{if(gen!==NET.gen)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;
+  setTimeout(()=>{if(gen!==NET.gen)return;$("#koPanel").hidden=true;const e=$("#koEnd");e.hidden=false;scrollTo({top:0,behavior:reduce?"auto":"smooth"});
     e.innerHTML=`<p class="tag" style="text-align:center">KNOCKOUT · ONLINE · ROOM ${esc(NET.code)}</p>
      <p class="rank">${!place?"GAME OVER":w&&w.me?"YOU WIN!":"YOU FINISHED "+ord[place-1]}</p>
      ${place?`<p class="small" style="margin:0">${KO.meAnswers.length} answer${KO.meAnswers.length===1?"":"s"} made${KO.meAnswers.length?": "+KO.meAnswers.map(esc).join(", "):""}</p>
@@ -2691,6 +2751,24 @@ async function spinGo(){if(spinning||!spinReady())return;spinning=true;const go=
     const res=await packOpen(s.p,true);if(res)msg.innerHTML=`<b>FREE ${PACKS[s.p].name}</b>${res.it.name}${res.dup?(s.p==="baller"?`, a double, so you also got a free Style Pack (${res.bonus?res.bonus.it.name:"opened"})`:` (double, ${PACKS[s.p].back} coins back)`):" unlocked. Wear it in the Locker Room."}`}
   spinning=false;$("#spinClose").disabled=false;spinUI();(spinReady()?go:$("#spinClose")).focus()}
 $("#spinBtn").onclick=spinOpen;$("#spinGo").onclick=spinGo;$("#spinClose").onclick=spinClose;
+// ---------- scroll button: shows when the page (or the open locker) has more below; jumps down a screen, or back to the top at the end
+function scrollBox(){const lk=$("#locker");return lk&&!lk.hidden?lk:document.scrollingElement}
+function scrollBtnSync(){$("#ko").classList.toggle("scrolled",scrollY>60);const b=$("#scrollBtn"),x=scrollBox(),over=x.scrollHeight-x.clientHeight;
+  const busy=!$("#pfx").hidden||!$("#howDlg").hidden||!$("#spin").hidden;
+  b.hidden=busy||over<24;if(b.hidden)return;const end=x.scrollTop>=over-8;b.classList.toggle("up",end);b.setAttribute("aria-label",end?"Back to top":"Scroll down")}
+$("#scrollBtn").onclick=()=>{const x=scrollBox(),end=x.scrollTop>=x.scrollHeight-x.clientHeight-8;x.scrollBy?x.scrollTo({top:end?0:x.scrollTop+x.clientHeight*.75,behavior:reduce?"auto":"smooth"}):0};
+addEventListener("scroll",scrollBtnSync,{passive:true});addEventListener("resize",scrollBtnSync);
+$("#locker").addEventListener("scroll",scrollBtnSync,{passive:true});setInterval(scrollBtnSync,500);
+// ---------- how it works popup
+let howFrom=null;
+function howTab(h){document.querySelectorAll("#howDlg .howtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.h===h));document.querySelectorAll("#howDlg .howpg").forEach(x=>x.hidden=x.dataset.h!==h)}
+function howOpen(h="dunk"){howFrom=document.activeElement;$("#howTiers").innerHTML=TIERS.map((t,i)=>`<div style="color:${t.hex}">${t.lab}<i>${i===0?"30%+":i===4?"&lt;1%":t.min+"%+"}</i><i style="color:var(--gold)">${t.pts} PTS</i></div>`).join("");howTab(h);$("#howDlg").hidden=false;sfx.coin();$("#howOk").focus()}
+function howClose(){$("#howDlg").hidden=true;if(howFrom&&howFrom.focus)howFrom.focus({preventScroll:true})}
+$("#howBtn").onclick=()=>howOpen("dunk");$("#koHow").onclick=()=>howOpen("ko");
+$("#howX").onclick=howClose;$("#howOk").onclick=howClose;
+$("#howDlg").addEventListener("click",e=>{if(e.target.id==="howDlg")howClose()});
+$("#howDlg").addEventListener("keydown",e=>{if(e.key==="Escape")howClose();if(e.key==="Tab"){const f=[...$("#howDlg").querySelectorAll("button")].filter(b=>b.offsetParent),k=f.indexOf(document.activeElement);if(e.shiftKey&&k<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&k===f.length-1){e.preventDefault();f[0].focus()}}});
+document.querySelectorAll("#howDlg .howtabs button").forEach(b=>b.onclick=()=>howTab(b.dataset.h));
 $("#spin").addEventListener("keydown",e=>{if(e.key==="Escape")spinClose()});
 adminUp();spinUI();setInterval(spinUI,30000);lkDecor();$("#lkClose").onclick=lkClose;
 $("#locker").addEventListener("keydown",e=>{if(e.key==="Escape")lkClose()});
@@ -2786,13 +2864,13 @@ async function celly(host,body,look,c){if(!c||!host||!body||reduce)return;
 // ================= fit to screen =================
 // On desktop-size windows the whole scene is scaled so the current view fits the window with no scrolling.
 // The scene is laid out at (window / k) and scaled by k; negative margins give the page its scaled size.
-var FIT={k:1};
+var FIT={k:1};const FIT_ON=false; // scaling made text too small: pages scroll instead, with a big pixel scrollbar + scroll button
 function fitNat(){const sc=$("#scene");let h=0;
   for(const c of sc.children){if(c.hidden)continue;const cs=getComputedStyle(c);if(cs.display==="none"||cs.position==="absolute"||cs.position==="fixed")continue;h=Math.max(h,c.offsetTop+c.offsetHeight)}return h||innerHeight}
 let fitBusy=false;
 function fit(){if(fitBusy)return;fitBusy=true;const sc=$("#scene"),W=document.documentElement.clientWidth,H=innerHeight;
   try{
-    if(W<900||H<420){if(FIT.k!==1||sc.classList.contains("fit")){FIT.k=1;sc.classList.remove("fit");for(const p of["width","minHeight","transform","marginRight","marginBottom"])sc.style[p]="";document.documentElement.style.overflow="";ARENA.build()}return}
+    if(!FIT_ON||W<900||H<420){if(FIT.k!==1||sc.classList.contains("fit")){FIT.k=1;sc.classList.remove("fit");for(const p of["width","minHeight","transform","marginRight","marginBottom"])sc.style[p]="";document.documentElement.style.overflow="";ARENA.build()}return}
     let k=FIT.k;
     for(let i=0;i<4;i++){sc.style.width=W/k+"px";sc.style.minHeight=H/k+"px";const nk=Math.max(.5,Math.min(1,H/fitNat()));if(Math.abs(nk-k)<.004){k=nk;break}k=nk}
     sc.style.width=W/k+"px";sc.style.minHeight=H/k+"px";
@@ -2808,7 +2886,7 @@ addEventListener("resize",fitSoon);
 
 // ---------- locker room fits the window on desktop, like the main screens ----------
 var LKF={k:1};
-function lkFit(){const lk=$("#locker"),w=lk&&lk.querySelector(".lkwrap");if(!w||lk.hidden)return;
+function lkFit(){const lk=$("#locker"),w=lk&&lk.querySelector(".lkwrap");if(!w||lk.hidden)return;if(!FIT_ON){if(lk.classList.contains("lkfit")){lk.classList.remove("lkfit");for(const p of["width","minHeight","transform","marginRight","marginBottom"])w.style[p]="";LKF.k=1}return}
   const W=lk.clientWidth,hud=lk.querySelector(".hud"),H=innerHeight-(hud?hud.offsetHeight:0);
   const off=()=>{lk.classList.remove("lkfit");for(const p of["width","minHeight","transform","marginRight","marginBottom"])w.style[p]="";LKF.k=1};
   if(innerWidth<900||innerHeight<420)return off();
