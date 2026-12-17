@@ -181,7 +181,7 @@ input::placeholder{color:#6b7591}
 .lknum{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
 .lknum button{width:56px;height:56px;font:20px var(--px);background:var(--panel2);color:var(--ink);border:3px solid #000;box-shadow:3px 3px 0 #000;cursor:pointer}
 .lknum output{font:40px var(--px);color:var(--gold);min-width:130px;text-align:center;text-shadow:4px 4px 0 #000}
-.lkopt{display:flex;flex-wrap:wrap;gap:6px}
+.lkopt{display:flex;flex-wrap:wrap;gap:6px}.lkopt button.ico{min-width:0;padding:2px;width:42px;height:40px;display:grid;place-items:center;background:#2a3450}.lkopt button.ico svg{display:block}
 .lkopt button{min-width:42px;min-height:42px;border:3px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer;font:9px var(--px);letter-spacing:1px;background:var(--panel2);color:var(--ink);padding:0 8px}
 .lkopt button[aria-pressed="true"],.lkopt button[aria-checked="true"]{outline:3px solid var(--gold);outline-offset:1px}
 #plrList{max-height:min(46vh,420px);overflow:auto;padding-right:4px}.lkshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;margin-top:10px}
@@ -384,6 +384,7 @@ details.how summary{display:flex;align-items:center;gap:10px}details.how summary
         <div class="lkrow"><span id="lkB">HEADBAND</span><div class="lkopt" id="lkBand" role="radiogroup" aria-labelledby="lkB"></div></div>
         <div class="lkrow"><span id="lkSh">SHOES</span><div class="lkopt" id="lkShoe" role="radiogroup" aria-labelledby="lkSh"></div></div>
         <div class="lkrow"><span id="lkF">FACIAL HAIR</span><div class="lkopt" id="lkBeard" role="radiogroup" aria-labelledby="lkF"></div></div>
+        <div class="lkrow"><span id="lkE">EYEWEAR</span><div class="lkopt" id="lkEye" role="radiogroup" aria-labelledby="lkE"></div></div>
       </div>
       <div class="lktab" id="lkp-shop" role="tabpanel" aria-labelledby="lkt-shop" hidden>
         <p class="small" style="margin:0">Earn coins by playing: Daily Dunk points pay out once per round, and Knockout pays by where you finish.</p>
@@ -693,7 +694,7 @@ const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="$
 function shade(hex,k){const n=parseInt(hex.slice(1),16),f=c=>Math.max(0,Math.min(255,Math.round(c*(1+k))));return "#"+[(n>>16)&255,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,"0")).join("")}
 const DIG3=[["111","101","101","101","111"],["010","110","010","010","111"],["111","001","111","100","111"],["111","001","111","001","111"],["101","101","111","001","001"],["111","100","111","001","111"],["111","100","111","101","111"],["111","001","001","010","010"],["111","101","111","101","111"],["111","101","111","001","111"]];
 function person(o){
-  const{skin,hc="#1a1208",hair="short",jersey,trim="#fff",shorts,num=true,beard=false,band=null,pose="idle",face="neutral",pat=null,alt=null,shoe=null}=o;
+  const{skin,hc="#1a1208",hair="short",jersey,trim="#fff",shorts,num=true,beard=false,band=null,pose="idle",face="neutral",pat=null,alt=null,shoe=null,eye=null}=o;
   const dk=shade(skin,-.28),lt=shade(skin,.18),brow="#1a1208",mouth="#3a140c";let s="",late="";
   // arms
   const arm=(x,y,h)=>R(x,y,2,h,skin)+R(x,y+h-1,2,1,lt);
@@ -728,6 +729,23 @@ function person(o){
   else if(hair==="pony")s+=R(3,1,8,2,hc)+R(3,3,1,2,hc)+R(10,3,1,1,hc)+R(11,2,1,2,hc)+R(12,3,1,6,hc)+R(12,3,1,1,shade(hc,.3));
   else if(hair==="long")s+=R(3,1,8,2,hc)+R(2,2,1,10,hc)+R(11,2,1,10,hc)+R(3,3,1,2,hc)+R(10,3,1,2,hc)+R(4,1,3,1,shade(hc,.3));
   else if(hair==="crown")s+=R(3,2,8,1,hc)+R(3,3,1,2,hc)+R(10,3,1,2,hc)+R(4,1,6,1,"#ffd23f")+R(4,0,1,1,"#ffd23f")+R(6,0,2,1,"#ffd23f")+R(9,0,1,1,"#ffd23f")+R(6,1,2,1,"#d9442b");
+  else if(hair==="waves")s+=R(3,1,8,2,hc)+R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(4,1,6,1,shade(hc,.35))+R(5,2,4,1,shade(hc,.18));
+  else if(hair==="curly")s+=R(3,0,8,3,hc)+R(2,1,1,3,hc)+R(11,1,1,3,hc)+R(4,0,1,1,shade(hc,.35))+R(7,1,1,1,shade(hc,.35))+R(9,0,1,1,shade(hc,.35))+R(5,2,1,1,shade(hc,.35))+R(3,3,1,1,hc)+R(10,3,1,1,hc);
+  else if(hair==="sidepart")s+=R(3,1,8,2,hc)+R(3,3,1,2,hc)+R(10,3,1,2,hc)+R(5,1,1,1,lt)+R(6,0,5,1,hc)+R(6,1,5,1,shade(hc,.2));
+  else if(hair==="taper")s+=R(3,0,8,2,hc)+R(3,2,1,2,shade(hc,.45))+R(10,2,1,2,shade(hc,.45))+R(4,2,6,1,hc);
+  else if(hair==="bowl")s+=R(2,1,10,2,hc)+R(2,3,2,1,hc)+R(5,3,5,1,hc)+R(10,3,2,1,hc)+R(3,1,8,1,shade(hc,.2));
+  else if(hair==="mullet")s+=R(3,1,8,2,hc)+R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(2,4,1,7,hc)+R(11,4,1,7,hc)+R(2,10,1,1,shade(hc,.3))+R(11,10,1,1,shade(hc,.3));
+  else if(hair==="pigtails")s+=R(3,1,8,2,hc)+R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(0,3,2,5,hc)+R(12,3,2,5,hc)+R(1,3,1,1,"#ff6fb5")+R(12,3,1,1,"#ff6fb5");
+  else if(hair==="braids")s+=R(3,1,8,2,hc)+R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(2,2,1,12,hc)+R(11,2,1,12,hc)+R(1,4,1,9,hc)+R(12,4,1,9,hc)+R(1,6,1,1,shade(hc,.3))+R(12,9,1,1,shade(hc,.3))+R(1,13,1,1,"#ffd23f")+R(2,14,1,1,"#ffd23f")+R(12,13,1,1,"#ffd23f")+R(11,14,1,1,"#ffd23f");
+  else if(hair==="spacebuns")s+=R(1,0,3,3,hc)+R(10,0,3,3,hc)+R(3,1,8,2,hc)+R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(2,0,1,1,shade(hc,.3))+R(11,0,1,1,shade(hc,.3));
+  else if(hair==="manbun")s+=R(3,2,8,1,hc)+R(3,3,1,1,shade(hc,.4))+R(10,3,1,1,shade(hc,.4))+R(5,1,4,1,hc)+R(6,0,2,1,hc)+R(5,1,1,1,"#111")+R(8,1,1,1,"#111");
+  else if(hair==="bantu")s+=R(3,2,8,1,hc)+R(3,0,2,2,hc)+R(6,0,2,2,hc)+R(9,0,2,2,hc)+R(3,0,1,1,shade(hc,.35))+R(6,0,1,1,shade(hc,.35))+R(9,0,1,1,shade(hc,.35))+R(3,3,1,1,hc)+R(10,3,1,1,hc);
+  else if(hair==="frosted")s+=R(3,1,8,2,hc)+R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(3,1,8,1,"#f4e7a1")+R(4,0,1,1,"#f4e7a1")+R(7,0,1,1,"#f4e7a1")+R(9,0,1,1,"#f4e7a1");
+  else if(hair==="beanie")s+=R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(3,0,8,3,"#d9442b")+R(2,2,10,2,"#a8321f")+R(3,1,8,1,"#ffffff")+R(6,0,2,1,"#ffffff");
+  else if(hair==="snapback")s+=R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(3,0,8,3,"#1e5bd8")+R(2,2,10,1,"#163f99")+R(5,1,4,2,hc)+R(5,1,4,1,"#ffd23f");
+  else if(hair==="bucket")s+=R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(3,0,8,3,"#c9b38a")+R(1,3,12,1,"#9e8a63")+R(3,2,8,1,"#2e2a22");
+  else if(hair==="fire")s+=R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(3,1,8,2,"#ff6a00")+R(2,2,1,2,"#ff6a00")+R(11,2,1,2,"#ff6a00")+R(4,0,2,1,"#ff6a00")+R(7,0,1,1,"#ffd23f")+R(9,0,2,1,"#ff6a00")+R(4,1,2,1,"#ffd23f")+R(7,1,2,1,"#ffd23f")+R(5,2,4,1,"#ffe98a");
+  else if(hair==="halo")s+=R(3,2,8,1,hc)+R(3,3,1,1,hc)+R(10,3,1,1,hc)+R(4,0,6,1,"#fff6b0")+R(3,0,1,1,"#ffd23f")+R(10,0,1,1,"#ffd23f")+R(5,1,4,1,"rgba(255,246,176,.35)");
   if(band)s+=R(3,3,8,1,band);
   if(face==="mad")s+=R(4,3,1,1,brow)+R(5,4,1,1,brow)+R(9,3,1,1,brow)+R(8,4,1,1,brow);
   else if(face==="shock")s+=R(4,3,2,1,brow)+R(8,3,2,1,brow);
@@ -736,7 +754,16 @@ function person(o){
   else if(face==="happy")s+=R(4,6,2,1,"#111")+R(8,6,2,1,"#111")+R(4,5,1,1,"#111")+R(9,5,1,1,"#111");
   else s+=R(4,5,2,2,"#fff")+R(8,5,2,2,"#fff")+R(5,5,1,2,"#111")+R(8,5,1,2,"#111");
   s+=R(6,7,2,1,dk);
-  if(beard)s+=R(3,8,1,3,hc)+R(10,8,1,3,hc)+R(4,10,6,1,hc);
+  if(beard===true||beard==="full")s+=R(3,8,1,3,hc)+R(10,8,1,3,hc)+R(4,10,6,1,hc);
+  if(beard==="full")s+=R(3,7,1,1,hc)+R(10,7,1,1,hc)+R(4,9,1,1,hc)+R(9,9,1,1,hc)+R(5,8,4,1,hc)+R(4,11,6,1,hc);
+  else if(beard==="goatee")s+=R(5,8,4,1,hc)+R(5,10,4,1,hc)+R(6,11,2,1,hc);
+  else if(beard==="stache")s+=R(4,8,6,1,hc)+R(4,9,1,1,hc)+R(9,9,1,1,hc);
+  else if(beard==="chin")s+=R(3,6,1,5,hc)+R(10,6,1,5,hc)+R(4,10,6,1,hc);
+  if(eye==="shades")s+=R(3,5,8,1,"#111")+R(4,5,2,2,"#111")+R(8,5,2,2,"#111")+R(4,5,1,1,"#4a5a6a")+R(8,5,1,1,"#4a5a6a");
+  else if(eye==="goggles")s+=R(2,5,1,1,"#222")+R(11,5,1,1,"#222")+R(3,4,3,3,"#222")+R(8,4,3,3,"#222")+R(6,5,2,1,"#222")+R(4,5,1,1,"#cfe8ff")+R(9,5,1,1,"#cfe8ff");
+  else if(eye==="eyeblack")s+=R(4,7,2,1,"#111")+R(8,7,2,1,"#111");
+  else if(eye==="mask")s+=R(3,4,8,1,"#cfd8e3")+R(3,4,1,4,"#cfd8e3")+R(10,4,1,4,"#cfd8e3")+R(6,5,2,3,"#cfd8e3")+R(3,7,3,1,"#cfd8e3")+R(8,7,3,1,"#cfd8e3");
+  else if(eye==="gold")s+=R(3,5,8,1,"#ffd23f")+R(4,5,2,2,"#ffd23f")+R(8,5,2,2,"#ffd23f")+R(4,6,2,1,"#2a1a3a")+R(8,6,2,1,"#2a1a3a");
   if(face==="shock")s+=R(6,8,2,2,mouth);
   else if(face==="grin"||face==="happy")s+=R(4,8,1,1,mouth)+R(9,8,1,1,mouth)+R(5,9,4,1,"#fff")+R(4,9,1,1,mouth)+R(9,9,1,1,mouth);
   else if(face==="mad")s+=R(5,9,4,1,mouth)+R(4,10,1,1,mouth)+R(9,10,1,1,mouth);
@@ -1684,7 +1711,7 @@ const LOOKCOL=["skin","hc","jersey","trim","shorts","band","alt","shoe"];
 function netLook(l){const o={skin:"#c68642",jersey:"#e8702a",trim:"#ffffff",shorts:"#141826"};if(!l||typeof l!=="object")return o;
   for(const k of LOOKCOL)if(typeof l[k]==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(l[k]))o[k]=l[k];
   if(typeof l.hair==="string"&&/^[a-z0-9-]{1,16}$/.test(l.hair))o.hair=l.hair;if(typeof l.pat==="string"&&/^[a-z0-9-]{1,16}$/.test(l.pat))o.pat=l.pat;
-  if(l.beard===true)o.beard=true;if(Number.isInteger(l.num)&&l.num>=0&&l.num<=99)o.num=l.num;else if(typeof l.num==="boolean")o.num=l.num;return o}
+  if(l.beard===true)o.beard=true;else if(["full","goatee","stache","chin"].includes(l.beard))o.beard=l.beard;if(["shades","goggles","eyeblack","mask","gold"].includes(l.eye))o.eye=l.eye;if(Number.isInteger(l.num)&&l.num>=0&&l.num<=99)o.num=l.num;else if(typeof l.num==="boolean")o.num=l.num;return o}
 const myLook=()=>netLook({...ME,num:typeof ME.num==="number"?ME.num:true});
 const netPeers=()=>NET.r?NET.r.peers().filter(p=>p.presence&&p.presence.v===1&&p.presence.code===NET.code):[];
 function netHostPeer(){const ps=netPeers();
@@ -1922,11 +1949,12 @@ $("#koBtn").onclick=koStart;
 $("#koHome").onclick=()=>{S.view="home";show()};
 
 // ================= locker room UI =================
-const LK_SKIN=["#ffdbac","#f1c27d","#e0ac69","#c68642","#8d5524","#5a3825"],LK_HAIR=["short","buzz","afro","locs","bald"],LK_HC=["#120c08","#3b2416","#6b3e1f","#c9a24a","#d9442b","#e9e9e9"],LK_BAND=[null,"#ffffff","#d9442b","#4fb3e8","#ffd23f","#111111"],LK_QUICK=[0,1,2,3,7,11,13,23,24,30,33,34,77,99];
+const LK_SKIN=["#ffdbac","#f1c27d","#e0ac69","#c68642","#8d5524","#5a3825"],LK_HAIR=["short","buzz","afro","locs","bald","waves","curly","sidepart"],LK_HC=["#120c08","#3b2416","#6b3e1f","#c9a24a","#d9442b","#e9e9e9"],LK_BAND=[null,"#ffffff","#d9442b","#4fb3e8","#ffd23f","#111111"],LK_QUICK=[0,1,2,3,7,11,13,23,24,30,33,34,77,99];
 let lkTabNow="name",lkFlexT=0;
 function lkSprite(pose="idle",face="neutral"){const big=innerWidth>860;$("#lkSp").innerHTML=svgP({...ME,pose,face},big?196:140,big?392:280)}
 function lkFlex(){lkSprite("cheer","happy");clearTimeout(lkFlexT);lkFlexT=setTimeout(()=>lkSprite(),reduce?0:650)}
-function lkRadio(box,vals,cur,label,paint,set,locked=()=>false){box.innerHTML=vals.map((v,i)=>{const lk=locked(v);return `<button type="button" role="radio" class="${lk?"lock":""}" aria-disabled="${lk}" aria-checked="${v===cur}" aria-label="${label(v,i)}${lk?", locked":""}" data-i="${i}" style="${paint(v)}">${paint(v)?(lk?"🔒":""):(lk?"🔒 ":"")+(paint(v)?"":label(v,i).toUpperCase())}</button>`}).join("");
+const headIco=o=>`<svg viewBox="0 -1 14 13" width="34" height="32" shape-rendering="crispEdges" aria-hidden="true">${person({...ME,pose:"idle",face:"neutral",...o})}</svg>`;
+function lkRadio(box,vals,cur,label,paint,set,locked=()=>false,icon=null){box.innerHTML=vals.map((v,i)=>{const lk=locked(v);if(icon)return `<button type="button" role="radio" class="ico ${lk?"lock":""}" aria-checked="${v===cur}" aria-disabled="${lk}" aria-label="${label(v,i)}${lk?", locked":""}" title="${label(v,i)}${lk?" (locked)":""}" data-i="${i}">${icon(v)}</button>`;return `<button type="button" role="radio" class="${lk?"lock":""}" aria-disabled="${lk}" aria-checked="${v===cur}" aria-label="${label(v,i)}${lk?", locked":""}" data-i="${i}" style="${paint(v)}">${paint(v)?(lk?"🔒":""):(lk?"🔒 ":"")+(paint(v)?"":label(v,i).toUpperCase())}</button>`}).join("");
   box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=vals[+b.dataset.i];if(locked(v)){$("#lkMsg").textContent="Locked. Open a style pack in PACKS to unlock it.";return}
     set(v);if(box.closest("#lkp-look"))delete LK.skin;lkSave();lkApply();lkDraw();lkFlex();box.querySelector(`[data-i="${b.dataset.i}"]`).focus()})}
 function lkTab(t){lkTabNow=t;$("#locker").dataset.tab=t;$("#lkT").textContent=t==="name"?"WELCOME TO THE LOCKER ROOM":{num:"NUMBER",look:"LOOK",shop:"JERSEYS",pack:"PACKS",plr:"PLAYERS",room:"ROOM"}[t]||"LOCKER ROOM";setTimeout(lkFit,0);document.querySelectorAll(".lkrail button").forEach(b=>{const on=b.dataset.t===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
@@ -1938,12 +1966,13 @@ function lkDraw(){
   lkSprite();$("#lkNm").textContent=LK.name+" · #"+LK.num;lkCoins();$("#lkNumOut").textContent="#"+LK.num;if(document.activeElement!==$("#lkNum"))$("#lkNum").value=LK.num;
   lkRadio($("#lkQuick"),LK_QUICK,LK.num,v=>String(v),()=>"",v=>LK.num=v);
   lkRadio($("#lkSkin"),LK_SKIN,LK.look.skin,(v,i)=>"Skin tone "+(i+1),v=>`background:${v}`,v=>LK.look.skin=v);
-  lkRadio($("#lkHair"),[...LK_HAIR,...PACK_ITEMS.filter(x=>x.kind==="hair").map(x=>x.v)],LK.look.hair,v=>HAIRNAME[v]||v,()=>"",v=>LK.look.hair=v,v=>!LK_HAIR.includes(v)&&!LK.unlocked.includes("hair:"+v));
+  lkRadio($("#lkHair"),[...LK_HAIR,...PACK_ITEMS.filter(x=>x.kind==="hair").map(x=>x.v)],LK.look.hair,v=>HAIRNAME[v]||v,()=>"",v=>LK.look.hair=v,v=>!LK_HAIR.includes(v)&&!LK.unlocked.includes("hair:"+v),v=>headIco({hair:v,band:null,eye:null}));
   lkRadio($("#lkHc"),[...LK_HC,...PACK_ITEMS.filter(x=>x.kind==="dye").map(x=>x.v)],LK.look.hc,(v,i)=>{const d=PACK_ITEMS.find(x=>x.v===v);return d?d.name:"Hair color "+(i+1)},v=>`background:${v}`,v=>LK.look.hc=v,v=>!LK_HC.includes(v)&&!LK.unlocked.includes("dye:"+v));
   packUI();plrUI();roomUI();
   lkRadio($("#lkBand"),LK_BAND,LK.look.band||null,(v,i)=>v?"Headband color "+i:"none",v=>v?`background:${v}`:"",v=>LK.look.band=v);
   lkRadio($("#lkShoe"),["#ffffff","#111111",...PACK_ITEMS.filter(x=>x.kind==="shoe").map(x=>x.v)],LK.look.shoe||"#ffffff",v=>{const d=PACK_ITEMS.find(x=>x.v===v&&x.kind==="shoe");return d?d.name:v==="#111111"?"Black shoes":"White shoes"},v=>`background:${v}`,v=>LK.look.shoe=v,v=>!["#ffffff","#111111"].includes(v)&&!LK.unlocked.includes("shoe:"+v));
-  lkRadio($("#lkBeard"),[false,true],!!LK.look.beard,v=>v?"beard":"none",()=>"",v=>LK.look.beard=v);
+  lkRadio($("#lkBeard"),[false,true,"goatee","stache","chin","full"],LK.look.beard||false,v=>({false:"none",true:"beard",goatee:"goatee",stache:"mustache",chin:"chinstrap",full:"big beard"})[v],()=>"",v=>LK.look.beard=v,v=>v==="full"&&!LK.unlocked.includes("face:full"),v=>headIco({beard:v,eye:null}));
+  lkRadio($("#lkEye"),[null,"shades","eyeblack","goggles","mask","gold"],LK.look.eye||null,v=>v?PACK_ITEMS.find(x=>x.id==="eye:"+v).name:"none",()=>"",v=>LK.look.eye=v,v=>v&&!LK.unlocked.includes("eye:"+v),v=>headIco({eye:v}));
   $("#lkShop").innerHTML=JERSEYS.filter(j=>!j.sig||LK.owned.includes(j.id)).map(j=>{const own=LK.owned.includes(j.id),eq=LK.jersey===j.id;
     return `<button type="button" data-id="${j.id}" class="${eq?"eq":""} ${!own&&LK.coins<j.price?"poor":""}" aria-label="${j.name}, ${eq?"wearing":own?"owned, tap to wear":j.price+" coins"}">${svgP({...ME,jersey:j.jersey,trim:j.trim,shorts:j.shorts,pat:j.pat||null,alt:j.alt||null,pose:"idle"},42,84)}<span>${j.name}</span>${eq?`<span style="color:var(--gold)">WEARING</span>`:own?`<span style="color:var(--cyan)">OWNED · WEAR</span>`:`<span class="pr">${COIN} ${j.price}</span>`}</button>`}).join("");
   $("#lkShop").querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=JERSEYS.find(x=>x.id===b.dataset.id),m=$("#lkMsg");
@@ -1960,14 +1989,20 @@ const PACK_ITEMS=[
  {id:"hair:spikes",kind:"hair",v:"spikes",name:"Spikes",r:1},{id:"dye:#f4f1e4",kind:"dye",v:"#f4f1e4",name:"Platinum Dye",r:1},{id:"dye:#ff6fb5",kind:"dye",v:"#ff6fb5",name:"Pink Dye",r:1},
  {id:"hair:durag",kind:"hair",v:"durag",name:"Durag",r:2},{id:"hair:puffs",kind:"hair",v:"puffs",name:"Puffs",r:2},
  {id:"dye:#3fa9ff",kind:"dye",v:"#3fa9ff",name:"Electric Blue Dye",r:2},{id:"dye:#8be04e",kind:"dye",v:"#8be04e",name:"Lime Dye",r:2},
- {id:"hair:crown",kind:"hair",v:"crown",name:"The Crown",r:3},{id:"dye:#ffcf3a",kind:"dye",v:"#ffcf3a",name:"Gold Dye",r:3},
+ {id:"hair:taper",kind:"hair",v:"taper",name:"Taper Fade",r:0},{id:"hair:bowl",kind:"hair",v:"bowl",name:"Bowl Cut",r:0},{id:"hair:mullet",kind:"hair",v:"mullet",name:"Mullet",r:0},{id:"hair:pigtails",kind:"hair",v:"pigtails",name:"Pigtails",r:0},
+ {id:"hair:manbun",kind:"hair",v:"manbun",name:"Man Bun",r:1},{id:"hair:bantu",kind:"hair",v:"bantu",name:"Bantu Knots",r:1},{id:"hair:spacebuns",kind:"hair",v:"spacebuns",name:"Space Buns",r:1},{id:"hair:beanie",kind:"hair",v:"beanie",name:"Red Beanie",r:1},{id:"hair:bucket",kind:"hair",v:"bucket",name:"Bucket Hat",r:1},
+ {id:"hair:braids",kind:"hair",v:"braids",name:"Box Braids",r:2},{id:"hair:frosted",kind:"hair",v:"frosted",name:"Frosted Tips",r:2},{id:"hair:snapback",kind:"hair",v:"snapback",name:"Backwards Snapback",r:2},
+ {id:"hair:crown",kind:"hair",v:"crown",name:"The Crown",r:3},{id:"hair:fire",kind:"hair",v:"fire",name:"On Fire",r:3},{id:"hair:halo",kind:"hair",v:"halo",name:"Halo",r:3},
+ // facial hair + eyewear (style pack)
+ {id:"face:full",kind:"face",v:"full",name:"Big Beard",r:2},
+ {id:"eye:shades",kind:"eye",v:"shades",name:"Shades",r:0},{id:"eye:eyeblack",kind:"eye",v:"eyeblack",name:"Eye Black",r:0},{id:"eye:goggles",kind:"eye",v:"goggles",name:"Sport Goggles",r:1},{id:"eye:mask",kind:"eye",v:"mask",name:"Face Mask",r:2},{id:"eye:gold",kind:"eye",v:"gold",name:"Gold Shades",r:3},{id:"dye:#ffcf3a",kind:"dye",v:"#ffcf3a",name:"Gold Dye",r:3},
  // shoes (style pack)
  {id:"shoe:#1e5bd8",kind:"shoe",v:"#1e5bd8",name:"Royal Kicks",r:0},{id:"shoe:#c8102e",kind:"shoe",v:"#c8102e",name:"Crimson Kicks",r:0},
  {id:"shoe:#d7ff3b",kind:"shoe",v:"#d7ff3b",name:"Volt Kicks",r:1},{id:"shoe:#1fa39a",kind:"shoe",v:"#1fa39a",name:"Teal Kicks",r:1},
  {id:"shoe:#ff6fb5",kind:"shoe",v:"#ff6fb5",name:"Pink Kicks",r:2},{id:"shoe:#8f74ff",kind:"shoe",v:"#8f74ff",name:"Purple Kicks",r:2},
  {id:"shoe:#ffd23f",kind:"shoe",v:"#ffd23f",name:"Gold Kicks",r:3}];
-const HAIRNAME={short:"short",buzz:"buzz",afro:"afro",locs:"locs",bald:"bald",flattop:"high-top",cornrows:"cornrows",twists:"twists",bun:"top bun",mohawk:"mohawk",frohawk:"frohawk",spikes:"spikes",durag:"durag",puffs:"puffs",crown:"crown",pony:"ponytail",long:"long hair"};
-const KINDNAME={hair:"HAIRSTYLE",dye:"HAIR DYE",look:"PLAYER",shoe:"SHOES",banner:"BANNER",ball:"BASKETBALL",towel:"TOWELS",trophy:"TROPHY",wall:"LOCKER PAINT"};
+const HAIRNAME={short:"short",buzz:"buzz",afro:"afro",locs:"locs",bald:"bald",flattop:"high-top",cornrows:"cornrows",twists:"twists",bun:"top bun",mohawk:"mohawk",frohawk:"frohawk",spikes:"spikes",durag:"durag",puffs:"puffs",crown:"crown",pony:"ponytail",waves:"waves",curly:"curly",sidepart:"side part",taper:"taper fade",bowl:"bowl cut",mullet:"mullet",pigtails:"pigtails",manbun:"man bun",bantu:"bantu knots",spacebuns:"space buns",beanie:"beanie",bucket:"bucket hat",braids:"box braids",frosted:"frosted tips",snapback:"snapback",fire:"on fire",halo:"halo",long:"long hair"};
+const KINDNAME={hair:"HAIRSTYLE",face:"FACIAL HAIR",eye:"EYEWEAR",dye:"HAIR DYE",look:"PLAYER",shoe:"SHOES",banner:"BANNER",ball:"BASKETBALL",towel:"TOWELS",trophy:"TROPHY",wall:"LOCKER PAINT"};
 for(const[k,D]of Object.entries(DECOR))for(const[v,it]of Object.entries(D.items))if(it.r>=0)PACK_ITEMS.push({id:k+":"+v,kind:k,v,name:it.n,r:it.r,dec:1});
 // ---------- the player pool: every lookalike a Baller Pack can drop.
 // slug|name|team|number|OVR|skin(0-5)|hair|flags|moment
@@ -2265,9 +2300,9 @@ for(const[t,[n,j,tr]]of Object.entries(TEAMS))JERSEYS.push({id:"tm-"+t,sig:1,nam
     egg:mom.startsWith("egg:")?mom.slice(4):null,mom:mom&&!mom.startsWith("egg:")?{pose:mom[0],cap:mom.slice(2)}:null})}));
 const tmCode=t=>t.replace(/^w/,"");
 
-function itemLook(it){const l={...ME};if(it.kind==="hair")l.hair=it.v;else if(it.kind==="dye"){l.hc=it.v;if(["bald","buzz"].includes(l.hair))l.hair="afro"}else if(it.kind==="shoe")l.shoe=it.v;else if(it.dec){}else{const j=JERSEYS.find(x=>x.id===it.jid);delete l.pat;delete l.alt;
+function itemLook(it){const l={...ME};if(it.kind==="hair")l.hair=it.v;else if(it.kind==="dye"){l.hc=it.v;if(["bald","buzz"].includes(l.hair))l.hair="afro"}else if(it.kind==="shoe")l.shoe=it.v;else if(it.kind==="face")l.beard=it.v;else if(it.kind==="eye")l.eye=it.v;else if(it.dec){}else{const j=JERSEYS.find(x=>x.id===it.jid);delete l.pat;delete l.alt;
   Object.assign(l,it.look,{band:it.look.band||null,num:it.num,jersey:j.jersey,trim:j.trim,shorts:j.shorts},j.pat?{pat:j.pat,alt:j.alt}:{})}return l}
-function packWear(it){if(it.kind==="hair")LK.look.hair=it.v;else if(it.kind==="dye")LK.look.hc=it.v;else if(it.kind==="shoe")LK.look.shoe=it.v;else if(it.dec){LK.decor[it.kind]=it.v;lkDecor()}
+function packWear(it){if(it.kind==="hair")LK.look.hair=it.v;else if(it.kind==="dye")LK.look.hc=it.v;else if(it.kind==="shoe")LK.look.shoe=it.v;else if(it.kind==="face")LK.look.beard=it.v;else if(it.kind==="eye")LK.look.eye=it.v;else if(it.dec){LK.decor[it.kind]=it.v;lkDecor()}
   else{LK.look={...it.look,shoe:LK.look.shoe};LK.num=it.num;LK.skin=it.id;if(!LK.owned.includes(it.jid))LK.owned=[...LK.owned,it.jid];LK.jersey=it.jid}lkSave();lkApply();lkDraw();lkFlex()}
 // Baller Pack: black-and-gold foil wrapper, crimped ends, a jersey and a star
 const PACKSVG2=(()=>{const G="#ffd23f",g="#b8901c",K="#000",D="#17181e",O="#e8702a";let r=R(1,2,28,36,K)+R(2,2,26,36,D);
@@ -2293,10 +2328,10 @@ const PACKSVG3=(()=>{const K="#000",Gn="#3ccb7f",gn="#2f7d4f",dk="#1d3b2a";let r
   r+=R(15,16,10,7,K)+R(16,15,8,9,K)+R(16,16,8,7,"#e8702a")+R(17,15,6,9,"#e8702a")+R(20,15,1,9,"#3a1c0c")+R(16,19,8,1,"#3a1c0c")+R(17,16,2,2,"#ffa15a");
   r+=R(6,24,28,1,dk);
   return`<svg viewBox="0 0 40 30" width="200" height="150" shape-rendering="crispEdges">${r}</svg>`})();
-const PACKS={style:{name:"STYLE PACK",cost:100,back:40,odds:[.55,.28,.13,.04],kinds:["hair","dye","shoe"],art:()=>PACKSVG},
+const PACKS={style:{name:"STYLE PACK",cost:100,back:40,odds:[.55,.28,.13,.04],kinds:["hair","dye","shoe","face","eye"],art:()=>PACKSVG},
   locker:{name:"LOCKER PACK",cost:150,back:50,odds:[.5,.3,.15,.05],kinds:["banner","ball","towel","trophy","wall"],art:()=>PACKSVG3},
   baller:{name:"BALLER PACK",cost:250,back:0,dupTxt:"DOUBLE · FREE STYLE PACK NEXT",odds:[.45,.32,.17,.06],kinds:["look"],art:()=>PACKSVG2}};
-const PACKINFO={baller:{c:"#ffd23f",what:"Always a player: look, number and team jersey."},style:{c:"#b6a4ff",what:"Hairstyles, hair dyes and kicks."},locker:{c:"#7fd19b",what:"Banners, balls, towels, trophies and paint."}};
+const PACKINFO={baller:{c:"#ffd23f",what:"Always a player: look, number and team jersey."},style:{c:"#b6a4ff",what:"Hairstyles, hats, dyes, kicks, beards and eyewear."},locker:{c:"#7fd19b",what:"Banners, balls, towels, trophies and paint."}};
 function packUI(){if(packBusy)return;const P=PACKS,box=$("#packs3");if(!box)return;
   const got=k=>PACK_ITEMS.filter(x=>P[k].kinds.includes(x.kind)),own=k=>got(k).filter(x=>LK.unlocked.includes(x.id)).length;
   const pct=o=>o.map(x=>Math.round(x*100)+"%");
