@@ -42,7 +42,7 @@ nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sub{margin:16px 0 22px;font:12px var(--px);letter-spacing:6px;color:var(--cyan);text-shadow:2px 2px 0 #000}
 .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
 .col{display:flex;flex-direction:column;gap:14px}
-.lane{position:relative;height:600px;overflow:hidden}
+.lane{position:relative;height:570px;overflow:hidden}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.lane{order:-1;height:440px}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
 .stats b{display:block;font:18px var(--px);font-weight:400;margin-bottom:8px}.stats span{font:8px var(--px);color:var(--muted)}
@@ -314,6 +314,9 @@ input::placeholder{color:#6b7591}
 .kotog{display:flex;align-items:center;gap:10px;margin:10px 0 0;font:9px var(--px);letter-spacing:1px;cursor:pointer}
 .kotog input{width:20px;height:20px;accent-color:var(--gold)}
 .konet{font:9px var(--px);letter-spacing:1px;color:#8b93a7;margin:12px 0 0;line-height:1.7}
+details.how summary{cursor:pointer;list-style:none;margin:0}details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:" ▸";color:var(--cyan)}details.how[open] summary::after{content:" ▾"}details.how[open] summary{margin-bottom:8px}
+#scene.fit{transform-origin:0 0}body:has(#scene.fit){display:flow-root}
 </style>
 </head>
 <body>
@@ -417,15 +420,15 @@ input::placeholder{color:#6b7591}
       <div class="col">
         <button class="btn gold big" id="playBtn" type="button">PLAY THE DAILY DUNK ▶</button>
         <button class="btn cyan" id="koBtn" type="button">KNOCKOUT · BETA ▶</button>
-        <p class="small" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000">Knockout: you vs 3 AI ballers. Last one standing wins.</p>
+        <p class="small" style="margin:-4px 0 0;text-shadow:2px 2px 0 #000">Knockout: you vs 3 AI ballers, or friends online. Last one standing wins.</p>
         <button class="btn lk" id="lkBtn" type="button">LOCKER ROOM ▶</button>
         <button class="btn spin" id="spinBtn" type="button">DAILY SPIN <small id="spinTag">READY</small></button>
-        <section class="pnl how">
-          <h2 class="h2">HOW IT WORKS</h2>
+        <details class="pnl how" id="how">
+          <summary class="h2">HOW IT WORKS</summary>
           <p>7 prompts. Name one NBA player for each before the 24-second shot clock hits zero.</p>
           <p>Every prompt is you against a defender at the three-point line. A common answer gets you a layup. Rarer answers get a dunk, an ankle breaker, a deep three, or a shot from the logo.</p>
           <p>A wrong answer is a brick, so keep shooting. Pass and you get blocked. Let the clock run out and it's an airball.</p>
-        </section>
+        </details>
         <div class="count" id="cd">NEXT DUNK IN --:--:--</div>
       </div>
       <div class="lane" id="lane" aria-hidden="true"></div>
@@ -828,7 +831,7 @@ const ARENA=(()=>{
   let W=0,H=0,people=[],photogs=[],wins=[],fans=[],FY=0,fw=[],fwRaf=0,hype={lvl:0,until:0,mode:"cheer"},seed=11;
   const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   function build(){
-    const r=$("#scene").getBoundingClientRect();W=Math.ceil(r.width/U);H=Math.ceil($("#scene").scrollHeight/U);
+    const r={width:$("#scene").offsetWidth};W=Math.ceil(r.width/U);H=Math.ceil($("#scene").scrollHeight/U);
     cv.width=st.width=fz.width=W;cv.height=st.height=fz.height=H;seed=11;people=[];photogs=[];fans=[];fzx.clearRect(0,0,W,H);
     const F=108,cx=Math.round(W/2),hoopBase=Math.round((($("#game").hidden&&$("#ko").hidden?0:68)+430)/U);
     wins=[];FY=F;if(!$("#ko").hidden){street(F,cx,hoopBase);draw(true);return}
@@ -986,7 +989,7 @@ const ARENA=(()=>{
       setTimeout(()=>{fw.push({rocket:true,x,y0:FH+4,ty:FH*(.12+Math.random()*.3),t0:performance.now(),dur:700+Math.random()*250,c,big:big&&Math.random()<.65});sfx.whistle()},d)}
     if(!fwRaf){const loop=()=>{fwDraw();if(!fw.length&&performance.now()-t>n*400+500){fwRaf=0;fctx.clearRect(0,0,FW,FH);return}fwRaf=requestAnimationFrame(loop)};fwRaf=requestAnimationFrame(loop)}}
   function call(text,mode,el){if(reduce||$("#ko").hidden||!W)return;const host=cv.parentNode,hr=host.getBoundingClientRect(),k=cv.clientWidth/W;
-    let x=cv.clientWidth*(.2+Math.random()*.6);if(el){const r=el.getBoundingClientRect();x=r.left-hr.left+r.width/2}
+    let x=cv.clientWidth*(.2+Math.random()*.6);if(el){const r=el.getBoundingClientRect();x=(r.left-hr.left+r.width/2)/FIT.k}
     const d=document.createElement("div");d.className="fshout call"+(mode==="groan"?" g":"");d.textContent=text;host.appendChild(d);
     const w=d.offsetWidth;d.style.left=Math.max(4,Math.min(cv.clientWidth-w-4,x-w/2))+"px";d.style.top=Math.max(4,(FY-44)*k-(Math.random()*14|0))+"px";
     d.animate([{transform:"translateY(10px) scale(.5)",opacity:0},{transform:"translateY(0) scale(1.08)",opacity:1,offset:.12},{transform:"scale(1)",opacity:1,offset:.75},{transform:"translateY(-16px)",opacity:0}],{duration:1900,easing:"steps(10)"}).finished.then(()=>d.remove())}
@@ -1076,7 +1079,7 @@ $("#hoop").innerHTML=HOOP();ballEl.innerHTML=BALL;$("#drib").innerHTML=BALL;
 let G={};
 const AY={base:498,ft:672,apex:768,logo:860};
 function geo(){const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,m=W<600;
-  const off=stage.getBoundingClientRect().top-$("#scene").getBoundingClientRect().top,Y=v=>v-off,line={x:cx-(m?14:22),y:Y(AY.apex)+16,s:1};
+  const off=(stage.getBoundingClientRect().top-$("#scene").getBoundingClientRect().top)/FIT.k,Y=v=>v-off,line={x:cx-(m?14:22),y:Y(AY.apex)+16,s:1};
   G={W,H,cx,m,rim:{x:cx,y:70+16*8+3},line,
     def:{x:cx+(m?30:44),y:line.y-62,s:.92},
     under:{x:cx-42,y:Y(AY.base)+42,s:.82},dunk:{x:cx+6,y:Y(AY.base)+36,s:.84},
@@ -2598,10 +2601,34 @@ $("#lkName").oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9 
 $("#lkNum").oninput=e=>{const n=parseInt(e.target.value,10);if(!isNaN(n)&&n>=0&&n<=99)lkSetNum(n)};
 $("#lkMinus").onclick=()=>lkSetNum(LK.num-1);$("#lkPlus").onclick=()=>lkSetNum(LK.num+1);
 lkCoins();
+
+// ================= fit to screen =================
+// On desktop-size windows the whole scene is scaled so the current view fits the window with no scrolling.
+// The scene is laid out at (window / k) and scaled by k; negative margins give the page its scaled size.
+var FIT={k:1};
+function fitNat(){const sc=$("#scene");let h=0;
+  for(const c of sc.children){if(c.hidden)continue;const cs=getComputedStyle(c);if(cs.display==="none"||cs.position==="absolute"||cs.position==="fixed")continue;h=Math.max(h,c.offsetTop+c.offsetHeight)}return h||innerHeight}
+let fitBusy=false;
+function fit(){if(fitBusy)return;fitBusy=true;const sc=$("#scene"),W=document.documentElement.clientWidth,H=innerHeight;
+  try{
+    if(W<900||H<420){if(FIT.k!==1||sc.classList.contains("fit")){FIT.k=1;sc.classList.remove("fit");for(const p of["width","minHeight","transform","marginRight","marginBottom"])sc.style[p]="";document.documentElement.style.overflow="";ARENA.build()}return}
+    let k=FIT.k;
+    for(let i=0;i<4;i++){sc.style.width=W/k+"px";sc.style.minHeight=H/k+"px";const nk=Math.max(.5,Math.min(1,H/fitNat()));if(Math.abs(nk-k)<.004){k=nk;break}k=nk}
+    sc.style.width=W/k+"px";sc.style.minHeight=H/k+"px";
+    const L=Math.max(H/k,fitNat());
+    sc.classList.add("fit");sc.style.transform=k<1?`scale(${k})`:"";sc.style.marginRight=(W-W/k)+"px";sc.style.marginBottom=(L*k-L)+"px";
+    // the scaled scene fits the window: nothing left to scroll (the browser still counts the unscaled box, so clip it)
+    document.documentElement.style.overflow=L*k<=H+1?"hidden":"";
+    if(Math.abs(k-FIT.k)>.001){FIT.k=k;ARENA.build();if(!$("#ko").hidden&&KO.players.length)koLayout()}
+  }finally{fitBusy=false}}
+let fitRaf=0;const fitSoon=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fit)};
+addEventListener("resize",fitSoon);
+{const ro=new ResizeObserver(fitSoon);["#home","#game","#ko","#foot"].forEach(s=>$(s)&&ro.observe($(s)))}
 function show(){
   koStop();netLeave();$("#ko").hidden=true;
   const gm=S.view==="game";$("#home").hidden=gm;$("#game").hidden=!gm;
   if(gm)game();else{stopClock();home();ARENA.build()}
+  fit();
 }
 lane();show();
 }
